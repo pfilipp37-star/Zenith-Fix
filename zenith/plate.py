@@ -8,7 +8,7 @@ from PIL import Image,ImageOps
 from .infer import detect,load_model
 from .image_io import read_rgb
 from .star_catalog import load_catalogue
-from .navigation import proper_rotation,unit_rows,parse_utc
+from .navigation import robust_rotation,unit_rows,parse_utc
 
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_WEIGHTS=ROOT/'weights/star_detector_best_step46000_test_2a9c693d.pt'
@@ -135,6 +135,8 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
     h,w=rgb.shape[:2];neural=np.asarray([[s['y']+.5,s['x']+.5] for s in detections['stars']])
     if len(neural)<6:raise PlateSolveError('Too few star candidates were detected for a reliable catalogue match. No coordinates were calculated.')
     attempts=[]
+    best=None
+    accepted=0
     for size,mode in ((s,b) for s in dict.fromkeys(min(int(v),w,h) for v in crop_sizes) for b in ['clean','sensitive','soft']):
         opened=mode!='sensitive'
         hint={}
@@ -165,7 +167,13 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         if len(ra)<6:continue
         rays=camera_rays(np.asarray(result['matched_centroids'])[used],(size,size),result['FOV'],result['distortion'])
         xyz=unit_rows(SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).cartesian.xyz.value.T)
-        rotation,error=proper_rotation(rays,xyz)
+        try:
+            rotation,error,inliers=robust_rotation(rays,xyz,threshold_deg=.12,min_inliers=6)
+        except ValueError:
+            continue
+        rays=rays[inliers];error=error[inliers]
+        ra=np.asarray(ra)[inliers].tolist();dec=np.asarray(dec)[inliers].tolist()
+        used=np.asarray(used)[inliers].tolist()
         constellations=SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).get_constellation()
         matched=[]
         for j,i in enumerate(used):
@@ -173,7 +181,7 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             matched.append({'hip':int(ids[i]),'ra':ra[j],'dec':dec[j],'x':float(x+x0-.5),'y':float(y+y0-.5),
                 'camera_ray':rays[j].tolist(),'constellation':str(constellations[j])})
         boresight=rotation@np.array([0.,0.,1.])
-        return {'status':'sky_identified','photo_sha256':hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
+        candidate={'status':'sky_identified','photo_sha256':hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
             'weights_sha256':hashlib.sha256(Path(weights).read_bytes()).hexdigest(),'neural_candidates':len(neural),
             'star_count':len(matched),'stars':matched,'constellations':sorted(set(map(str,constellations))),
             'camera_rays':rays.tolist(),'ra_deg':ra,'dec_deg':dec,'utc':utc,
@@ -186,4 +194,13 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             'seconds':time.perf_counter()-start,'gps_used':False,'attempts':attempts,
             'detector':'own_StarNet_proposals_with_photometric_centroid_refinement',
             'coordinate_convention':'normalised working photo pixels, x right/y down; rays right/down/forward'}
+        score=(len(matched),-candidate['angular_rms_deg'],-candidate['plate_false_match_probability'])
+        if best is None or score>best[0]:best=(score,candidate)
+        accepted+=1
+        if accepted>=3:break
+    if best is not None:
+        best[1]['attempts']=attempts
+        best[1]['seconds']=time.perf_counter()-start
+        best[1]['accepted_plate_solutions']=accepted
+        return best[1]
     raise PlateSolveError('Several recognition strategies were attempted, but no reliable star-catalogue match was found. The photo was saved; try another with more visible sky.',attempts)
