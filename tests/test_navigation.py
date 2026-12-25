@@ -80,7 +80,7 @@ def test_real_iphone_metadata_preserves_time_and_reads_tilt_without_gps(tmp_path
         assert im.size==(4032,3024) and not im.getexif()
 
 
-def test_unmeasured_tilt_never_produces_location(monkeypatch,tmp_path):
+def test_unconfirmed_tilt_never_produces_location(monkeypatch,tmp_path):
     import navigation_app as nav
     ident='unmeasured';(tmp_path/ident).mkdir()
     (tmp_path/ident/'original.jpg').write_bytes(b'placeholder')
@@ -114,7 +114,8 @@ def test_confirmed_levelled_phone_makes_unvalidated_point_without_claimed_accura
         assert kwargs['utc_error_s'] is None
         assert kwargs['camera_alignment_error_deg'] is None
         return {'latitude':50.,'longitude':10.,'angular_rms_deg':0.01,
-                'estimated_radius_m':None,'geographic_accuracy_m':None}
+                'estimated_radius_m':None,'geographic_accuracy_m':None,
+                'orientation_source':kwargs['orientation_source']}
     monkeypatch.setattr(nav,'solve_from_gravity',fake_solver)
     nav.run_solve(ident,'2026-12-25T18:00:00Z',True)
     result=nav.jobs[ident]['result']
