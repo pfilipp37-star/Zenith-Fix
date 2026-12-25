@@ -244,3 +244,67 @@ async function restorePhoto(){
   }catch(error){show('Could not reopen the saved photo.',true)}
 }
 initMap();restorePhoto();
+
+/* Explorer tools: inspection never changes the astronomical solution. */
+(function installMapExplorer(){
+  const toolbar=document.querySelector('.map-tools');
+  const shell=document.querySelector('.map-shell');
+  if(!toolbar||!shell)return;
+  const gridButton=document.createElement('button');
+  gridButton.type='button';gridButton.className='map-tool';
+  gridButton.textContent='Coordinate grid';gridButton.setAttribute('aria-pressed','false');
+  gridButton.title='Toggle latitude and longitude grid lines';
+  toolbar.appendChild(gridButton);
+  const inspection=document.createElement('div');
+  inspection.className='map-inspection';inspection.hidden=true;
+  inspection.setAttribute('role','status');
+  inspection.setAttribute('aria-live','polite');
+  const inspectionLabel=document.createElement('span');
+  const inspectionCopy=document.createElement('button');
+  inspectionCopy.type='button';inspectionCopy.className='map-tool';inspectionCopy.textContent='Copy';
+  const inspectionClose=document.createElement('button');
+  inspectionClose.type='button';inspectionClose.className='map-tool';inspectionClose.textContent='Close';
+  inspection.append(inspectionLabel,inspectionCopy,inspectionClose);
+  shell.insertAdjacentElement('afterend',inspection);
+  let inspected=null,gridLayer=null,gridEnabled=false;
+  function showInspected(lat,lon){
+    inspected=[Math.max(-90,Math.min(90,lat)),wrap(lon)];
+    inspectionLabel.textContent='Map cursor (not the estimated position): '+inspected[0].toFixed(5)+'°, '+inspected[1].toFixed(5)+'°';
+    inspection.hidden=false;
+  }
+  inspectionClose.addEventListener('click',()=>{inspection.hidden=true;inspected=null});
+  inspectionCopy.addEventListener('click',async()=>{
+    if(!inspected)return;
+    const value=inspected.map(n=>n.toFixed(6)).join(', ');
+    try{await navigator.clipboard.writeText(value);inspectionCopy.textContent='Copied';setTimeout(()=>inspectionCopy.textContent='Copy',1500)}
+    catch(e){window.prompt('Copy map cursor coordinates',value)}
+  });
+  function renderGrid(){
+    if(!leafletMap||typeof L==='undefined')return;
+    if(gridLayer){leafletMap.removeLayer(gridLayer);gridLayer=null}
+    if(!gridEnabled)return;
+    const zoom=leafletMap.getZoom(),step=zoom>=9?1:zoom>=6?5:zoom>=4?15:30;
+    const lines=[];
+    for(let lat=-90+step;lat<90;lat+=step)lines.push(L.polyline([[lat,-180],[lat,180]],{color:'#8cc8d8',opacity:.28,weight:1,interactive:false}));
+    for(let lon=-180;lon<=180;lon+=step)lines.push(L.polyline([[-85,lon],[85,lon]],{color:'#8cc8d8',opacity:.28,weight:1,interactive:false}));
+    gridLayer=L.layerGroup(lines).addTo(leafletMap);
+  }
+  gridButton.addEventListener('click',()=>{
+    gridEnabled=!gridEnabled;gridButton.setAttribute('aria-pressed',String(gridEnabled));
+    gridButton.textContent=gridEnabled?'Hide grid':'Coordinate grid';
+    renderGrid();
+    if(!leafletMap)drawOffline();
+  });
+  if(leafletMap){
+    leafletMap.on('click',e=>showInspected(e.latlng.lat,e.latlng.lng));
+    leafletMap.on('zoomend',renderGrid);
+  }else{
+    fallbackCanvas.addEventListener('click',e=>{
+      const r=fallbackCanvas.getBoundingClientRect();
+      if(!r.width)return;
+      const lon=offlineView.lon+(e.clientX-r.left-r.width/2)*360/(r.width*offlineView.zoom);
+      const lat=offlineView.lat-(e.clientY-r.top-r.height/2)*360/(r.width*offlineView.zoom);
+      showInspected(lat,lon);
+    });
+  }
+})();
