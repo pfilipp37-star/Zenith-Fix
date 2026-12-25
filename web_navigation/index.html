@@ -72,6 +72,12 @@
           <p id="timeHelp" class="helper">We'll read the capture time if available. Confirm that it is correct.</p>
         </div>
         <label class="level-check"><input type="checkbox" id="level"><span>I checked the level: the phone was screen-down with its rear camera facing straight up.</span></label>
+        <details class="control-group">
+          <summary>Advanced: calibrated motion sensor data</summary>
+          <p class="helper">Optional JSON record from the moment of exposure. A current phone reading cannot correct an older photograph. Use an independently calibrated sensor-to-camera rotation.</p>
+          <label class="field-label" for="gravityRecord">CAPTURE GRAVITY RECORD (JSON)</label>
+          <input id="gravityRecord" type="file" accept=".json,application/json">
+        </details>
         <button id="solve" class="button primary full solve-button" disabled><span>Analyze the stars</span><span aria-hidden="true">↗</span></button>
         <p class="privacy"><span>◎</span> No GPS permission is requested. Photos and star calculations stay on your local Zenith Fix computer.</p>
         <div id="notice" class="notice" role="status" aria-live="polite">Choose a night-sky photo to begin.</div>
