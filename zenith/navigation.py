@@ -48,7 +48,22 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     if up.shape!=(3,) or len(ra_deg)!=len(rays) or len(dec_deg)!=len(rays):raise ValueError('Observation dimensions do not match')
     stars=SkyCoord(ra=np.asarray(ra_deg)*u.deg,dec=np.asarray(dec_deg)*u.deg,frame='icrs')
     earth=unit_rows(stars.transform_to(ITRS(obstime=Time(t))).cartesian.xyz.value.T)
-    rotation,error=proper_rotation(rays,earth);rms=float(np.sqrt(np.mean(error**2)))
+    # Robustly reject isolated mismatched catalogue stars. Keep at least five
+    # geometrically consistent stars, and never turn a globally bad fit into a
+    # claimed position by silently discarding most observations.
+    inliers=np.ones(len(rays),dtype=bool)
+    rejected=[]
+    for _ in range(min(5,max(0,len(rays)-5))):
+        rotation,_=proper_rotation(rays[inliers],earth[inliers])
+        residual=np.rad2deg(np.arccos(np.clip(np.sum((rays@rotation.T)*earth,axis=1),-1,1)))
+        active=np.flatnonzero(inliers)
+        worst=int(active[np.argmax(residual[active])])
+        if residual[worst]<=max_angular_rms_deg*3:break
+        if inliers.sum()<=5 or len(rejected)>=max(1,int(len(rays)*.2)):break
+        inliers[worst]=False
+        rejected.append(worst)
+    rotation,error=proper_rotation(rays[inliers],earth[inliers])
+    rms=float(np.sqrt(np.mean(error**2)))
     if rms>max_angular_rms_deg:raise ValueError(f'Star match is inconsistent: RMS {rms:.3f}°')
     normal=unit_rows(rotation@up)
     lat=float(np.rad2deg(np.arctan2(normal[2],np.hypot(normal[0],normal[1]))))
@@ -59,7 +74,7 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
         if not all(math.isfinite(x) and x>=0 for x in values):raise ValueError('Input error bounds must be non-negative')
         angular=values[0]+values[2]+3*rms
         radius=6371000*math.radians(angular)+6371000*7.292115e-5*abs(math.cos(math.radians(lat)))*values[1]
-    return {'latitude':lat,'longitude':lon,'gps_used':False,'utc':t.isoformat(),'star_count':len(rays),
+    return {'latitude':lat,'longitude':lon,'gps_used':False,'utc':t.isoformat(),'star_count':int(inliers.sum()),'input_star_count':len(rays),'rejected_star_indices':rejected,
         'angular_rms_deg':rms,'orientation_source':orientation_source,'up_camera':up.tolist(),
         'rotation_camera_to_itrs':rotation.tolist(),'estimated_radius_m':radius,
         'radius_kind':'conditional_input_error_envelope' if radius is not None else 'not_established',
