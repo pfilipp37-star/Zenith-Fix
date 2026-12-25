@@ -60,7 +60,7 @@ class TrainingWindow:
         self.last_step = None
         self.indeterminate = False
         self.closed = False
-        self.root.title('Zenith Fix — обучение и validation')
+        self.root.title('Zenith Fix — Training and validation')
         self.root.geometry('1020x900+40+40')
         if os.name == 'nt':self.root.state('zoomed')
         self.root.minsize(800, 640)
@@ -77,23 +77,23 @@ class TrainingWindow:
         content = ttk.Frame(root, padding=22)
         content.pack(fill='both', expand=True)
         ttk.Label(content, text='Zenith Fix', style='Title.TLabel').pack(anchor='w')
-        self.message = tk.StringVar(value='Подготовка обучения…')
+        self.message = tk.StringVar(value='Preparing training…')
         ttk.Label(content, textvariable=self.message, wraplength=875).pack(anchor='w', pady=(8, 4))
-        self.data_label = tk.StringVar(value='Проверяю данные, CUDA и сохранённый прогресс')
+        self.data_label = tk.StringVar(value='Checking data, CUDA and saved progress')
         ttk.Label(content, textvariable=self.data_label, style='Muted.TLabel').pack(anchor='w')
-        self.saved_model = tk.StringVar(value='Сохранённая лучшая модель: ожидаю результаты validation')
+        self.saved_model = tk.StringVar(value='Saved best model: awaiting validation results')
         ttk.Label(content, textvariable=self.saved_model, style='Value.TLabel',wraplength=1200).pack(anchor='w',pady=(10,2))
         settings = {}
         try:settings = json.loads((AUTO / 'settings.json').read_text(encoding='utf-8'))
         except (OSError, ValueError):pass
         controls = ttk.Frame(content)
         controls.pack(fill='x', pady=(10, 0))
-        ttk.Label(controls, text='Максимум эпох:').pack(side='left')
+        ttk.Label(controls, text='Maximum epochs:').pack(side='left')
         self.max_epochs = tk.IntVar(value=settings.get('max_epochs', 60))
         self.epochs_input = ttk.Spinbox(controls, from_=1, to=1000, width=6, textvariable=self.max_epochs)
         self.epochs_input.pack(side='left', padx=(6, 18))
         self.early_stop = tk.BooleanVar(value=settings.get('early_stopping', False))
-        self.early_input = ttk.Checkbutton(controls, text='Остановить после двух полных эпох без улучшения', variable=self.early_stop)
+        self.early_input = ttk.Checkbutton(controls, text='Stop after two full epochs without improvement', variable=self.early_stop)
         self.early_input.pack(side='left')
         self.progress = ttk.Progressbar(content, style='Blue.Horizontal.TProgressbar', maximum=100)
         self.progress.pack(fill='x', pady=(16, 5))
@@ -103,8 +103,8 @@ class TrainingWindow:
         cards.pack(fill='x', pady=14)
         self.values = {}
         for i, (key, title) in enumerate([
-            ('epoch', 'Эпоха'), ('loss', 'Loss'), ('step', 'Шаги эпохи'),
-            ('gpu', 'Загрузка GPU'), ('vram', 'Память GPU'), ('elapsed', 'Время работы')]):
+            ('epoch', 'Epoch'), ('loss', 'Loss'), ('step', 'Epoch steps'),
+            ('gpu', 'GPU utilization'), ('vram', 'GPU memory'), ('elapsed', 'Elapsed time')]):
             cell = ttk.Frame(cards, padding=(0, 7, 18, 7))
             cell.grid(row=i//3, column=i%3, sticky='nsew')
             cards.columnconfigure(i%3, weight=1)
@@ -112,26 +112,26 @@ class TrainingWindow:
             value = tk.StringVar(value='—')
             self.values[key] = value
             ttk.Label(cell, textvariable=value, style='Value.TLabel').pack(anchor='w')
-        ttk.Label(content, text='Loss: последние шаги, логарифмическая шкала', style='Muted.TLabel').pack(anchor='w')
+        ttk.Label(content, text='Loss: latest steps (logarithmic scale)', style='Muted.TLabel').pack(anchor='w')
         self.chart = tk.Canvas(content, height=135, bg='white', highlightthickness=1, highlightbackground='#d9e2ef')
         self.chart.pack(fill='x', pady=(6, 12))
         self.chart.bind('<Configure>', lambda _: self.draw_chart())
-        self.validation = tk.StringVar(value='Проверка качества будет выполняться после каждой эпохи.')
+        self.validation = tk.StringVar(value='Validation will run after each epoch.')
         ttk.Label(content, textvariable=self.validation, wraplength=875).pack(anchor='w')
-        self.review_text = tk.StringVar(value='Все кандидаты будут дополнительно сверяться с каталогом и профилем источника.')
+        self.review_text = tk.StringVar(value='Candidates will be checked against the catalogue and source profile.')
         ttk.Label(content, textvariable=self.review_text, wraplength=875, style='Muted.TLabel').pack(anchor='w',pady=(5,0))
-        self.best = tk.StringVar(value='Лучшие веса будут сохранены автоматически.')
+        self.best = tk.StringVar(value='The best model weights will be saved automatically.')
         ttk.Label(content, textvariable=self.best, style='Muted.TLabel').pack(anchor='w', pady=(6, 12))
         buttons = ttk.Frame(content)
         buttons.pack(fill='x')
-        self.start_button = ttk.Button(buttons, text='Запустить / продолжить', command=self.start)
+        self.start_button = ttk.Button(buttons, text='Start / resume', command=self.start)
         self.start_button.pack(side='left')
-        self.pause_button = ttk.Button(buttons, text='Пауза и сохранение', command=self.pause)
+        self.pause_button = ttk.Button(buttons, text='Pause and save', command=self.pause)
         self.pause_button.pack(side='left', padx=8)
-        ttk.Button(buttons, text='Открыть журнал', command=self.open_log).pack(side='left')
+        ttk.Button(buttons, text='Open log', command=self.open_log).pack(side='left')
         ttk.Label(content,
-            text='Окно можно свернуть. Закрытие ставит обучение на паузу с сохранением.\n'
-                 'Разметка предварительная: качество геолокации не установлено.',
+            text='You can minimize this window. Closing pauses training and saves progress.\n'
+                 'Labels are provisional; geographic accuracy is not established.',
             style='Muted.TLabel').pack(anchor='w', pady=(14, 0))
         self.root.protocol('WM_DELETE_WINDOW', self.close)
         self.root.after(200, self.refresh)
@@ -152,7 +152,7 @@ class TrainingWindow:
             count = int(self.max_epochs.get())
             if not 1 <= count <= 1000:raise ValueError()
         except (ValueError, tk.TclError):
-            self.message.set('Укажите число эпох от 1 до 1000.')
+            self.message.set('Enter an epoch count from 1 to 1000.')
             return
         settings = {'max_epochs':count, 'early_stopping':bool(self.early_stop.get())}
         (AUTO / 'settings.json').write_text(json.dumps(settings), encoding='utf-8')
@@ -163,13 +163,13 @@ class TrainingWindow:
         command.append('--early-stop' if settings['early_stopping'] else '--no-early-stop')
         self.process = subprocess.Popen(command,
             cwd=ROOT, env=env, stdout=self.log_handle, stderr=subprocess.STDOUT, creationflags=flags)
-        self.message.set('Проверка данных и сохранённого обучения…')
+        self.message.set('Checking data and saved training state…')
         self.start_button.configure(state='disabled')
 
     def pause(self):
         AUTO.mkdir(parents=True, exist_ok=True)
         STOP.touch()
-        self.message.set('Сохраняю текущий шаг и ставлю обучение на паузу…')
+        self.message.set('Saving the current training step and pausing…')
 
     def open_log(self):
         state=load_status()
@@ -182,7 +182,7 @@ class TrainingWindow:
         chart.delete('all')
         w, h = max(200, chart.winfo_width()), max(80, chart.winfo_height())
         if len(self.losses) < 2:
-            chart.create_text(16, 20, anchor='w', text='График появится после первых шагов обучения', fill='#718096')
+            chart.create_text(16, 20, anchor='w', text='The chart will appear after the first training steps', fill='#718096')
             return
         values = [math.log10(max(v, 1e-10)) for _, v in self.losses]
         low, high = min(values), max(values)
@@ -209,12 +209,12 @@ class TrainingWindow:
         if state:
             self.message.set(state.get('message', ''))
             if stage in ACTIVE and not active and not running:
-                self.message.set('Процесс обучения не работает. Показан последний сохранённый прогресс; можно продолжить.')
-            self.data_label.set(f"Обучение: {state.get('training_photos', '—')} фото · "
-                f"Звёздных меток: {state.get('training_star_labels', '—')} · "
-                f"Validation: {state.get('validation_photos', '—')} фото · {state.get('gpu_name', '')}")
+                self.message.set('Training is not running. Showing the latest saved progress; you can resume.')
+            self.data_label.set(f"Training: {state.get('training_photos', '—')} photos · "
+                f"Star labels: {state.get('training_star_labels', '—')} · "
+                f"Validation: {state.get('validation_photos', '—')} photos · {state.get('gpu_name', '')}")
             epoch = state.get('epoch', state.get('last_validated_epoch', 0))
-            self.values['epoch'].set(f"{epoch} / {state.get('max_epochs', 60)} максимум")
+            self.values['epoch'].set(f"{epoch} / {state.get('max_epochs', 60)} maximum")
             loss = state.get('loss')
             self.values['loss'].set(f'{loss:.6g}' if loss is not None else '—')
             batch, batches = state.get('batch', 0), state.get('batches', 0)
@@ -222,7 +222,7 @@ class TrainingWindow:
             self.values['elapsed'].set(duration(state.get('elapsed_s', 0)))
             gpu = state.get('gpu')
             if not active:
-                self.values['gpu'].set('— (неактивно)')
+                self.values['gpu'].set('— (inactive)')
                 self.values['vram'].set('—')
             if gpu and active:
                 parts = [v.strip() for v in gpu.split(',')]
@@ -243,36 +243,36 @@ class TrainingWindow:
                 self.progress['value'] = (100 if stage in {'completed','stopped_early'} else (100*batch/batches if batches else 0))
             if stage == 'training' and batches:
                 eta = (batches-batch)*state.get('batch_seconds', 0)
-                self.progress_label.set(f'{100*batch/batches:.1f}% текущей эпохи · примерно {duration(eta)} до конца эпохи')
+                self.progress_label.set(f'{100*batch/batches:.1f}% of current epoch · approximately {duration(eta)} until the end of the epoch')
             elif stage == 'validation':
-                self.progress_label.set('Проверка качества на отдельной съёмке')
+                self.progress_label.set('Validating on a separate capture')
             else:self.progress_label.set(state.get('message', ''))
             validation = state.get('validation')
             if validation:
-                self.validation.set(f"Последняя проверка, шаг {state.get('last_validated_step','—')}: {validation['matched']} / {validation['labels']} меток "
-                    f"({validation['recall']:.2%}); ошибок в проверенном фоне: {validation['background_fp']}; "
-                    f"кандидатов без эталонной метки: {validation['unknown_candidates']:,}.")
+                self.validation.set(f"Latest validation at step {state.get('last_validated_step','—')}: {validation['matched']} / {validation['labels']} labels "
+                    f"({validation['recall']:.2%}); false positives in reviewed background: {validation['background_fp']}; "
+                    f"candidates without a reference label: {validation['unknown_candidates']:,}.")
                 if state.get('last_update_accepted') is False:
-                    notice=(' Проба отклонена: восстановлены принятые веса, шаг обучения уменьшен.'
+                    notice=(' Candidate rejected: restored accepted weights and reduced the learning rate.'
                         if state.get('recipe',{}).get('rollback_on_validation') else
-                        ' Лучшие веса сохранены отдельно; пробная модель продолжает обучение без отката.')
+                        ' Best weights retained separately; the candidate model continues without rollback.')
                     self.validation.set(self.validation.get()+notice)
             review=state.get('candidate_review')
             if review and review.get('processed'):
-                self.review_text.set(f"Автопроверка выполнена для всех {review['processed']:,} срабатываний. "
-                    f"Среди {review['original_unlabelled']:,} без эталона: "
-                    f"{review['catalogue_psf_supported']} имеют поддержку каталога и профиля звезды; "
-                    f"{review['profile_unsupported']:,} не прошли проверку формы/сигнала. Это не ручная истинная разметка.")
+                self.review_text.set(f"Automatic review completed for all {review['processed']:,} detections. "
+                    f"Among {review['original_unlabelled']:,} without a label: "
+                    f"{review['catalogue_psf_supported']} supported by catalogue and star profile; "
+                    f"{review['profile_unsupported']:,} failed the shape/signal check. This is not exhaustive human ground truth.")
             if state.get('best_epoch') is not None:
-                origin = ('Исходные веса перед продолжением' if state.get('best_origin') == 'initial_weights'
-                          else f"Шаг {state.get('best_step','—')} текущего этапа")
+                origin = ('Initial weights before resuming' if state.get('best_origin') == 'initial_weights'
+                          else f"Step {state.get('best_step','—')} of the current stage")
                 result = state.get('best_validation', {})
                 if result:
-                    self.saved_model.set(f"СОХРАНЁННАЯ МОДЕЛЬ: {result['matched']} / {result['labels']} звёзд · "
-                        f"ошибок в проверенном фоне: {result['background_fp']}")
-                score = (f" · {result['matched']}/{result['labels']} звёзд, ошибок в проверенном фоне: {result['background_fp']}"
+                    self.saved_model.set(f"SAVED MODEL: {result['matched']} / {result['labels']} stars · "
+                        f"false positives in reviewed background: {result['background_fp']}")
+                score = (f" · {result['matched']}/{result['labels']} stars, false positives in reviewed background: {result['background_fp']}"
                          if result else '')
-                self.best.set(f"Лучший результат: {origin}{score}. Веса: weights\\star_detector_auto.pt")
+                self.best.set(f"Best result: {origin}{score}. Weights: weights\\star_detector_auto.pt")
             step = state.get('step')
             if loss is not None and step != self.last_step:
                 self.last_step = step
@@ -280,7 +280,7 @@ class TrainingWindow:
                 self.losses = self.losses[-300:]
                 self.draw_chart()
         if self.process is not None and self.process.poll() not in (None, 0) and not active:
-            self.message.set('Запуск остановлен из-за ошибки. Подробности — кнопка «Открыть журнал».')
+            self.message.set('Training stopped because of an error. Open the log for details.')
             self.start_button.configure(state='normal')
         self.root.after(800, self.refresh)
 
