@@ -37,7 +37,7 @@ try{
    $('lat').textContent=s.latitude.toFixed(2)+'°';$('lon').textContent=s.longitude.toFixed(2)+'°';
    $('radius').textContent=s.estimated_radius_m?`≈ ${Math.round(s.estimated_radius_m/1000)} км`:'Не оценена';
    const bound=s.assumed_angular_bound_deg;
-   $('accuracy').textContent=(Number.isFinite(bound)?`Допущение для угловой ошибки ±${bound.toFixed(1)}°. `:'')+(s.measured_body_tilt_deg!=null?`Наклон корпуса около ${s.measured_body_tilt_deg.toFixed(1)}°. `:'')+'Область на карте условная. Реальная точность требует проверки.';
+   $('accuracy').textContent=(s.orientation_source==='manual_level_checked'?'Положение камеры проверено вручную без измерения угловой ошибки. Место предварительное; радиус точности неизвестен. ':(Number.isFinite(bound)?`Допущение для угловой ошибки ±${bound.toFixed(1)}°. `:'')+(s.measured_body_tilt_deg!=null?`Наклон корпуса около ${s.measured_body_tilt_deg.toFixed(1)}°. `:'')+'Область на карте условная. Реальная точность требует проверки.');
    $('stars').textContent=`С каталогом совпало ${s.star_count} звёзд`;$('constellations').textContent=s.plate.constellations.join(' · ');
    $('stateBadge').textContent='Приблизительное место';$('mapHint').hidden=true;drawMap();
  }else if(r.status==='retry'){$('stateBadge').textContent='Недостаточно данных'}
@@ -60,6 +60,6 @@ function captureEvidence(meta,utc){
 captureOriginalUtc=utc||meta.utc_from_exif||null;
 const bounded=Number.isFinite(meta.zenith_tilt_deg)&&meta.zenith_tilt_deg<=5;
 const label=$('level').parentElement.querySelector('span');
-if(label)label.textContent=bounded?`В файле есть показание наклона: около ${meta.zenith_tilt_deg.toFixed(1)}°. Используем приблизительное направление вверх с запасом ошибки.`:'Уровень проверен: телефон лежал горизонтально, задняя камера смотрела вверх.';
+if(label)label.textContent=bounded?`В файле есть показание наклона: около ${meta.zenith_tilt_deg.toFixed(1)}°. Используем приблизительное направление вверх с запасом ошибки.`:'Я проверил уровень поверхности: телефон лежал экраном вниз, задняя камера смотрела вверх.';
 if(utc)$('timeHelp').textContent=`UTC для расчёта: ${utc}. В поле выше время показано в часовом поясе устройства.`;
 }
