@@ -36,7 +36,7 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     conditional on supplied input bounds, never a validated 95% geographic accuracy.
     Atmospheric/optical biases require independent evaluation on real captures.
     """
-    allowed={'accelerometer_capture','levelled_zenith_attestation','surveyed_gravity','approximate_zenith_bounded_by_accelerometer'}
+    allowed={'accelerometer_capture','levelled_zenith_attestation','surveyed_gravity','approximate_zenith_bounded_by_accelerometer','manual_level_checked'}
     if orientation_source not in allowed:raise ValueError('Нужен независимый замер вертикали; привязка по известному GPS не подходит')
     t=parse_utc(utc)
     from astropy import units as u

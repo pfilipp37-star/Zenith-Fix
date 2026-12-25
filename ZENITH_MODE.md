@@ -57,3 +57,22 @@ weights/star_detector_best_step46000_test_2a9c693d.pt.
 dependencies/tetra3/LICENSE.txt. Происхождение и исправление совместимости
 NumPy 2: dependencies/tetra3_provenance.json, dependencies/tetra3_numpy2_patch.json.
 Карта: Natural Earth, public domain; источник в web_navigation/MAP_CREDIT.txt.
+
+
+## Manual level check (experimental)
+
+When an original image has no valid independent accelerometer tilt measurement,
+the operator may check the surface with a real level and place the phone
+**screen-down, rear camera facing the sky**. The UI checkbox records this
+manual measurement/confirmation. It now permits a *provisional* latitude and
+longitude if the star catalogue match succeeds.
+
+This does **not** make an unknown tilt mathematically disappear. The point
+assumes the optical axis is vertical. No numeric angle-uncertainty bound is
+invented for a manual check: `estimated_radius_m`, `assumed_angular_bound_deg`,
+and `geographic_accuracy_m` remain null. Verify a real capture against an
+independent reference before claiming location accuracy.
+
+A phone image with a measured tilt over 5 degrees cannot bypass the check by
+clicking the checkbox. Archival all-sky images continue to return stars only.
+No GPS or original location metadata are used for solving.
