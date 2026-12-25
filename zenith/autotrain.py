@@ -65,7 +65,7 @@ def single_instance(path):
                 import fcntl
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
-            raise AlreadyRunning('Обучение уже запущено. Окно показывает его текущий прогресс.')
+            raise AlreadyRunning('Training is already running. The window shows current progress.')
         try:
             yield
         finally:
@@ -79,10 +79,10 @@ def single_instance(path):
 def validation_score(result):
     count = result.get('labelled_stars', 0)
     if not count:
-        raise ValueError('В validation нет звёздных меток.')
+        raise ValueError('No star labels found in the validation set.')
     fp = sum(row['verified_background_false_positives'] for row in result['images'])
     if not 0 <= result['matched_stars'] <= count or fp < 0:
-        raise ValueError('Некорректные результаты validation.')
+        raise ValueError('Invalid validation results.')
     # Unknown pixels/predictions are deliberately absent from this score.
     return (result['matched_stars'] - fp) / count
 
@@ -176,7 +176,7 @@ def inspect_data(index):
     from .train import training_fingerprint
     entries = read_json(index)
     if not isinstance(entries, list):
-        raise ValueError('Не найден annotations/index.json.')
+        raise ValueError('annotations/index.json was not found.')
     verify(entries)
     signature = hashlib.sha256()
     train_photos = train_points = val_photos = val_points = negative_pixels = 0
@@ -189,7 +189,7 @@ def inspect_data(index):
         annotation = json.loads(blob)
         image = (index.parent / entry['image']).resolve()
         if not image.is_file():
-            raise ValueError(f'Отсутствует оригинал: {image}')
+            raise ValueError(f'Original image missing: {image}')
         if entry['split'] == 'train':
             if annotation.get('training_authorized') and annotation.get('stars'):
                 train_photos += 1
@@ -199,7 +199,7 @@ def inspect_data(index):
             val_points += len(annotation.get('stars', []))
             negative_pixels += sum((c-a)*(d-b) for a,b,c,d in annotation.get('reviewed_background', []))
     if not train_photos or not val_photos or not val_points or not negative_pixels:
-        raise ValueError('Нужны разрешённые обучающие метки, независимая validation и проверенный фон.')
+        raise ValueError('Approved training labels, independent validation and reviewed backgrounds are required.')
     fingerprint = training_fingerprint(index)
     signature.update(fingerprint.encode())
     return {
@@ -254,10 +254,10 @@ def main(argv=None):
     if args.stop:
         AUTO.mkdir(parents=True, exist_ok=True)
         STOP.touch()
-        print('Запрошена пауза. Текущий шаг и веса будут сохранены.', flush=True)
+        print('Pause requested. The current step and weights will be saved.', flush=True)
         return
     if args.max_epochs < 1 or args.patience < 1 or args.min_delta < 0 or args.lr <= 0:
-        raise ValueError('Некорректные параметры обучения.')
+        raise ValueError('Invalid training parameters.')
     os.chdir(ROOT)
     AUTO.mkdir(parents=True, exist_ok=True)
     with single_instance(AUTO / 'controller.lock'):
@@ -273,9 +273,9 @@ def main(argv=None):
         data['dataset_signature']=hashlib.sha256((data['dataset_signature']+json.dumps(recipe,sort_keys=True)).encode()).hexdigest()
         data['recipe']=recipe
         if not torch.cuda.is_available():
-            raise RuntimeError('CUDA недоступна. Проверьте установленное окружение .venv.')
+            raise RuntimeError('CUDA is unavailable. Check your .venv environment.')
         if shutil.disk_usage(ROOT).free < 2 * 1024**3:
-            raise RuntimeError('Для запуска необходимо минимум 2 GiB свободного места.')
+            raise RuntimeError('At least 2 GiB free disk space is required.')
         data['gpu_name'] = torch.cuda.get_device_name(0)
         data['gpu_total_mib'] = torch.cuda.get_device_properties(0).total_memory / 1024**2
         if args.check_only:
@@ -287,7 +287,7 @@ def main(argv=None):
             session = AUTO / 'sessions' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
             session.mkdir(parents=True)
             state = data | {
-                'session': str(session), 'stage': 'preflight', 'message': 'Проверка данных и CUDA',
+                'session': str(session), 'stage': 'preflight', 'message': 'Checking data and CUDA',
                 'best_score': None, 'best_epoch': None, 'bad_epochs': 0,
                 'last_validated_epoch': 0, 'last_validated_step': 0, 'elapsed_s': 0, 'retries': 0,
             }
@@ -297,7 +297,7 @@ def main(argv=None):
         best_path = ROOT / 'weights/star_detector_auto.pt'
         if state.get('stage') in FINISHED and not args.continue_training:
             atomic_json(STATUS, state)
-            print('Обучение уже завершено. Лучшие веса: ' + str(best_path), flush=True)
+            print('Training has already completed. Best weights: ' + str(best_path), flush=True)
             return
         if args.continue_training:
             state['bad_epochs'] = 0
@@ -319,7 +319,7 @@ def main(argv=None):
             except PermissionError:
                 # The durable checkpoint/state are authoritative; a display-file
                 # sharing violation must not kill the trainer.
-                print('Файл окна временно занят; обучение продолжается, экран обновится позже.', flush=True)
+                print('Window status file is temporarily busy; training continues and the screen will refresh.', flush=True)
 
         def run_child(command, stage):
             flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
@@ -347,8 +347,8 @@ def main(argv=None):
                                 peak_vram_mib=row['peak_vram_mb'], gpu=row.get('gpu'),
                                 batch_seconds=row['batch_seconds'],effective_lr=row.get('effective_lr'),
                                 preservation_loss=row.get('preservation_loss'),trainer_pid=row.get('trainer_pid'))
-                            print(f"Эпоха {row['epoch']}/{args.max_epochs}, "
-                                  f"шаг {row['batch']}/{row['batches']}, loss={row['loss']:.6g}", flush=True)
+                            print(f"Epoch {row['epoch']}/{args.max_epochs}, "
+                                  f"step {row['batch']}/{row['batches']}, loss={row['loss']:.6g}", flush=True)
                     code = child.wait()
             except BaseException:
                 STOP.touch()
@@ -359,7 +359,7 @@ def main(argv=None):
                 if child.stdout: child.stdout.close()
                 if child.stdin: child.stdin.close()
             if code:
-                raise RuntimeError(f'Этап {stage} завершился с кодом {code}; см. {session / "console.log"}')
+                raise RuntimeError(f'Stage {stage} exited with code {code}; see {session / "console.log"}')
 
         def evaluate(checkpoint, name):
             dest = session / (name + '.json')
@@ -367,7 +367,7 @@ def main(argv=None):
                 candidate=session/'candidate_for_validation.pt'
                 export_best(checkpoint,candidate,{},fallback_checkpoint=anchor_path)
                 checkpoint=candidate
-            persist(stage='validation', message='Проверка на независимой validation; test не используется')
+            persist(stage='validation', message='Validating on independent captures; test data are not used')
             run_child(['-m', 'zenith.evaluate', '--index', str(index), '--split', 'validation',
                 '--weights', str(checkpoint), '--allow-prototype', '--review-candidates', '--output', str(dest)], 'validation')
             return read_json(dest)
@@ -377,7 +377,7 @@ def main(argv=None):
             current_step=int(c.get("step",0))
             if shutil.disk_usage(ROOT).free<2*1024**3:
                 STOP.touch()
-                persist(stage='paused',message='Меньше 2 GiB свободного места; checkpoint сохранён.')
+                persist(stage='paused',message='Less than 2 GiB free disk space; checkpoint saved.')
                 return {'step':current_step,'action':'stop'}
             result = evaluate(checkpoint, f'validation_epoch_{completed:03d}_step_{current_step:07d}')
             improved = record_validation(state, result, completed, args.min_delta, epoch_finished)
@@ -407,10 +407,10 @@ def main(argv=None):
                 state['last_update_accepted']=False
                 state['recovery_count']=state.get('recovery_count',0)+1
                 state['effective_lr']=restored['optimizer']['param_groups'][0]['lr']
-                print(f"Отклонено ухудшение на шаге {current_step}; принятые веса восстановлены, lr={state['effective_lr']:.3g}",flush=True)
+                print(f"Rejected degradation at step {current_step}; accepted weights restored, lr={state['effective_lr']:.3g}",flush=True)
             else:
                 state['last_update_accepted']=False
-                print(f"Проба на шаге {current_step} не заменяет лучшие веса; обучение кандидата продолжается без отката.",flush=True)
+                print(f"Candidate at step {current_step} does not replace best weights; candidate training continues without rollback.",flush=True)
             # Selection protects deployed weights; it must not reset the
             # learning trajectory every time a partial check fluctuates.
             if not improved and not args.rollback_on_validation and schedule_candidate_lr(c,state.get('bad_epochs',0),epoch_finished):
@@ -419,18 +419,18 @@ def main(argv=None):
                 state['effective_lr']=c['optimizer']['param_groups'][0]['lr']
             state['last_validated_step'] = current_step
             if epoch_finished:state['last_validated_epoch'] = completed
-            persist(message='Лучшие веса обновлены' if improved else 'Улучшение validation не подтверждено')
-            print(f"Проверен шаг {current_step} (завершено эпох: {completed}): recall по меткам {state['validation']['recall']:.2%}, "
-                  f"ошибок в проверенном фоне {state['validation']['background_fp']}", flush=True)
+            persist(message='Best weights updated' if improved else 'No confirmed validation improvement')
+            print(f"Validated step {current_step} (completed epochs: {completed}): labelled-star recall {state['validation']['recall']:.2%}, "
+                  f"false positives in reviewed background {state['validation']['background_fp']}", flush=True)
             stop = STOP.exists() or (not args.no_early_stop and state["bad_epochs"]>=args.patience) or (epoch_finished and completed>=args.max_epochs)
             action="reload" if regressed and args.rollback_on_validation and not args.no_stability else "continue"
             lr=state["effective_lr"] if action=="reload" else c["optimizer"]["param_groups"][0]["lr"]
             return {"step":current_step,"action":"stop" if stop else action,"lr":lr}
 
         try:
-            persist(message='Подготовка автоматического обучения')
-            print(f"Обучающих фото с метками: {data['training_photos']}; "
-                  f"звёздных меток: {data['training_star_labels']}; GPU: {data['gpu_name']}", flush=True)
+            persist(message='Preparing automatic training')
+            print(f"Labeled training photos: {data['training_photos']}; "
+                  f"star labels: {data['training_star_labels']}; GPU: {data['gpu_name']}", flush=True)
             checkpoint = train_dir / 'last.pt'
             if not checkpoint.exists():
                 seed = ROOT / 'runs/fix_v7/last.pt'
@@ -450,10 +450,10 @@ def main(argv=None):
                         state.update(best_origin='initial_weights', best_step=int(c.get('step', 0)))
                         export_best(baseline, best_path, state['validation'])
                         shutil.copyfile(best_path, session / 'best.pt')
-                        persist(message='Сохранена исходная лучшая модель; начинаю сравнение эпох')
+                        persist(message='Initial best model saved; starting epoch comparisons')
             while True:
                 if STOP.exists():
-                    persist(stage='paused', message='Пауза. Для продолжения снова откройте запускатель.', child_pid=None)
+                    persist(stage='paused', message='Paused. Open the training launcher again to resume.', child_pid=None)
                     return
                 c = torch.load(checkpoint, map_location='cpu', weights_only=True) if checkpoint.exists() else {}
                 completed = int(c.get('epoch', 0))
@@ -464,13 +464,13 @@ def main(argv=None):
                 if checkpoint.exists() and (epoch_finished or interval_finished):
                     handle_validation(c,epoch_finished)
                 if not args.no_early_stop and state['bad_epochs'] >= args.patience:
-                    persist(stage='stopped_early', message='Обучение остановлено: качество не улучшается. Лучшие веса сохранены.', child_pid=None)
+                    persist(stage='stopped_early', message='Training stopped: no improvement. Best weights saved.', child_pid=None)
                     return
                 if completed >= args.max_epochs and int(c.get('next_batch', 0)) == 0:
-                    persist(stage='completed', message='Бюджет эпох исчерпан. Лучшие веса сохранены.', child_pid=None)
+                    persist(stage='completed', message='Epoch budget exhausted. Best weights saved.', child_pid=None)
                     return
                 if shutil.disk_usage(ROOT).free < 2 * 1024**3:
-                    raise RuntimeError('Свободное место стало меньше 2 GiB; обучение приостановлено.')
+                    raise RuntimeError('Less than 2 GiB disk space remains; training paused.')
                 command = ['-m', 'zenith.train', '--index', str(index), '--output', str(train_dir),
                     '--epochs', str(args.max_epochs), '--batch', '2', '--tile', '512',
                     '--lr', str(args.lr), '--augment', '--stop-file', str(STOP)]
@@ -481,13 +481,13 @@ def main(argv=None):
                 if not args.no_stability:command += ['--balanced-batches','--anchor-weights',str(anchor_path),'--anchor-strength',str(args.anchor_strength)]
                 command+=['--domain-balanced','--anchor-old-only','--spatial-only']
                 command += ['--persistent-validation',str(args.validation_steps)]
-                message=(f'Обучение до {args.max_epochs} эпох; автоостановка по validation отключена. Лучшие веса сохраняются отдельно.'
-                         if args.no_early_stop else 'Обучение на CUDA; автоостановка учитывает только полные эпохи без улучшения.')
+                message=(f'Training for up to {args.max_epochs} epochs; early stopping is off. Best weights are saved separately.'
+                         if args.no_early_stop else 'Training with CUDA; early stopping considers only full epochs without improvement.')
                 if state.get('last_update_accepted') is False and args.rollback_on_validation:
                     accepted_metrics=state.get('accepted_validation',{})
-                    message+=f" Последняя проба отклонена; восстановлена принятая модель {accepted_metrics.get('matched','—')}/{accepted_metrics.get('labels','—')}, lr={state.get('effective_lr',args.lr):.3g}."
+                    message+=f" Last candidate rejected; restored accepted model {accepted_metrics.get('matched','—')}/{accepted_metrics.get('labels','—')}, lr={state.get('effective_lr',args.lr):.3g}."
                 elif state.get('last_update_accepted') is False:
-                    message+=' Пробная модель учится без откатов; лучшие рабочие веса защищены от ухудшения.'
+                    message+=' Candidate training continues without rollback; best working weights remain protected.'
                 persist(stage='training', message=message, epoch=completed+1)
                 try:
                     run_child(command, 'training')
@@ -495,11 +495,11 @@ def main(argv=None):
                 except RuntimeError:
                     state['retries'] += 1
                     if state['retries'] > 2: raise
-                    persist(stage='recovering', message='Восстановление из последнего checkpoint после сбоя')
+                    persist(stage='recovering', message='Recovering from the latest checkpoint after failure')
                     time.sleep(2)
         except KeyboardInterrupt:
             STOP.touch()
-            persist(stage='paused', message='Обучение прервано. Checkpoint сохранён; можно продолжить.', child_pid=None)
+            persist(stage='paused', message='Training interrupted. Checkpoint saved; resuming is possible.', child_pid=None)
         except Exception as error:
             persist(stage='failed', message=str(error), child_pid=None)
             raise
