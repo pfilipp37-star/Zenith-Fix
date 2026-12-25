@@ -130,10 +130,10 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         result['seconds']=time.perf_counter()-start
         return result
     weights=str(Path(weights or DEFAULT_WEIGHTS).resolve());m=detector(weights)
-    if progress:progress('Находим звёздные кандидаты на полном снимке')
+    if progress:progress('Detecting star candidates at full image resolution')
     detections,heat=detect(photo,m);del heat
     h,w=rgb.shape[:2];neural=np.asarray([[s['y']+.5,s['x']+.5] for s in detections['stars']])
-    if len(neural)<6:raise PlateSolveError('Детектор нашёл слишком мало кандидатов для надёжной сверки с каталогом. Координаты не вычислены.')
+    if len(neural)<6:raise PlateSolveError('Too few star candidates were detected for a reliable catalogue match. No coordinates were calculated.')
     attempts=[]
     for size,mode in ((s,b) for s in dict.fromkeys(min(int(v),w,h) for v in crop_sizes) for b in ['clean','sensitive','soft']):
         opened=mode!='sensitive'
@@ -153,7 +153,7 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             distance,_=cKDTree(neural).query(centroids+[y0,x0]);centroids=centroids[distance<=10]
         attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,'neural_supported_photometric_sources':len(centroids),**hint})
         if len(centroids)<6:continue
-        if progress:progress(f'Сверяем с каталогом: участок {size} × {size}, опорных точек {len(centroids)}')
+        if progress:progress(f'Matching the star catalogue: region {size} × {size}, reference points {len(centroids)}')
         result=solver().solve_from_centroids(centroids,(size,size),pattern_checking_stars=16,
             match_radius=.004,match_threshold=1e-8,solve_timeout=3000 if hint else 6000,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
         attempts[-1]['matches']=int(result['Matches']) if result.get('Matches') is not None else None
@@ -186,4 +186,4 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             'seconds':time.perf_counter()-start,'gps_used':False,'attempts':attempts,
             'detector':'own_StarNet_proposals_with_photometric_centroid_refinement',
             'coordinate_convention':'normalised working photo pixels, x right/y down; rays right/down/forward'}
-    raise PlateSolveError('Проверили несколько способов обработки, но надёжной звёздной привязки пока нет. Снимок сохранён. Для определения места нужен ещё один кадр с большим участком неба.',attempts)
+    raise PlateSolveError('Several recognition strategies were attempted, but no reliable star-catalogue match was found. The photo was saved; try another with more visible sky.',attempts)
