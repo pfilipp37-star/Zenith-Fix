@@ -27,7 +27,7 @@ def test_gravity_navigation_math_without_heading_or_location_prior():
 
 
 def test_location_derived_attitude_cannot_be_used_as_independent_gravity():
-    with pytest.raises(ValueError,match='независимый'):
+    with pytest.raises(ValueError,match='independent'):
         solve_from_gravity([],[],[],'2026-12-25T18:00:00Z',[0,0,1],orientation_source='known_site_astrometric_fit')
 
 
