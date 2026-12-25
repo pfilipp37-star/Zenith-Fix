@@ -145,3 +145,33 @@ def test_measured_steep_tilt_rejects_manual_checkbox(monkeypatch,tmp_path):
     nav.run_solve(ident,'2026-12-25T18:00:00Z',True)
     assert nav.jobs[ident]['status']=='sky_only'
     assert nav.jobs[ident]['result']['location'] is None
+
+
+def test_navigation_rejects_one_false_catalogue_match():
+    from astropy.coordinates import SkyCoord,ITRS
+    from astropy.time import Time
+    from astropy import units as u
+    from astropy.utils import iers
+    iers.conf.auto_download=False
+    ra=np.array([5,12,20,28,37,48,57,70,83,100.])
+    dec=np.array([15,23,11,26,8,19,32,-5,40,-20.])
+    earth=SkyCoord(ra=ra*u.deg,dec=dec*u.deg,frame='icrs').transform_to(
+        ITRS(obstime=Time('2026-12-25T18:00:00Z'))).cartesian.xyz.value.T
+    earth/=np.linalg.norm(earth,axis=1)[:,None]
+    rays=earth.copy()
+    rays[4]=np.array([0.,0.,1.])  # One incorrect star identification.
+    result=solve_from_gravity(rays,ra,dec,'2026-12-25T18:00:00Z',
+                              [0,0,1],orientation_source='surveyed_gravity')
+    assert result['rejected_star_indices']==[4]
+    assert result['star_count']==9
+    assert result['input_star_count']==10
+    assert result['angular_rms_deg']<1e-4
+
+
+def test_navigation_does_not_hide_many_bad_matches():
+    ra=np.linspace(0,100,10)
+    dec=np.linspace(-30,30,10)
+    rays=np.tile([0.,0.,1.],(10,1))
+    with pytest.raises(ValueError):
+        solve_from_gravity(rays,ra,dec,'2026-12-25T18:00:00Z',
+                           [0,0,1],orientation_source='surveyed_gravity')
