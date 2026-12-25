@@ -208,6 +208,7 @@ async function checkJob(){
       $('stars').textContent='Matched '+s.star_count+' catalogue stars';
       $('constellations').textContent=(s.plate?.constellations||[]).join(' · ')||'No constellation labels available';
       setStatus('Preliminary location');
+      if(Number.isFinite(s.inlier_star_count))$('stars').textContent='Matched '+s.inlier_star_count+' verified stars'+(s.rejected_star_count?' · '+s.rejected_star_count+' outliers excluded':'');
     }else if(r.status==='retry'){setStatus('More data needed')}
     if(['done','sky_only'].includes(r.status)){$('download').href='/api/report/'+encodeURIComponent(active);$('download').hidden=false}
     ready();
