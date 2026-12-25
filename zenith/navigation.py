@@ -21,6 +21,47 @@ def proper_rotation(source,target):
     return rotation,error
 
 
+
+def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
+    """Fit attitude while rejecting a minority of mismatched star correspondences.
+
+    Deterministic leave-one-out hypotheses handle occasional false catalogue
+    matches. Report residuals only for accepted inliers; never silently accept
+    an underconstrained fit.
+    """
+    a=unit_rows(source);b=unit_rows(target)
+    if a.shape!=b.shape or a.ndim!=2 or a.shape[1]!=3 or len(a)<min_inliers:
+        raise ValueError('At least five matched stars are required')
+    if not math.isfinite(threshold_deg) or threshold_deg<=0:
+        raise ValueError('Invalid angular inlier threshold')
+    n=len(a)
+    candidates=[np.arange(n)]
+    if n>=min_inliers+1:
+        candidates.extend(np.delete(np.arange(n),i) for i in range(n))
+    best=None
+    for sample in candidates:
+        try:rotation,_=proper_rotation(a[sample],b[sample])
+        except ValueError:continue
+        residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
+        mask=residual<=threshold_deg
+        if mask.sum()<min_inliers:continue
+        score=(int(mask.sum()),-float(np.median(residual[mask])))
+        if best is None or score>best[0]:best=(score,mask)
+    if best is None:raise ValueError('Insufficient geometrically consistent star matches')
+    mask=best[1]
+    for _ in range(3):
+        rotation,_=proper_rotation(a[mask],b[mask])
+        residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
+        updated=residual<=threshold_deg
+        if updated.sum()<min_inliers:break
+        if np.array_equal(mask,updated):break
+        mask=updated
+    rotation,_=proper_rotation(a[mask],b[mask])
+    residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
+    if np.count_nonzero(mask)<min_inliers:raise ValueError('Too few consistent stars')
+    return rotation,residual,mask
+
+
 def parse_utc(value):
     t=datetime.fromisoformat(str(value).replace('Z','+00:00'))
     if t.tzinfo is None or t.utcoffset().total_seconds()!=0:raise ValueError('A UTC timestamp with Z or +00:00 is required')
@@ -48,7 +89,7 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     if up.shape!=(3,) or len(ra_deg)!=len(rays) or len(dec_deg)!=len(rays):raise ValueError('Observation dimensions do not match')
     stars=SkyCoord(ra=np.asarray(ra_deg)*u.deg,dec=np.asarray(dec_deg)*u.deg,frame='icrs')
     earth=unit_rows(stars.transform_to(ITRS(obstime=Time(t))).cartesian.xyz.value.T)
-    rotation,error=proper_rotation(rays,earth);rms=float(np.sqrt(np.mean(error**2)))
+    rotation,error,inliers=robust_rotation(rays,earth,threshold_deg=max_angular_rms_deg);rms=float(np.sqrt(np.mean(error[inliers]**2)))
     if rms>max_angular_rms_deg:raise ValueError(f'Star match is inconsistent: RMS {rms:.3f}°')
     normal=unit_rows(rotation@up)
     lat=float(np.rad2deg(np.arctan2(normal[2],np.hypot(normal[0],normal[1]))))
@@ -60,7 +101,7 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
         angular=values[0]+values[2]+3*rms
         radius=6371000*math.radians(angular)+6371000*7.292115e-5*abs(math.cos(math.radians(lat)))*values[1]
     return {'latitude':lat,'longitude':lon,'gps_used':False,'utc':t.isoformat(),'star_count':len(rays),
-        'angular_rms_deg':rms,'orientation_source':orientation_source,'up_camera':up.tolist(),
+        'angular_rms_deg':rms,'inlier_star_count':int(np.count_nonzero(inliers)),'rejected_star_count':int(len(rays)-np.count_nonzero(inliers)),'orientation_source':orientation_source,'up_camera':up.tolist(),
         'rotation_camera_to_itrs':rotation.tolist(),'estimated_radius_m':radius,
         'radius_kind':'conditional_input_error_envelope' if radius is not None else 'not_established',
         'uncertainty_source':uncertainty_source,'confidence_level':None,'geographic_accuracy_m':None,
