@@ -1,92 +1,90 @@
-# Zenith Fix — фактический отчёт
+# Zenith Fix — Technical Report
 
-Сформирован: 2026-12-22T13:11:57.582629+00:00. Все измерения ниже получены локально. **Результат: обученный проверяемый прототип; надёжная автоматическая геолокация не достигнута.**
+Generated: 2026-12-22 13:11:57 UTC. Measurements below were recorded locally during the original experiment. **Result: a trained, testable research prototype; reliable automatic geographic positioning has not been demonstrated.** Later code changes are documented separately in Git history.
 
-## Что выполнено
+## Data provenance and verification
 
-- Технически проверены 62,251 файлов изображений: полный decode, размеры и SHA-256; decode-ошибок 0. Это не означает исчерпывающую визуальную проверку звёзд на каждом снимке.
-- В ASI: 62 126 фотографий 2112×2048, 29 станций, один общий день 20.06.2022, маркер экспозиции 160. Их наличие не доказывает пригодность для звёздного обучения; все оставлены на карантине. Два точных дубля помечены в manifest и исключены из допуска в рабочую выборку, обе исходные копии сохранены.
-- Все 14 пользовательских ZIP сверены с опубликованными размером и контрольной суммой: совпало 14. Оригинальные ZIP не изменены.
-- ASI-фотографии и небольшие архивы распакованы без уменьшения. Ceilometer оставлен сжатым для места под CUDA: 6,05 ГБ NetCDF и графиков не нужны детектору; сам архив проверен.
-- В PDF 138 карточек. Для 113 карточек есть файл/кандидат издателя; для 25 оригинал не восстановлен. Эта цифра включает кандидатов с неподтверждённым соответствием карточке/сенсорному оригиналу и не является числом проверенных обучающих фотографий.
-- Восстановлены 82 JPEG ASCal 4056×3040 и сверены с опубликованным SHA256SUMS; также RAW/TIFF из других источников. Превью PDF и скриншоты не использованы в обучении. Телефонный JPEG 1400×1050 помещён в reference_only и исключён.
-- Доступные лицензии, авторы, даты и места записаны с источниками. Неизвестные значения и ограничения прав оставлены явными. Веса обучались только на ASCal CC BY 4.0, без предобученных параметров.
+- 62,251 image files were technically checked (full decode, dimensions, SHA-256); zero decode failures. This is not a comprehensive visual review.
+- 62,126 ASI frames (2112 × 2048) from 29 stations on June 20, 2022 were quarantined; their presence does not establish suitability for star training. Two exact duplicates were flagged and excluded from the working selection, with original copies retained.
+- All 14 supplied ZIP archives matched their published size and checksum; originals were preserved.
+- Original-resolution ASI images and small archives were extracted. The 6.05 GB ceilometer NetCDF/plot archive remained compressed to conserve GPU storage.
+- Of 138 PDF image cards, 113 had a publisher file or candidate and 25 lacked a recovered original. Candidate counts do not equal verified training images.
+- 82 original ASCal JPEGs (4056 × 3040) were restored and checked against SHA256SUMS, alongside RAW/TIFF from other sources. PDF previews, screenshots, and a 1400 × 1050 phone export were excluded from training.
+- Source links, licenses, authors, dates, locations, and unresolved usage restrictions were recorded. Model weights were trained only on ASCal CC BY 4.0, from random initialization.
 
-## Разметка и независимость
+## Dataset split and annotations
 
-| Раздел | Фотографии | Звёздные метки | Источник / независимость |
+| Split | Images | Catalogue-derived star labels | Independent source |
 |---|---:|---:|---|
-| train | 82 в индексе, 49 с обучающими пикселями | 10 990 | ASCal / ZRO, Испания; 14 ночей, одна камера |
-| validation | 1 | 650 | Liverpool SkyCamA, Ла-Пальма; иная камера, локация и дата |
-| test | 1 | 871 | DFN Forrest, Австралия; Nikon D810 NEF 7380×4928, иная локация/съёмка |
+| Train | 82 indexed; 49 with supervised pixels | 10,990 | ASCal / ZRO, Spain; 14 nights, one camera |
+| Validation | 1 | 650 | Liverpool SkyCamA, La Palma; separate camera/site/date |
+| Test | 1 | 871 | DFN Forrest, Australia; Nikon D810 NEF 7380 × 4928 |
 
-Метки — предварительные каталожные соответствия источника (silver), а не полная ручная истинная разметка. Для train отобраны однозначные соответствия с первоначальным расстоянием ≤1 px, высотой ≥15° и V≤5. У 33 кадров ASCal после такого отбора нет обучающего loss; отсутствие меток не делает их отрицательными.
+Labels are provisional source catalogue matches ("silver"), not exhaustively hand-verified ground truth. Training retained unambiguous initial matches within 1 px, altitude at least 15°, and V magnitude at most 5. Thirty-three ASCal frames had no supervised loss after filtering; unlabeled pixels were **not** treated as negatives.
 
-Явно просмотренный отрицательный фон: train 105,500 px в одном фото, validation 51,200 px, test 102,400 px. Это очень мало относительно размеров снимков. Все другие пиксели имеют mask=0. Повторение проверенных фоновых тайлов в батчах — балансировка; новые независимые примеры так не появляются.
+Explicitly reviewed negative background: 105,500 train pixels in one image; 51,200 validation pixels; 102,400 test pixels. All other pixels had mask=0. Repeating checked background tiles balances batches but does not create independent examples.
 
-Самолёты, спутники, шум, облака и фонари имеют отдельные поля/классы разметки. Проверены отдельные участки сенсорного шума и крупная область наземных искусственных огней. Подтверждённых классов самолётов/спутников и исчерпывающих масок облаков/фонарей недостаточно: отдельные метрики не вычислены. Непроверенные следы не названы самолётами или спутниками.
+Aircraft, satellites, sensor noise, clouds, and artificial lights have separate annotation fields, but verified examples and complete masks are insufficient for trustworthy class-specific metrics. Unverified streaks were not labeled as aircraft or satellites.
 
-Утечка контролируется объединением по локации, съёмке, точным/проверенным похожим дублям. Все ночи одной камеры ZRO находятся в train. Проверка split пройдена: три независимые группы. dHash служит поиском кандидатов, не доказательством дублирования. Городские кадры и телефоны вынесены из обучающей выборки; качество на них не установлено.
+Train/validation/test groups were separated by location, capture, and verified duplicates; all ZRO nights remained in training. dHash only flagged candidates for duplicate review. City and phone photographs were excluded from this training set, so performance on them is unknown.
 
-## Обучение и производительность
+## Training and compute
 
-- Собственная StarNet/U-Net: 118 913 параметров, случайная инициализация seed 20261222. Masked BCE; непроверенные пиксели дают нулевой градиент. Эта инварианта проверена тестом.
-- PyTorch 2.8.0+cu128, RTX 4060 Laptop GPU, CUDA 12.8, float16 autocast + GradScaler, AdamW, lr=0,001.
-- Тайлы 512×512, overlap 128; обработка исходного разрешения, края и углы включены. Отсутствие пропусков проверено на размерах 37×29, 1025×769 и 4056×3040. Для inference также проверяется положительный вес каждого пикселя.
-- Проба: 30 шагов; цикл 15.38 с, первый холодный батч 13.52 с, медиана после первых пяти 0.04288 с/batch из двух тайлов; 46.6 тайлов/с.
-- Пик PyTorch max_memory_allocated 2832.8 MiB (2.77 GiB). Проба batch 4 дала пик 3360.8 MiB без выигрыша в установившейся скорости; выбран batch 2.
-- Полное обучение: 2 эпохи, 4108 шагов, 243.42 с. Ниже loss усреднён по батчам с разным числом проверенных пикселей; он не является качеством полной картинки.
+- Custom StarNet/U-Net: **118,913 parameters**, random seed 20261222, masked BCE. Unreviewed pixels produce zero gradient (tested).
+- PyTorch 2.8.0+cu128; RTX 4060 Laptop GPU; CUDA 12.8; float16 autocast + GradScaler; AdamW; learning rate 0.001.
+- Original-resolution coverage using 512 × 512 tiles, overlap 128; edge and corner coverage checked on 37 × 29, 1025 × 769, and 4056 × 3040.
+- A 30-step speed sample took 15.38 s; cold first batch 13.52 s; median later batch 0.04288 s (two tiles), about 46.6 tiles/s.
+- Peak PyTorch allocation: 2,832.8 MiB (2.77 GiB). Batch 4 reached 3,360.8 MiB without a steady-state speed benefit; batch 2 was selected.
+- Two full epochs: 4,108 steps, 243.42 s. Batch loss is **not** a full-image accuracy metric.
 
-| Эпоха | Шагов | Средний batch loss | Медианный batch loss |
+| Epoch | Steps | Mean batch loss | Median batch loss |
 |---|---:|---:|---:|
 | 1 | 2054 | 0.0115892 | 0.0004506 |
 | 2 | 2054 | 0.0015527 | 0.0000618 |
 
-GPU-снимки в JSONL содержат utilization, занятую память, температуру и мощность. На установившихся шагах обычно наблюдалось около 70–87% загрузки и 72–77 °C. Это дискретные показания nvidia-smi, не непрерывная телеметрия.
+Discrete nvidia-smi samples showed approximately 70–87% GPU utilization and 72–77 °C during steady training; these are not continuous telemetry.
 
-## Независимая проверка
+## Independent image evaluation
 
-Порог 0,5; допуск 3 исходных пикселя; соответствия взаимно однозначные. Validation используется для выбора эпохи, test — один раз после выбора. **Recall ниже относится только к каталожным меткам и не является общей точностью детектора.**
+Threshold 0.5; 3-original-pixel matching tolerance; one-to-one correspondences. Validation selected the epoch; test was evaluated once after selection. **Recall is measured against available catalogue labels only, not against all actual stars.**
 
-| Проверка | Найдено / размечено | Recall по меткам | Все кандидаты | Ошибки в проверенном фоне | Непроверенные кандидаты | Медиана ошибки, px | Время, с |
+| Split | Matched / labeled | Label recall | All proposals | Errors in checked background | Unreviewed proposals | Median error | Runtime |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| validation, выбранная эпоха | 645 / 650 | 99.23% | 8,696 | 8 | 8,043 | 0.728 | 0.757 |
-| test, ранее не использовался | 826 / 871 | 94.83% | 275,555 | 193 | 274,536 | 1.939 | 9.503 |
+| Validation (selected epoch) | 645 / 650 | 99.23% | 8,696 | 8 | 8,043 | 0.728 px | 0.757 s |
+| Test | 826 / 871 | 94.83% | 275,555 | 193 | 274,536 | 1.939 px | 9.503 s |
 
-Выбрана эпоха 1. На validation эпоха 2 дала recall 98,00%, 57 ошибок в проверенном фоне и 12 073 кандидата; эпоха 1 — 99,23%, 8 и 8 696 соответственно. Все промежуточные веса сохранены.
+Epoch 1 was selected. On validation, epoch 2 produced 98.00% label recall, 57 checked-background errors, and 12,073 candidates; epoch 1 produced 99.23%, 8, and 8,696 respectively. Intermediate checkpoints were retained.
 
-**На test получено 275 555 кандидатов, из которых 274 536 находятся вне проверенных отрицательных областей и не сопоставлены имеющимся меткам; среди них могут быть как реальные неразмеченные звёзды, так и ошибки. При этом 193 срабатывания в проверенном шуме действительно ошибочны. Низкий train loss не устранил эту проблему. Прототип нельзя считать надёжным фильтром ложных звёзд.**
+**Critical limitation:** On test, 274,536 of 275,555 proposals were outside checked negative regions and unmatched to available labels; they may contain both real unlabeled stars and false positives. There were 193 confirmed errors in checked noise. Low training loss did not solve this issue. Full-image precision, F1, AP, phone/city generalization, and statistically robust uncertainty were not established: validation and test each contained only one image.
 
-Полноформатные precision, F1, AP, качество на телефонах/городах и статистическая неопределённость по независимым съёмкам не установлены: отрицательные регионы редки, а validation/test содержат по одному фото. Непроверенные пиксели не использованы для искусственного улучшения этих метрик.
+## Navigation and integration
 
-## Геолокация и интеграция
+The `ZenithFixDetector` adapter was tested on a real FITS image at native resolution. At the time of this original report, the existing application source was not available locally, so its UI/backend were not integrated during that experiment. **This historical statement does not describe the later GitHub application, which now contains a Flask backend and English web interface.**
 
-Подготовлен `ZenithFixDetector`: native-resolution detection → координаты/оценки. Импорт и обработка реального FITS через этот адаптер проверены; покрыты все пиксели. Исходный код существующего приложения Zenith Fix не найден (в C:\ZenithFix были только пустой manifest и папки сбора), поэтому изменение его интерфейса/бэкенда не выполнено.
+The astronomical module uses identified catalogue stars, UTC, calibrated camera rays, and independent camera/vertical orientation. It does not accept GPS as a location prior. Without an independently known vertical, it cannot establish a geographic position. An Astropy round-trip mathematical test is not a real-world geolocation accuracy measurement.
 
-Астрономический модуль принимает каталог, UTC и откалиброванные лучи/независимую ориентацию camera→ENU. Он не получает GPS и не принимает начальное местоположение. Без независимого направления зенита/ориентации он отказывается выдавать координаты. Есть математическая проверка round-trip Astropy, которая не использует фотографии и не является экспериментом географической точности.
+**Geographic error: unknown (`null`).** Independent IMU/gravity measurements, lens projection/distortion calibration, verified mid-exposure UTC, and held-out reference coordinates are required for an actual benchmark. ASCal station orientation fitted using known site coordinates cannot independently validate reverse geolocation.
 
-**Географическая ошибка: неизвестна (`null`).** Нужны независимые IMU/гравитационные измерения ориентации с ошибками, калибровка проекции/искажений, UTC середины экспозиции с известной точностью и достоверные координаты исключительно для оценки. Опубликованная ориентация ASCal построена с использованием положения станции и не даёт независимой проверки обратной геолокации. `capture_utc` в разметке/manifest означает начало экспозиции; для геометрии надо учитывать её длительность.
+## Next steps
 
-## Что нужно для следующего полноценного обучения
+1. Fully review real-sky regions across multiple cameras/sites, including negatives such as hot pixels, cloud, glare, streetlights, and aircraft/satellite trails supported by temporal evidence.
+2. Collect original-resolution, licensed single-exposure phone photos. Phone night mode often stacks frames; downscaled exports are inadequate.
+3. Build independent nights, sites, urban environments, and phone-camera examples for both validation and testing.
+4. Obtain verified UTC, independent orientation measurements, and reference coordinates **only for evaluation**, then report median/p90 geographic error and failure rate.
 
-1. Исчерпывающе просмотренные области реального неба на нескольких камерах/локациях: звёзды плюс отрицательные примеры шума, горячих пикселей, облаков, засветки и фонарей. Для самолётов/спутников — временные серии или другая проверка природы следов.
-2. Полноразмерные телефонные оригиналы с лицензией и доказательством одиночной экспозиции: встроенный night mode часто объединяет кадры. Имеющийся уменьшенный экспорт не подходит.
-3. Несколько независимых ночей и локаций в каждом внешнем разделе, включая городские и телефонные кадры. Одна фотография на раздел не даёт надёжной оценки переноса.
-4. Проверяемые время, координаты эталона и независимая ориентация для географического теста, плюс исходники приложения для реального подключения.
+## Storage and artifacts
 
-## Хранение и артефакты
+Working data including downloaded archives: 20.038 GB (18.662 GiB), below 24 GB and 24 GiB. Free space at report generation: 8.64 GiB. User-provided ZIP originals remained separately preserved; a checked installation wheel was deleted with official SHA-256 retained.
 
-Рабочие данные, включая скачанные архивы: 20.038 GB (18.662 GiB), меньше 24 GB и 24 GiB. Свободно при выпуске: 8.64 GiB. Пользовательские исходные ZIP сохранены отдельно и не дублировались целиком в рабочую папку. Установочный wheel после проверки удалён, официальный SHA-256 сохранён.
+- Prototype checkpoint: `weights/star_detector_prototype.pt` (490,661 bytes); SHA-256 `1897d8b22a2e1c7ee8a707ce05f41117aed0ab59e7fb4475debf2b5a0734d524`. All 118,913 parameters changed from initialization.
+- Training continuation: `runs/prototype/last.pt`; initialization, epoch_001, epoch_002, JSONL and runtime logs also saved. Resume was tested from step 30 to 35, restoring optimizer/scaler/RNG.
+- `manifest.csv` tracks photo provenance, SHA-256, dimensions, source, license, time/site and exclusions; `annotations/` stores points and sparse masks; `reports/` and `audit/` store metrics, checksums and logs.
+- `watch.py` reports checked image counts, epoch, loss, runtime, GPU and free space.
 
-- Готовые экспериментальные веса: `weights/star_detector_prototype.pt`, 490,661 байт; SHA-256 `1897d8b22a2e1c7ee8a707ce05f41117aed0ab59e7fb4475debf2b5a0734d524`. Все 118,913 параметров изменились относительно случайной инициализации.
-- Продолжение обучения: `runs/prototype/last.pt`; также initialization, epoch_001, epoch_002, JSONL и runtime. Проба возобновлена с шага 30 до 35, optimizer/scaler/RNG загружаются.
-- `manifest.csv`: фото, SHA-256, размеры, источник, лицензия, дата/место, статусы и исключения. `annotations/`: координаты и sparse masks. `reports/`: машинные метрики; `audit/`: контрольные суммы, поиск источников, журналы и ошибки.
-- `README.md`: запуск, проверка, установка, разметка и API. `watch.py`: число технически проверенных фото, эпоха, loss, время, GPU и свободное место.
+Sources: [ASCal](https://zenodo.org/records/23764194), [Eye2Sky](https://zenodo.org/records/12804613), [Eye2Sky format](https://eye2sky.de/data/data_description/), [DFN](https://zenodo.org/records/5763497), [Liverpool SkyCam](https://telescope.livjm.ac.uk/SkyCam/). Other file-specific terms are recorded in the manifest; quarantined or restricted files were not used for training.
 
-Основные источники: [ASCal](https://zenodo.org/records/23764194), [Eye2Sky](https://zenodo.org/records/12804613), [формат Eye2Sky](https://eye2sky.de/data/data_description/), [DFN](https://zenodo.org/records/5763497), [Liverpool SkyCam](https://telescope.livjm.ac.uk/SkyCam/). Условия остальных файлов указаны отдельно в manifest; обучение на карантинных/ограниченных файлах не проводилось.
+## Unrecovered PDF image cards
 
-## Невосстановленные карточки
+Preview images were not substituted for originals. Some links returned 403/404 or network errors; others pointed to a dataset/gallery without an unambiguous source frame. Details and RAW candidates are preserved in audit logs. Recovery work remains incomplete.
 
-Не заменены превью. Для части ссылок получены 403/404/сетевые ошибки; для других страница указывает набор/галерею без однозначного идентификатора исходного кадра. Подробные ответы, RAW-кандидаты и причины сохранены в audit. Не все перечисленные случаи доказанно невозможно восстановить; их поиск и проверка остаются незавершёнными.
-
-1, 2, 4, 7, 8, 16, 17, 18, 20, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 40, 41, 42, 52, 56.
+Card numbers: 1, 2, 4, 7, 8, 16, 17, 18, 20, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 40, 41, 42, 52, 56.
