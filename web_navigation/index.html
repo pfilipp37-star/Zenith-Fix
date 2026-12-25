@@ -51,7 +51,7 @@
         </div>
         <label class="level-check"><input type="checkbox" id="level"><span>I checked the level: the phone was screen-down with its rear camera facing straight up.</span></label>
         <button id="solve" class="button primary full solve-button" disabled><span>Analyze the stars</span><span aria-hidden="true">↗</span></button>
-        <p class="privacy"><span>◎</span> No GPS permission is requested. Photos and star calculations remain on your device.</p>
+        <p class="privacy"><span>◎</span> No GPS permission is requested. Photos and star calculations stay on your local Zenith Fix computer.</p>
         <div id="notice" class="notice" role="status" aria-live="polite">Choose a night-sky photo to begin.</div>
       </section>
 
@@ -65,13 +65,18 @@
             <button id="mapCity" type="button" class="map-tool" title="Inspect local streets and city labels" disabled>City view</button>
           </div>
         </div>
+        <form class="place-search" action="https://www.openstreetmap.org/search" method="get" target="_blank" rel="noopener noreferrer">
+          <label for="placeQuery">Explore a city, country, state or district</label>
+          <div class="place-search-row"><input id="placeQuery" name="query" type="search" placeholder="e.g. Tokyo, California, London…" minlength="2" maxlength="120" required autocomplete="off"><button type="submit" class="button secondary">Find on OSM ↗</button></div>
+          <small>Place search opens OpenStreetMap in a new tab; it does not change your calculated location.</small>
+        </form>
         <div class="map-shell">
           <div id="map" class="map-surface" aria-label="Interactive world map with country, region and city labels"></div>
           <canvas id="fallbackMap" class="fallback-map" aria-label="Offline country outline map" hidden></canvas>
           <div class="maphint" id="mapHint">Your estimated location will appear here</div>
           <div class="map-network-warning" id="mapOffline" hidden>Detailed map tiles are unavailable. Showing an offline world outline.</div>
         </div>
-        <p class="map-disclosure">Detailed place names and boundaries load from OpenStreetMap when online. The map provider can see the area displayed, but never receives your photo. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map credits</a></p>
+        <p class="map-disclosure">Detailed map labels require internet access. Tile servers see the displayed map area, not your photo; external place searches are sent to OpenStreetMap. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map credits</a></p>
         <div class="coordinates" id="coordinateValues" hidden>
           <div><small>LATITUDE</small><strong id="lat">—</strong></div>
           <div><small>LONGITUDE</small><strong id="lon">—</strong></div>
