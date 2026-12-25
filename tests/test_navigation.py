@@ -91,6 +91,56 @@ def test_unmeasured_tilt_never_produces_location(monkeypatch,tmp_path):
     monkeypatch.setattr(nav,'solve_photo',lambda *a,**k:{'star_count':20,'constellations':[]})
     def forbidden(*a,**k):raise AssertionError('No measured orientation')
     monkeypatch.setattr(nav,'solve_from_gravity',forbidden)
-    nav.run_solve(ident,'2024-11-04T04:26:09Z',True)
+    nav.run_solve(ident,'2024-11-04T04:26:09Z',False)
+    assert nav.jobs[ident]['status']=='sky_only'
+    assert nav.jobs[ident]['result']['location'] is None
+
+
+def test_confirmed_levelled_phone_makes_unvalidated_point_without_claimed_accuracy(monkeypatch,tmp_path):
+    import navigation_app as nav
+    ident='manually-levelled';(tmp_path/ident).mkdir()
+    (tmp_path/ident/'original.jpg').write_bytes(b'placeholder')
+    monkeypatch.setattr(nav,'RUNS',tmp_path)
+    monkeypatch.setattr(nav,'normalise_photo',lambda *a,**k:{})
+    monkeypatch.setattr(nav,'jobs',{ident:{'id':ident,'photo_sha256':'test-only','metadata':{}}})
+    monkeypatch.setattr(nav,'known_allsky',lambda digest:False)
+    monkeypatch.setattr(nav,'solve_photo',lambda *a,**k:{
+        'star_count':6,'constellations':['Orion'],
+        'camera_rays':[[0,0,1]]*6,'ra_deg':[1,2,3,4,5,6],
+        'dec_deg':[7,8,9,10,11,12]})
+    def fake_solver(*args,**kwargs):
+        assert kwargs['orientation_source']=='manual_level_checked'
+        assert kwargs['orientation_error_deg'] is None
+        assert kwargs['utc_error_s'] is None
+        assert kwargs['camera_alignment_error_deg'] is None
+        return {'latitude':50.,'longitude':10.,'angular_rms_deg':0.01,
+                'estimated_radius_m':None,'geographic_accuracy_m':None}
+    monkeypatch.setattr(nav,'solve_from_gravity',fake_solver)
+    nav.run_solve(ident,'2026-12-25T18:00:00Z',True)
+    result=nav.jobs[ident]['result']
+    assert nav.jobs[ident]['status']=='done'
+    assert result['orientation_source'] == 'manual_level_checked'
+    assert result['manual_level_confirmed'] is True
+    assert result['location_confirmed'] is False
+    assert result['estimated_radius_m'] is None
+    assert result['assumed_angular_bound_deg'] is None
+    with nav.app.test_client() as client:
+        assert client.get('/api/job/'+ident).json['status']=='done'
+        assert client.get('/api/report/'+ident).status_code==200
+
+
+def test_measured_steep_tilt_rejects_manual_checkbox(monkeypatch,tmp_path):
+    import navigation_app as nav
+    ident='steep';(tmp_path/ident).mkdir()
+    (tmp_path/ident/'original.jpg').write_bytes(b'placeholder')
+    monkeypatch.setattr(nav,'RUNS',tmp_path)
+    monkeypatch.setattr(nav,'normalise_photo',lambda *a,**k:{'zenith_tilt_deg':9.})
+    monkeypatch.setattr(nav,'jobs',{ident:{'id':ident,'photo_sha256':'test-only','metadata':{}}})
+    monkeypatch.setattr(nav,'known_allsky',lambda digest:False)
+    monkeypatch.setattr(nav,'solve_photo',lambda *a,**k:{'star_count':6,'constellations':[]})
+    def forbidden(*args,**kwargs):
+        raise AssertionError('Measured steep tilt must not be overridden')
+    monkeypatch.setattr(nav,'solve_from_gravity',forbidden)
+    nav.run_solve(ident,'2026-12-25T18:00:00Z',True)
     assert nav.jobs[ident]['status']=='sky_only'
     assert nav.jobs[ident]['result']['location'] is None
