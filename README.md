@@ -26,3 +26,7 @@ Run tests with `python -m pytest`. Read `ZENITH_MODE.md` for the capture protoco
 Historical `.pt` checkpoints are included under `runs/`. The latest published active-run weights are point-in-time snapshots; ongoing training on another computer may be further advanced.
 
 Original photos, personal metadata, training logs and local caches are excluded from this public repository. Historical reports describe their original experiments and may use their authors' original language.
+
+## ForgeHacks December 2026
+
+See [FORGEHACKS_SUBMISSION.md](FORGEHACKS_SUBMISSION.md) for the Open Innovation pitch, demo script, reproducibility steps, and submission checklist. The latest navigation fit can reject isolated inconsistent star matches and reports accepted/rejected counts; this is **not** a measured improvement in geographic accuracy. The map also supports coordinate inspection and an optional latitude/longitude grid. Independent phone-photo validation remains necessary before making any accuracy claims.
