@@ -1,0 +1,189 @@
+"""Local catalogue identification, using Zenith Fix neural proposals and photometric centroids."""
+import json,hashlib,time
+from pathlib import Path
+from functools import lru_cache
+import numpy as np
+from scipy.spatial import cKDTree
+from PIL import Image,ImageOps
+from .infer import detect,load_model
+from .image_io import read_rgb
+from .star_catalog import load_catalogue
+from .navigation import proper_rotation,unit_rows,parse_utc
+
+ROOT=Path(__file__).resolve().parents[1]
+DEFAULT_WEIGHTS=ROOT/'weights/star_detector_best_step46000_test_2a9c693d.pt'
+
+
+class PlateSolveError(ValueError):
+    def __init__(self,message,attempts=None):
+        super().__init__(message)
+        self.attempts=attempts or []
+
+
+def normalise_photo(source,destination):
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    whitelist={}
+    with Image.open(source) as im:
+        exif=im.getexif()
+        try:extra=exif.get_ifd(34665)
+        except Exception:extra={}
+        for key,name in [(36867,'datetime_original'),(36881,'offset_original'),(37521,'subsec_original'),
+                         (33434,'exposure_s'),(41989,'focal_35mm'),(37386,'focal_mm')]:
+            value=extra.get(key,exif.get(key))
+            if value is not None:
+                try:whitelist[name]=float(value) if key in [33434,41989,37386] else str(value)
+                except Exception:pass
+        for key,name in [(271,'make'),(272,'model'),(274,'exif_orientation')]:
+            if key in exif:whitelist[name]=str(exif[key])
+        # Read only Apple's acceleration tag, never the GPS IFD. Use magnitude
+        # of tilt as an error bound; do not guess the image-axis transformation.
+        if str(exif.get(271,'')).lower()=='apple':
+            try:
+                import struct,math
+                note=extra.get(37500,b'')
+                if note[:14]==b'Apple iOS\x00\x00\x01MM':
+                    count=struct.unpack_from('>H',note,14)[0]
+                    for i in range(count):
+                        tag,kind,n,offset=struct.unpack_from('>HHII',note,16+12*i)
+                        if tag==8 and kind==10 and n==3:
+                            pairs=[struct.unpack_from('>ii',note,offset+8*j) for j in range(3)]
+                            a=np.array([v/d for v,d in pairs])
+                            if .97<np.linalg.norm(a)<1.03 and a[2]>.95:
+                                whitelist['zenith_tilt_deg']=float(np.rad2deg(np.arctan2(np.linalg.norm(a[:2]),a[2])))
+                                whitelist['vertical_evidence']='apple_acceleration_approximate_axis_bound'
+                            break
+            except (ValueError,TypeError,ZeroDivisionError,struct.error):pass
+        work=ImageOps.exif_transpose(im).convert('RGB');work.info.clear();work.save(destination,format='PNG')
+        whitelist['width'],whitelist['height']=work.size
+    # GPS IFD is deliberately never read; working PNG has no original EXIF.
+    whitelist['gps_read']=False
+    whitelist['multi_frame']=extra.get(42080) in [2,3]
+    if whitelist.get('datetime_original') and whitelist.get('offset_original'):
+        from datetime import datetime,timezone
+        try:
+            base=whitelist['datetime_original'].replace(':','-',2).replace(' ','T')
+            sub=whitelist.get('subsec_original','')
+            value=base+('.'+sub if sub.isdigit() else '')+whitelist['offset_original']
+            whitelist['utc_from_exif']=datetime.fromisoformat(value).astimezone(timezone.utc).isoformat()
+        except ValueError:pass
+    return whitelist
+
+
+@lru_cache(maxsize=1)
+def solver():
+    import tetra3
+    return tetra3.Tetra3()
+
+
+@lru_cache(maxsize=2)
+def detector(weights):return load_model(weights,allow_prototype=True)[0]
+
+
+def camera_rays(centroids,size,fov_deg,distortion=0):
+    # Exact documented Tetra3 undistortion; convert its pixel-centre convention
+    # into right/down/forward camera axes. No station calibration or GPS used.
+    from tetra3.tetra3 import _undistort_centroids
+    yx=np.asarray(centroids,float)
+    if distortion is not None and distortion!=0:yx=_undistort_centroids(yx,size,float(distortion))
+    h,w=size;f=(w/2)/np.tan(np.deg2rad(fov_deg)/2)
+    return unit_rows(np.column_stack(((yx[:,1]-w/2)/f,(yx[:,0]-h/2)/f,np.ones(len(yx)))))
+
+
+def catalogue_at_time(hips,utc,fallback):
+    from astropy import units as u
+    from astropy.coordinates import SkyCoord
+    from astropy.time import Time
+    import warnings
+    cat=load_catalogue();lookup={int(s[0]):s for s in cat}
+    ra=[];dec=[];used=[]
+    for i,hip in enumerate(hips):
+        row=lookup.get(int(hip))
+        if row is None:continue
+        star=SkyCoord(ra=row[1]*u.deg,dec=row[2]*u.deg,pm_ra_cosdec=row[4]*u.mas/u.yr,
+            pm_dec=row[5]*u.mas/u.yr,obstime=Time(1991.25,format='jyear'),frame='icrs')
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore');star=star.apply_space_motion(new_obstime=Time(parse_utc(utc)))
+        ra.append(float(star.ra.deg));dec.append(float(star.dec.deg));used.append(i)
+    return ra,dec,used
+
+
+def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350),*,allow_contrast=True,focal_35mm=None,progress=None):
+    import tetra3,torch
+    from astropy import units as u
+    from astropy.coordinates import SkyCoord
+    parse_utc(utc);torch.set_num_threads(3);start=time.perf_counter()
+    with read_rgb(photo) as im:rgb=np.asarray(im).copy()
+    # Dark 8-bit photographs can have all stellar signal below the network's
+    # training range. Stretch intensities only; preserve every pixel coordinate.
+    lo,hi=np.percentile(rgb,[1,99.9])
+    if allow_contrast and hi<80 and hi>lo:
+        import tempfile
+        from .image_io import scientific_scale
+        with tempfile.TemporaryDirectory(prefix='zenith_photometry_') as folder:
+            adjusted=Path(folder)/'contrast.png'
+            Image.fromarray(scientific_scale(rgb)).save(adjusted)
+            result=solve_photo(adjusted,utc,weights,crop_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress)
+        result.update(photo_sha256=hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
+            preprocessing={'method':'linear_percentile_1_99.9','low':float(lo),'high':float(hi),
+                           'resized':False,'original_changed':False})
+        result['seconds']=time.perf_counter()-start
+        return result
+    weights=str(Path(weights or DEFAULT_WEIGHTS).resolve());m=detector(weights)
+    if progress:progress('Находим звёздные кандидаты на полном снимке')
+    detections,heat=detect(photo,m);del heat
+    h,w=rgb.shape[:2];neural=np.asarray([[s['y']+.5,s['x']+.5] for s in detections['stars']])
+    if len(neural)<6:raise PlateSolveError('Детектор нашёл слишком мало кандидатов для надёжной сверки с каталогом. Координаты не вычислены.')
+    attempts=[]
+    for size,mode in ((s,b) for s in dict.fromkeys(min(int(v),w,h) for v in crop_sizes) for b in ['clean','sensitive','soft']):
+        opened=mode!='sensitive'
+        hint={}
+        if focal_35mm is not None and 5<float(focal_35mm)<500:
+            sensor_width_35=43.2666153*w/np.hypot(w,h)
+            fov=float(np.rad2deg(2*np.arctan(size*sensor_width_35/(2*w*float(focal_35mm)))))
+            hint={'fov_estimate':fov,'fov_max_error':max(2,.12*fov)}
+            if fov>34:continue
+        x0,y0=(w-size)//2,(h-size)//2;crop=rgb[y0:y0+size,x0:x0+size].mean(axis=2)
+        if mode=='soft':
+            from scipy.ndimage import gaussian_filter
+            crop=gaussian_filter(crop,.8)
+        centroids=tetra3.get_centroids_from_image(crop,sigma=3,min_area=4 if opened else 3,max_area=250 if opened else 600,
+            max_axis_ratio=2.5 if opened else 4,max_returned=80 if opened else 100,binary_open=opened)
+        if len(centroids):
+            distance,_=cKDTree(neural).query(centroids+[y0,x0]);centroids=centroids[distance<=10]
+        attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,'neural_supported_photometric_sources':len(centroids),**hint})
+        if len(centroids)<6:continue
+        if progress:progress(f'Сверяем с каталогом: участок {size} × {size}, опорных точек {len(centroids)}')
+        result=solver().solve_from_centroids(centroids,(size,size),pattern_checking_stars=16,
+            match_radius=.004,match_threshold=1e-8,solve_timeout=3000 if hint else 6000,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
+        attempts[-1]['matches']=int(result['Matches']) if result.get('Matches') is not None else None
+        attempts[-1]['rmse_arcsec']=float(result['RMSE']) if result.get('RMSE') is not None else None
+        if result.get('Matches') is None or result['Matches']<6 or result['RMSE']>180:continue
+        ids=result.get('matched_catID')
+        if ids is None:continue
+        ra,dec,used=catalogue_at_time(ids,utc,result['matched_stars'])
+        if len(ra)<6:continue
+        rays=camera_rays(np.asarray(result['matched_centroids'])[used],(size,size),result['FOV'],result['distortion'])
+        xyz=unit_rows(SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).cartesian.xyz.value.T)
+        rotation,error=proper_rotation(rays,xyz)
+        constellations=SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).get_constellation()
+        matched=[]
+        for j,i in enumerate(used):
+            y,x=result['matched_centroids'][i]
+            matched.append({'hip':int(ids[i]),'ra':ra[j],'dec':dec[j],'x':float(x+x0-.5),'y':float(y+y0-.5),
+                'camera_ray':rays[j].tolist(),'constellation':str(constellations[j])})
+        boresight=rotation@np.array([0.,0.,1.])
+        return {'status':'sky_identified','photo_sha256':hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
+            'weights_sha256':hashlib.sha256(Path(weights).read_bytes()).hexdigest(),'neural_candidates':len(neural),
+            'star_count':len(matched),'stars':matched,'constellations':sorted(set(map(str,constellations))),
+            'camera_rays':rays.tolist(),'ra_deg':ra,'dec_deg':dec,'utc':utc,
+            'pointing_ra_deg':float(np.rad2deg(np.arctan2(boresight[1],boresight[0]))%360),
+            'pointing_dec_deg':float(np.rad2deg(np.arcsin(boresight[2]))),
+            'rotation_camera_to_icrs':rotation.tolist(),
+            'angular_rms_deg':float(np.sqrt(np.mean(error**2))),'plate_rmse_arcsec':float(result['RMSE']),
+            'plate_false_match_probability':float(result['Prob']),'fov_crop_deg':float(result['FOV']),
+            'crop':[x0,y0,size,size],'distortion':float(result['distortion']),
+            'seconds':time.perf_counter()-start,'gps_used':False,'attempts':attempts,
+            'detector':'own_StarNet_proposals_with_photometric_centroid_refinement',
+            'coordinate_convention':'normalised working photo pixels, x right/y down; rays right/down/forward'}
+    raise PlateSolveError('Проверили несколько способов обработки, но надёжной звёздной привязки пока нет. Снимок сохранён. Для определения места нужен ещё один кадр с большим участком неба.',attempts)

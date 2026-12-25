@@ -1,0 +1,178 @@
+"""Local, GPS-free zenith-photo prototype. No location permissions or GPS EXIF reader."""
+import argparse,hashlib,json,math,socket,threading,traceback,uuid,shutil
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+from pathlib import Path
+from flask import Flask,request,jsonify,send_file,send_from_directory
+from PIL import Image
+from zenith.plate import normalise_photo,solve_photo
+from zenith.navigation import solve_from_gravity,parse_utc
+
+ROOT=Path(__file__).resolve().parent
+WEB=ROOT/'web_navigation';RUNS=ROOT/'navigation_runs';RUNS.mkdir(exist_ok=True)
+app=Flask(__name__,static_folder=None);app.config['MAX_CONTENT_LENGTH']=100*1024**2
+pool=ThreadPoolExecutor(max_workers=1);jobs={};lock=threading.Lock()
+
+
+def known_allsky(digest):
+    # File provenance only. No site coordinates, fitted tilt or catalogue pairs.
+    manifest=ROOT/'data/ascal/frames/ascal-oja-data/frames/SHA256SUMS'
+    return manifest.exists() and digest in {line.split()[0].lower() for line in manifest.read_text().splitlines() if line.strip()}
+
+
+for status_path in RUNS.glob('*/status.json'):
+    try:
+        recovered=json.loads(status_path.read_text(encoding='utf-8'))
+        if recovered['id']!=status_path.parent.name:continue
+        if recovered.get('status') in {'queued','working'}:
+            recovered.update(status='retry',message='Приложение было перезапущено. Снимок сохранён; можно повторить обработку.')
+        jobs[recovered['id']]=recovered
+    except (ValueError,KeyError,OSError):pass
+
+
+def store(job):
+    (RUNS/job['id']/'status.json').write_text(json.dumps(job,ensure_ascii=False,indent=2),encoding='utf-8')
+
+
+def run_solve(ident,utc,confirmed):
+    job=jobs[ident];folder=RUNS/ident
+    try:
+        job.update(status='working',message='Находим звёзды и сверяем с каталогом');store(job)
+        original=next(folder.glob('original.*'))
+        job['metadata'].update(normalise_photo(original,folder/'working.png'))
+        def progress(message):job.update(message=message);store(job)
+        plate=solve_photo(folder/'working.png',utc,focal_35mm=job['metadata'].get('focal_35mm'),progress=progress)
+        (folder/'sky_solution.json').write_text(json.dumps(plate,ensure_ascii=False,indent=2),encoding='utf-8')
+        if known_allsky(job['photo_sha256']):
+            job.update(status='sky_only',message='Звёзды опознаны. Это архивный кадр всенебесной камеры, а не горизонтально установленного телефона. Место по нему не вычисляется.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
+            store(job);return
+        tilt=job['metadata'].get('zenith_tilt_deg')
+        bounded=tilt is not None and 0<=tilt<=5
+        if not bounded:
+            job.pop('result',None)
+            job.update(status='sky_only',message='Звёзды опознаны. В файле нет подходящего замера наклона телефона; место не вычислено.',
+                result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
+            store(job);return
+        job.update(message='Рассчитываем место по направлению зенита и времени');store(job)
+        source='approximate_zenith_bounded_by_accelerometer' if bounded else 'levelled_zenith_attestation'
+        level_error=max(1,float(tilt)+.5) if bounded else 1
+        # Demo assumption only. Larger measured tilts must expand the envelope.
+        alignment_error=1
+        solution=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],utc,[0,0,1],
+            orientation_source=source,orientation_error_deg=level_error,utc_error_s=30 if bounded else 10,
+            camera_alignment_error_deg=alignment_error,uncertainty_source='assumed_demo_bounds_not_measured')
+        solution.update(photo_sha256=job['photo_sha256'],plate=plate,
+            level_evidence='Approximate optical-axis estimate; acceleration tilt is included in angular error bound, not used as a calibrated camera-frame vector.' if bounded else 'User attested independently levelled, rear camera facing zenith; no reference site fitted orientation.',
+            measured_body_tilt_deg=tilt,orientation_error_bound_deg=level_error,camera_alignment_error_bound_deg=alignment_error,
+            assumed_angular_bound_deg=level_error+alignment_error+3*solution['angular_rms_deg'],
+            location_confirmed=False)
+        (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
+        job.update(status='done',message='Получена предварительная оценка',result=solution);store(job)
+    except Exception as error:
+        (folder/'error.log').write_text(traceback.format_exc(),encoding='utf-8')
+        if hasattr(error,'attempts'):
+            (folder/'diagnostics.json').write_text(json.dumps(error.attempts,indent=2),encoding='utf-8')
+        job.update(status='retry',message=str(error)[:1200]);store(job)
+
+
+@app.get('/')
+def home():return send_from_directory(WEB,'index.html')
+
+
+@app.get('/assets/<path:name>')
+def asset(name):return send_from_directory(WEB,name)
+
+
+@app.get('/api/status')
+def status():
+    return jsonify({'service':'Zenith Fix — zenith mode','gps_enabled':False,'originals_kept':True,
+        'confirmed_phone_geolocations':0,'mode':'experimental_awaiting_real_levelled_phone_capture'})
+
+
+@app.post('/api/photo')
+def upload():
+    if shutil.disk_usage(ROOT).free<2*1024**3:return jsonify(error='Недостаточно места для сохранения оригинала'),507
+    f=request.files.get('photo')
+    if not f:return jsonify(error='Выберите оригинальный снимок'),400
+    suffix=Path(f.filename or '').suffix.lower()
+    if suffix not in {'.jpg','.jpeg','.png','.heic','.heif'}:return jsonify(error='Поддерживаются HEIC, JPEG и PNG'),400
+    ident=uuid.uuid4().hex;folder=RUNS/ident;folder.mkdir()
+    original=folder/('original'+suffix);f.save(original)
+    try:
+        metadata=normalise_photo(original,folder/'working.png')
+        with Image.open(folder/'working.png') as im:
+            im.thumbnail((1200,1200));im.info.clear();im.save(folder/'preview.jpg',quality=90)
+        job={'id':ident,'status':'ready','metadata':metadata,'photo_sha256':hashlib.sha256(original.read_bytes()).hexdigest(),
+            'message':'Оригинал сохранён','created_utc':datetime.now(timezone.utc).isoformat()}
+        metadata['archival_allsky']=known_allsky(job['photo_sha256'])
+        with lock:jobs[ident]=job
+        store(job);return jsonify(job)
+    except Exception:
+        return jsonify(error='Не удалось прочитать снимок. Выберите оригинальный HEIC или JPEG.'),400
+
+
+@app.post('/api/solve')
+def solve():
+    data=request.get_json(silent=True) or {}
+    if set(data)-{'id','utc','zenith_confirmed'}:return jsonify(error='Расчёт принимает только снимок, время и подтверждение направления вверх'),400
+    job=jobs.get(data.get('id'))
+    if job is None:return jsonify(error='Сначала загрузите снимок'),404
+    try:parse_utc(data.get('utc'))
+    except Exception:return jsonify(error='Нужно точное время съёмки'),400
+    bounded=job['metadata'].get('zenith_tilt_deg',99)<=5
+    with lock:
+        if any(j['status'] in {'working','queued'} for j in jobs.values()):return jsonify(error='Уже обрабатывается снимок. Дождитесь результата.'),409
+        job.pop('result',None)
+        job.update(status='queued',message='Снимок в очереди',utc=data['utc']);store(job)
+        pool.submit(run_solve,job['id'],data['utc'],data.get('zenith_confirmed') is True)
+    return jsonify(id=job['id'],status=job['status'])
+
+
+@app.get('/api/job/<ident>')
+def job_status(ident):
+    job=jobs.get(ident)
+    if job is None:return jsonify(error='Снимок не найден'),404
+    # Older saved estimates may have assumed a level camera without evidence.
+    if job.get('status')=='done' and job.get('result',{}).get('orientation_source')=='levelled_zenith_attestation':
+        plate=job['result'].get('plate')
+        if plate:
+            return jsonify({**job,'status':'sky_only','message':'Звёзды опознаны. Старый расчёт места скрыт: наклон не измерен.',
+                'result':{'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None}})
+    return jsonify(job)
+
+
+@app.get('/api/preview/<ident>')
+def preview(ident):
+    if ident not in jobs:return jsonify(error='Снимок не найден'),404
+    return send_file(RUNS/ident/'preview.jpg')
+
+
+@app.get('/api/report/<ident>')
+def report(ident):
+    if ident not in jobs or jobs[ident]['status'] not in {'done','sky_only'}:return jsonify(error='Расчёт ещё не готов'),404
+    if jobs[ident].get('result',{}).get('orientation_source')=='levelled_zenith_attestation':
+        return jsonify(error='Старый расчёт места не подтверждён замером наклона'),409
+    name='sky_solution.json' if jobs[ident]['status']=='sky_only' else 'solution.json'
+    return send_file(RUNS/ident/name,as_attachment=True,download_name='zenith-fix-result.json')
+
+
+@app.get('/api/reference-sky')
+def reference():
+    p=ROOT/'reports/navigation/real_frame_sky_solution.json'
+    if not p.exists():return jsonify(error='Контрольная звёздная привязка ещё не готова'),404
+    data=json.loads(p.read_text(encoding='utf-8'))
+    return jsonify({'status':'sky_only_reference','star_count':data['star_count'],'constellations':data['constellations'],
+        'rmse_arcsec':data['plate_rmse_arcsec'],'gps_used':False,'location':None,
+        'message':'Реальный контрольный RAW: каталоговая привязка без GPS. Место не вычислялось — независимого замера уровня для этого кадра нет.'})
+
+
+@app.errorhandler(413)
+def too_big(error):return jsonify(error='Файл больше 100 МБ. Выберите HEIC или JPEG исходного снимка.'),413
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--host',default='0.0.0.0');p.add_argument('--port',type=int,default=8765);a=p.parse_args()
+    app.run(host=a.host,port=a.port,threaded=True,debug=False,use_reloader=False)
+
+
+if __name__=='__main__':main()

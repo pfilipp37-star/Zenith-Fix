@@ -1,0 +1,5 @@
+{
+  "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F239%2Fhip_main&-out=HIP,RAICRS,DEICRS,Vmag,pmRA,pmDE&-out.max=unlimited",
+  "sha256": "653029c3d1e0cf500b270188092108375a30dcfb9eaa5db426fa351593664760",
+  "source": "ESA 1997 / CDS Hipparcos catalogue I/239/hip_main"
+}
