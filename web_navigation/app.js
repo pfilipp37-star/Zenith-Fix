@@ -16,7 +16,7 @@ function captureUtc(){
 }
 function ready(){
   const validTime=Number.isFinite(new Date($('captureTime').value).getTime());
-  $('solve').disabled=!active||!validTime||activeTiltInvalid||(!activeArchive&&!activeBounded&&!$('level').checked);
+  $('solve').disabled=!active||!validTime||(!$('gravityRecord').files.length&&(activeTiltInvalid||(!activeArchive&&!activeBounded&&!$('level').checked)));
 }
 function wrap(lon){return ((lon+180)%360+360)%360-180}
 function offlineXY(lon,lat,w,h){
@@ -164,6 +164,7 @@ async function upload(file){
 $('file').addEventListener('change',e=>upload(e.target.files[0]));
 $('camera').addEventListener('change',e=>upload(e.target.files[0]));
 $('level').addEventListener('change',ready);
+$('gravityRecord').addEventListener('change',ready);
 $('captureTime').addEventListener('input',ready);
 $('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('dragover')});
 $('drop').addEventListener('dragleave',()=>{$('drop').classList.remove('dragover')});
@@ -172,7 +173,9 @@ $('solve').addEventListener('click',async()=>{
   if(!active)return;
   try{
     $('solve').disabled=true;setStatus('Matching stars',true);show('Detecting stars and matching the catalogue…');
-    const response=await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:active,utc:captureUtc(),zenith_confirmed:$('level').checked})});
+    const gravityFile=$('gravityRecord').files[0];
+    const gravityRecord=gravityFile?JSON.parse(await gravityFile.text()):null;
+    const response=await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:active,utc:captureUtc(),zenith_confirmed:$('level').checked,gravity_record:gravityRecord})});
     const r=await response.json();if(!response.ok)throw Error(r.error||'Failed to start analysis.');
     clearInterval(poll);poll=setInterval(checkJob,1200);await checkJob();
   }catch(error){show(error.message,true);setStatus('Try again');ready()}
