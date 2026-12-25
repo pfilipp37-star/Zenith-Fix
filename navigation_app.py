@@ -7,6 +7,7 @@ from flask import Flask,request,jsonify,send_file,send_from_directory
 from PIL import Image
 from zenith.plate import normalise_photo,solve_photo
 from zenith.navigation import solve_from_gravity,parse_utc
+from zenith.calibration import calibrated_vertical
 
 ROOT=Path(__file__).resolve().parent
 WEB=ROOT/'web_navigation';RUNS=ROOT/'navigation_runs';RUNS.mkdir(exist_ok=True)
@@ -34,7 +35,7 @@ def store(job):
     (RUNS/job['id']/'status.json').write_text(json.dumps(job,ensure_ascii=False,indent=2),encoding='utf-8')
 
 
-def run_solve(ident,utc,confirmed):
+def run_solve(ident,utc,confirmed,gravity_record=None):
     job=jobs[ident];folder=RUNS/ident
     try:
         job.update(status='working',message='Detecting stars and matching the catalogue');store(job)
@@ -52,7 +53,8 @@ def run_solve(ident,utc,confirmed):
         # screen-down, rear camera facing the zenith. Never override a measured
         # tilt >5 degrees with a checkbox.
         manually_levelled=(confirmed is True and tilt is None)
-        if not (measured_level or manually_levelled):
+        calibrated=calibrated_vertical(gravity_record,job['photo_sha256'],utc) if gravity_record is not None else None
+        if not (calibrated or measured_level or manually_levelled):
             job.pop('result',None)
             reason=('Measured tilt is too large for camera-up navigation. '
                     'Level the phone and take a new photo.'
@@ -63,7 +65,13 @@ def run_solve(ident,utc,confirmed):
                 result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
             store(job);return
         job.update(message='Calculating a preliminary position from the stars and capture time');store(job)
-        if measured_level:
+        up_camera=[0,0,1]
+        if calibrated:
+            up_camera,(level_error,utc_error,alignment_error)=calibrated
+            source='accelerometer_capture'
+            uncertainty='supplied_calibration_bounds_not_independently_verified'
+            evidence='Capture-time sensor up vector transformed using supplied camera alignment calibration.'
+        elif measured_level:
             source='approximate_zenith_bounded_by_accelerometer'
             level_error=max(1,float(tilt)+.5)
             utc_error=30
@@ -79,11 +87,11 @@ def run_solve(ident,utc,confirmed):
             alignment_error=None
             uncertainty='manual_level_uncertainty_not_measured'
             evidence='User checked a level surface and confirmed screen-down, rear camera facing the sky. No measured tilt or calibrated angular uncertainty.'
-        solution=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],utc,[0,0,1],
+        solution=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],utc,up_camera,
             orientation_source=source,orientation_error_deg=level_error,utc_error_s=utc_error,
             camera_alignment_error_deg=alignment_error,uncertainty_source=uncertainty)
         angular_bound=(level_error+alignment_error+3*solution['angular_rms_deg']
-                       if level_error is not None else None)
+                       if level_error is not None and alignment_error is not None else None)
         solution.update(photo_sha256=job['photo_sha256'],plate=plate,
             level_evidence=evidence,measured_body_tilt_deg=tilt,
             manual_level_confirmed=manually_levelled,
@@ -138,17 +146,20 @@ def upload():
 @app.post('/api/solve')
 def solve():
     data=request.get_json(silent=True) or {}
-    if set(data)-{'id','utc','zenith_confirmed'}:return jsonify(error='Only a photo ID, capture UTC and camera-up confirmation are accepted'),400
+    if set(data)-{'id','utc','zenith_confirmed','gravity_record'}:return jsonify(error='Only photo ID, capture UTC, camera-up confirmation and optional gravity record are accepted'),400
     job=jobs.get(data.get('id'))
     if job is None:return jsonify(error='Upload a photo first'),404
     try:parse_utc(data.get('utc'))
     except Exception:return jsonify(error='An accurate capture timestamp in UTC is required'),400
-    bounded=job['metadata'].get('zenith_tilt_deg',99)<=5
+    gravity_record=data.get('gravity_record')
+    if gravity_record is not None:
+        try:calibrated_vertical(gravity_record,job['photo_sha256'],data['utc'])
+        except (ValueError,TypeError,KeyError,OverflowError) as error:return jsonify(error=str(error)),400
     with lock:
         if any(j['status'] in {'working','queued'} for j in jobs.values()):return jsonify(error='Another photo is being analyzed. Retry when that analysis is complete.'),409
         job.pop('result',None)
         job.update(status='queued',message='Photo queued for analysis',utc=data['utc']);store(job)
-        pool.submit(run_solve,job['id'],data['utc'],data.get('zenith_confirmed') is True)
+        pool.submit(run_solve,job['id'],data['utc'],data.get('zenith_confirmed') is True,gravity_record)
     return jsonify(id=job['id'],status=job['status'])
 
 
