@@ -34,6 +34,7 @@ def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
         raise ValueError('At least five matched stars are required')
     if not math.isfinite(threshold_deg) or threshold_deg<=0:
         raise ValueError('Invalid angular inlier threshold')
+    if min_inliers<5:raise ValueError('At least five inliers are required')
     n=len(a)
     candidates=[np.arange(n)]
     if n>=min_inliers+1:
@@ -51,6 +52,7 @@ def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
         if mask.sum()<required:continue
         score=(int(mask.sum()),-float(np.median(residual[mask])))
         if best is None or score>best[0]:best=(score,mask)
+        if mask.all():break
     if best is None:raise ValueError('Insufficient geometrically consistent star matches')
     mask=best[1]
     for _ in range(3):
