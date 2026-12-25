@@ -33,3 +33,23 @@ def test_bad_matches_cannot_be_claimed_as_precise():
     target=np.roll(rays,3,axis=0)
     with pytest.raises(ValueError):
         robust_rotation(rays,target,threshold_deg=.01)
+
+
+def test_multiple_false_matches_are_rejected():
+    rays=_directions()
+    target=rays.copy()
+    target[[1,4,6]]=-target[[1,4,6]]
+    rotation,residual,mask=robust_rotation(rays,target)
+    assert mask.sum()==5
+    assert not mask[[1,4,6]].any()
+    assert np.max(residual[mask])<1e-4
+    assert np.allclose(rotation,np.eye(3),atol=1e-5)
+
+
+def test_minority_consensus_is_rejected():
+    rng=np.random.default_rng(42)
+    rays=rng.normal(size=(12,3))
+    target=rays.copy()
+    target[5:]=rng.normal(size=(7,3))
+    with pytest.raises(ValueError):
+        robust_rotation(rays,target,threshold_deg=.01)
