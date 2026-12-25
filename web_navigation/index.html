@@ -45,6 +45,15 @@
             <li><strong>Keep stars sharp.</strong> Use a stable night mode or a short enough exposure to avoid trails. Avoid clouds, fog, strong glare and heavy blur.</li>
             <li><strong>Save the original photo.</strong> Do not crop, rotate or edit it. Keep the correct date, time and time zone; verify the timestamp before analysis.</li>
           </ol>
+          <details class="guide-caution" open>
+            <summary><strong>Why keeping your phone level matters</strong></summary>
+            <p>Even a small camera tilt can shift the estimated location significantly.</p>
+            <table style="width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums" aria-label="Approximate position error caused by uncorrected camera tilt">
+              <thead><tr><th scope="col">Tilt error</th><th scope="col">Approx. position error</th></tr></thead>
+              <tbody><tr><td>1°</td><td>111 km</td></tr><tr><td>0.1°</td><td>11.1 km</td></tr><tr><td>0.01°</td><td>1.11 km</td></tr><tr><td>0.001°</td><td>111 m</td></tr></tbody>
+            </table>
+            <p>These are theoretical distances caused by uncorrected tilt alone, not measured Zenith Fix accuracy. Timing, lens calibration and star matching can introduce additional errors.</p>
+          </details>
           <p class="guide-caution"><strong>Important:</strong> If you cannot confirm that the rear camera faced straight up, Zenith Fix may identify stars but should not claim a location. A level check is not a precision orientation measurement.</p>
         </div>
         <div id="drop" class="drop" role="group" aria-label="Upload a star photo">
