@@ -25,7 +25,7 @@ def proper_rotation(source,target):
 def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
     """Fit attitude while rejecting a minority of mismatched star correspondences.
 
-    Deterministic leave-one-out hypotheses handle occasional false catalogue
+    Deterministic consensus sampling handles multiple false catalogue
     matches. Report residuals only for accepted inliers; never silently accept
     an underconstrained fit.
     """
@@ -38,13 +38,17 @@ def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
     candidates=[np.arange(n)]
     if n>=min_inliers+1:
         candidates.extend(np.delete(np.arange(n),i) for i in range(n))
+    if n>=min_inliers+2:
+        rng=np.random.default_rng(20261226)
+        candidates.extend(rng.choice(n,size=min_inliers,replace=False) for _ in range(256))
+    required=max(min_inliers,n//2+1)
     best=None
     for sample in candidates:
         try:rotation,_=proper_rotation(a[sample],b[sample])
         except ValueError:continue
         residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
         mask=residual<=threshold_deg
-        if mask.sum()<min_inliers:continue
+        if mask.sum()<required:continue
         score=(int(mask.sum()),-float(np.median(residual[mask])))
         if best is None or score>best[0]:best=(score,mask)
     if best is None:raise ValueError('Insufficient geometrically consistent star matches')
@@ -53,12 +57,13 @@ def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
         rotation,_=proper_rotation(a[mask],b[mask])
         residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
         updated=residual<=threshold_deg
-        if updated.sum()<min_inliers:break
+        if updated.sum()<required:break
         if np.array_equal(mask,updated):break
         mask=updated
     rotation,_=proper_rotation(a[mask],b[mask])
     residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
-    if np.count_nonzero(mask)<min_inliers:raise ValueError('Too few consistent stars')
+    mask=residual<=threshold_deg
+    if np.count_nonzero(mask)<required:raise ValueError('Too few consistent stars')
     return rotation,residual,mask
 
 
