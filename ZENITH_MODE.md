@@ -1,78 +1,59 @@
-# Zenith Fix: камера вверх, без GPS
+# Zenith Fix — camera-up mode without GPS
 
-Запуск: дважды нажать START_ZENITH_FIX.cmd. Адрес на ноутбуке: http://127.0.0.1:8765/.
-На iPhone в той же Wi-Fi сети: http://192.168.0.24:8765/ (адрес ноутбука может измениться).
+Zenith Fix is a local, experimental celestial-navigation prototype. The interface and the training dashboard are in English.
 
-GPS полностью исключён из нового приложения: нет запроса местоположения,
-чтения GPS-полей EXIF, передачи исходных координат решателю или кнопки GPS-проверки.
-Интерфейс и карта локальные. Оригинал сохраняется без изменения; рабочее изображение
-полноразмерное, без EXIF. Превью используется только для показа.
+## Run locally
 
-Нужны звёздный снимок, точное время съёмки и известное направление вверх.
-Без времени нельзя определить долготу. Произвольный кадр без независимого
-направления вертикали даёт направление камеры на небе, но не место на Земле.
+1. Set up Python and the CUDA-enabled PyTorch version appropriate for your GPU.
+2. Run `python restore_catalogue_db.py` to reconstruct the bundled Tetra3 catalogue.
+3. Install `requirements-navigation.txt` in your virtual environment.
+4. Double-click `START_ZENITH_FIX.cmd` or run `python navigation_app.py`.
+5. Open **http://127.0.0.1:8765/** on the computer.
 
-## Снимок для первого реального определения
+On a phone sharing the same network, open the computer's LAN IP and port 8765. The IP changes by network and is not hardcoded.
 
-1. Выбрать место с открытым звёздным небом.
-2. Проверить горизонтальную опору уровнем iPhone. Учесть выступ камеры:
-   корпус не должен качаться или лежать с наклоном.
-3. Положить телефон задней камерой 1× строго вверх; установить таймер,
-   сохранить неподвижность во время экспозиции.
-4. Загрузить оригинальный HEIC/JPEG, проверить время и подтвердить уровень.
-5. Сохранить результат до сравнения с независимо известным местом съёмки.
-   Для такого сравнения GPS в приложении не нужен.
+## How to capture a usable image
 
-## Что проверено
+1. Find a site with visible stars and a clear sky.
+2. Check that the supporting surface is level, taking any camera bump into account.
+3. Place the phone **screen-down, rear camera facing vertically up**, choose 1× and use a timer. Keep it still during exposure.
+4. Upload the unedited original photo and confirm the exact capture date and time.
+5. Confirm the level surface when no suitable independent tilt metadata is available.
 
-На независимом реальном RAW Forrest от 2020-06-19 локальный каталог сопоставил
-15 звёзд, определил четыре созвездия. 13 совпадений дополнительно сверены
-с ранее имевшимися HIP-метками: медиана расхождения 0,523 пикселя,
-максимум 2,447 пикселя. Небесная привязка заняла 15,25 секунды при работающем
-обучении. Отчёты: reports/navigation/real_frame_sky_solution.json и
-reports/navigation/real_frame_validation.json.
+The app never uses GPS fields to solve for coordinates. The original photograph is saved locally, while the working PNG has GPS/EXIF metadata removed. A thumbnail preview is for display only; star detection runs on the full-resolution image.
 
-Этот результат подтверждает распознавание неба, а не географическую точность.
-У архивного кадра нет независимого замера вертикали; координаты места по нему
-не заявляются. Подтверждённых определений на реальном iPhone пока 0:
-необходим оригинальный снимок с проверенным горизонтальным положением.
+### Coordinates are provisional
 
-Радиус на карте пока условный: допущения ±1° для уровня, ±2° для совмещения
-камеры с корпусом, ±10 секунд для времени. Это сотни километров возможной ошибки,
-не измеренная точность и не гарантированный доверительный радиус.
-Оптика, стабилизация, рефракция и ошибочное время могут увеличить погрешность.
+Star matches alone do **not** locate a camera on Earth without observation time and an independently determined local vertical. Manual level confirmation assumes the camera optical axis points to the zenith; it is not a calibrated gravity vector.
 
-## Воспроизводимость
+- A measured phone tilt above 5° is rejected even if the manual-level checkbox is checked.
+- Known archival all-sky images produce **star identification only**, not a phone location.
+- With a manually confirmed level, the code may provide *preliminary* latitude/longitude if catalogue matching succeeds, but no measured location error is available: `estimated_radius_m`, `assumed_angular_bound_deg`, and `geographic_accuracy_m` remain null.
+- With suitable accelerometer evidence, any displayed error radius is conditional on assumptions and is not validated navigation accuracy.
+- Real-world accuracy on independently georeferenced phone photographs has **not** been established. Do not rely on these results for safety or emergency navigation.
 
-Используются замороженные собственные веса шага 46000:
-weights/star_detector_best_step46000_test_2a9c693d.pt.
-Основное обучение, его лучшие веса и независимый test не меняются.
+## The new interactive map
 
-Установка в существующее CUDA-окружение:
-`.venv\Scripts\python.exe -m pip install -r requirements-navigation.txt`.
-Проверки: `.venv\Scripts\python.exe -m pytest tests/test_navigation.py -q`.
-Численный тест геометрии не является тестом на реальном фото.
+The main map uses **Leaflet 1.9.4**, loaded from a public CDN, with the **OpenStreetMap standard tile layer**. It supports panning, zooming, city/street labels, countries, regions and administrative boundaries where the map data provide them. Use the **World**, **Focus**, and **City view** buttons to switch scale. A proposed point is shown with a clearly preliminary marker, optional illustrative circle, coordinate copy and a link to OpenStreetMap.
 
-Сопоставление звёзд: ESA tetra3, Apache-2.0, лицензия
-dependencies/tetra3/LICENSE.txt. Происхождение и исправление совместимости
-NumPy 2: dependencies/tetra3_provenance.json, dependencies/tetra3_numpy2_patch.json.
-Карта: Natural Earth, public domain; источник в web_navigation/MAP_CREDIT.txt.
+Detailed map tiles and the Leaflet library require an internet connection. If Leaflet cannot load, a simplified local country-outline fallback uses `web_navigation/world.json`. If map tiles fail after Leaflet loads, a country-outline overlay is displayed. The fallback **does not** include streets, state boundaries or all cities.
 
+Map-tile providers can observe the tiles requested for the viewport, but receive neither original photographs nor star-matching computations. Map attribution is displayed. Do not bulk-download tiles.
 
-## Manual level check (experimental)
+## What has been tested
 
-When an original image has no valid independent accelerometer tilt measurement,
-the operator may check the surface with a real level and place the phone
-**screen-down, rear camera facing the sky**. The UI checkbox records this
-manual measurement/confirmation. It now permits a *provisional* latitude and
-longitude if the star catalogue match succeeds.
+In the previously documented independent Forrest RAW example (2020-06-19), the catalogue matcher identified 15 stars and four constellations; 13 matches were compared with earlier HIP annotations (median discrepancy 0.523 pixels; max 2.447). The matching run took 15.25 seconds while training was active. This confirms a sky-matching example, **not** measured geographic accuracy.
 
-This does **not** make an unknown tilt mathematically disappear. The point
-assumes the optical axis is vertical. No numeric angle-uncertainty bound is
-invented for a manual check: `estimated_radius_m`, `assumed_angular_bound_deg`,
-and `geographic_accuracy_m` remain null. Verify a real capture against an
-independent reference before claiming location accuracy.
+A frozen detector at step 46000 is the default:
+`weights/star_detector_best_step46000_test_2a9c693d.pt`.
+The historical training series and test results are documented separately.
 
-A phone image with a measured tilt over 5 degrees cannot bypass the check by
-clicking the checkbox. Archival all-sky images continue to return stars only.
-No GPS or original location metadata are used for solving.
+### Checks
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests/test_navigation.py -q
+```
+
+This tests selected numerical geometry and app behaviors; a numerical round-trip is **not** a real photograph benchmark.
+
+Tetra3 source and license: `dependencies/tetra3/`. Natural Earth fallback attribution: `web_navigation/MAP_CREDIT.txt`. Map-tile attribution: © OpenStreetMap contributors; see https://www.openstreetmap.org/copyright .
