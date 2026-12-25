@@ -1,21 +1,99 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><script>if(location.protocol==='file:')location.replace('http://127.0.0.1:8765/');</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zenith Fix — по звёздам</title><link rel="stylesheet" href="/assets/style.css"></head>
-<body><header><a class="brand" href="/">✦ Zenith Fix</a><span class="badge">Звёзды + время · без GPS</span></header>
-<main><section class="intro"><p class="eyebrow">РЕЖИМ «КАМЕРА В ЗЕНИТ»</p><h1>Твоя точка.<br><em>По звёздному небу.</em></h1><p class="lead">Положи телефон экраном вниз, задней камерой к небу, на проверенную уровнем горизонтальную опору.<br>Сними звёзды — мы сопоставим их с каталогом и рассчитаем примерное место.</p></section>
-<div class="workspace"><section class="card capture"><div class="cardhead"><span class="step">01</span><h2>Подготовь снимок</h2></div>
-<ol class="instructions"><li><b>Горизонтальная опора.</b> Проверь её через «Рулетка → Уровень» на iPhone.</li><li><b>Камера строго вверх.</b> Положи телефон экраном вниз, задней камерой 1× к небу, поставь таймер и не двигай телефон.</li><li><b>Оригинальный файл.</b> Загрузи HEIC или JPEG с видимыми звёздами и сохранённым временем.</li></ol>
-<div id="drop" class="drop"><div class="staricon">✧</div><b id="filetitle">Звёздное небо, без зума</b><span>HEIC · JPEG · PNG, до 100 МБ</span><div class="filebuttons"><label class="button primary">Выбрать снимок<input id="file" type="file" accept=".heic,.heif,.jpg,.jpeg,.png" hidden></label><label class="button secondary">Снять фото<input id="camera" type="file" accept="image/*" capture="environment" hidden></label></div></div>
-<div id="photoBox" class="photoBox" hidden><img id="photo" alt="Предпросмотр снимка"><p id="dimensions"></p></div>
-<label class="field">Время съёмки · часовой пояс устройства <input id="captureTime" type="datetime-local" step="1"><small id="timeHelp">Будет прочитано из файла. Часовой пояс — этого устройства.</small></label>
-<label class="check"><input type="checkbox" id="level"><span>Я проверил горизонтальность поверхности уровнем: телефон лежал экраном вниз, задняя камера смотрела вверх.</span></label>
-<button id="solve" class="button primary full" disabled>Определить по звёздам <span>↗</span></button>
-<p class="privacy">Без разрешения на геолокацию. Координаты из метаданных снимка не используются. Обработка и карта работают локально.</p>
-<p id="notice" class="notice" role="status">Загрузи снимок, чтобы начать.</p></section>
-<section class="card result"><div class="cardhead"><span class="step">02</span><h2>Результат на карте</h2><span id="stateBadge" class="state">Ожидаем снимок</span></div>
-<div class="map"><canvas id="map" aria-label="Офлайн-карта с вычисленной позицией"></canvas><div class="maphint" id="mapHint">Здесь появится расчётная точка</div><div class="mapcontrols"><button id="zoomIn" aria-label="Увеличить">+</button><button id="zoomOut" aria-label="Уменьшить">−</button></div><span class="attribution">Made with Natural Earth · офлайн</span></div>
-<div class="coordinates" id="coordinateValues" hidden><div><small>Широта</small><strong id="lat"></strong></div><div><small>Долгота</small><strong id="lon"></strong></div><div><small>Область оценки</small><strong id="radius"></strong></div></div>
-<p id="accuracy" class="accuracy">Это экспериментальный режим. Погрешность на реальном iPhone ещё не подтверждена.</p>
-<div class="sky"><span class="skyicon">✦</span><div><b id="stars">Каталог ждёт снимок</b><p id="constellations">Здесь появятся совпавшие звёзды и созвездия.</p></div></div>
-<div class="actions"><button id="repeat" class="button secondary">Повторить снимок ↻</button><a id="download" class="button ghost" hidden>Скачать результат</a></div>
-<details><summary>Как устроена оценка погрешности</summary><p>При показаниях акселерометра используется условная оценка погрешности, а не подтверждённая точность. Если уровень проверен вручную, но датчик не измерил наклон, область ошибки вообще не рассчитывается: координаты только предварительные. Для подтверждённой точности нужны независимые измерения и проверка на реальных снимках.</p></details>
-<button id="reference" class="reference">Показать контрольную привязку реального неба →</button><p id="referenceResult" class="small"></p>
-</section></div><footer><span>Zenith Fix · локальный прототип</span><span>Ни фото, ни расчётная точка не отправляются в облачный решатель.</span></footer></main><script src="/assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Zenith Fix identifies stars and experiments with GPS-free celestial navigation.">
+  <title>Zenith Fix — Navigate by the stars</title>
+  <script>if(location.protocol==='file:')location.replace('http://127.0.0.1:8765/');</script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Zenith Fix home"><span class="brand-mark">✦</span> ZENITH<span>FIX</span></a>
+    <div class="header-right"><span class="live-dot"></span><span class="header-label">LOCAL PROCESSING</span><span class="header-pill">GPS-FREE EXPERIMENT</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> CELESTIAL NAVIGATION LAB</p>
+        <h1>Find your place.<br><em>Follow the stars.</em></h1>
+        <p class="lead">Upload a real night-sky photo. Zenith Fix identifies stars and, when the camera direction and capture time are known, estimates a position on Earth.</p>
+      </div>
+      <div class="hero-side"><span class="orbit-orbit">✧</span><span>STAR RECOGNITION <b>→</b> EARTH POSITION</span></div>
+    </section>
+    <div class="workspace">
+      <section class="panel capture" aria-label="Photo upload">
+        <div class="panel-header"><span class="panel-step">01</span><div><h2>Capture the sky</h2><p>Start with your original photograph</p></div></div>
+        <div class="capture-steps">
+          <div class="capture-step"><span>01</span><p><strong>Find a level surface.</strong> Check it with the phone's level tool.</p></div>
+          <div class="capture-step"><span>02</span><p><strong>Face the rear camera up.</strong> Place your phone screen-down, use 1× and a timer.</p></div>
+          <div class="capture-step"><span>03</span><p><strong>Keep the original.</strong> Use an unedited sky photo with visible stars and accurate capture time.</p></div>
+        </div>
+        <div id="drop" class="drop" role="group" aria-label="Upload a star photo">
+          <div class="upload-icon">✧</div>
+          <strong id="filetitle">Drop a photo of the night sky</strong>
+          <span>HEIC, HEIF, JPEG or PNG · up to 100 MB</span>
+          <div class="filebuttons">
+            <label class="button primary">Choose photo<input id="file" type="file" accept=".heic,.heif,.jpg,.jpeg,.png" hidden></label>
+            <label class="button secondary">Use camera<input id="camera" type="file" accept="image/*" capture="environment" hidden></label>
+          </div>
+        </div>
+        <div id="photoBox" class="photo-box" hidden><img id="photo" alt="Preview of your uploaded night-sky photograph"><p id="dimensions"></p></div>
+        <div class="control-group">
+          <label class="field-label" for="captureTime">CAPTURE DATE & TIME <span>Device local time</span></label>
+          <input id="captureTime" class="time-input" type="datetime-local" step="1">
+          <p id="timeHelp" class="helper">We'll read the capture time if available. Confirm that it is correct.</p>
+        </div>
+        <label class="level-check"><input type="checkbox" id="level"><span>I checked the level: the phone was screen-down with its rear camera facing straight up.</span></label>
+        <button id="solve" class="button primary full solve-button" disabled><span>Analyze the stars</span><span aria-hidden="true">↗</span></button>
+        <p class="privacy"><span>◎</span> No GPS permission is requested. Photos and star calculations stay on your local Zenith Fix computer.</p>
+        <div id="notice" class="notice" role="status" aria-live="polite">Choose a night-sky photo to begin.</div>
+      </section>
+
+      <section class="panel result" aria-label="Map and navigation result">
+        <div class="panel-header result-head"><span class="panel-step">02</span><div><h2>Your result on the map</h2><p>Explore countries, states, regions, districts and cities</p></div><span id="stateBadge" class="status-chip">Awaiting photo</span></div>
+        <div class="map-toolbar" aria-label="Map controls">
+          <div class="map-layer-label"><span class="layer-icon">◎</span><span>WORLD EXPLORER <small>Streets · boundaries · place names</small></span></div>
+          <div class="map-tools">
+            <button id="mapWorld" type="button" class="map-tool" title="Show the whole world">World</button>
+            <button id="mapFocus" type="button" class="map-tool" title="Return to the estimated point" disabled>Focus</button>
+            <button id="mapCity" type="button" class="map-tool" title="Inspect local streets and city labels" disabled>City view</button>
+          </div>
+        </div>
+        <form class="place-search" action="https://www.openstreetmap.org/search" method="get" target="_blank" rel="noopener noreferrer">
+          <label for="placeQuery">Explore a city, country, state or district</label>
+          <div class="place-search-row"><input id="placeQuery" name="query" type="search" placeholder="e.g. Tokyo, California, London…" minlength="2" maxlength="120" required autocomplete="off"><button type="submit" class="button secondary">Find on OSM ↗</button></div>
+          <small>Place search opens OpenStreetMap in a new tab; it does not change your calculated location.</small>
+        </form>
+        <div class="map-shell">
+          <div id="map" class="map-surface" aria-label="Interactive world map with country, region and city labels"></div>
+          <canvas id="fallbackMap" class="fallback-map" aria-label="Offline country outline map" hidden></canvas>
+          <div class="maphint" id="mapHint">Your estimated location will appear here</div>
+          <div class="map-network-warning" id="mapOffline" hidden>Detailed map tiles are unavailable. Showing an offline world outline.</div>
+        </div>
+        <p class="map-disclosure">Detailed map labels require internet access. Tile servers see the displayed map area, not your photo; external place searches are sent to OpenStreetMap. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map credits</a></p>
+        <div class="coordinates" id="coordinateValues" hidden>
+          <div><small>LATITUDE</small><strong id="lat">—</strong></div>
+          <div><small>LONGITUDE</small><strong id="lon">—</strong></div>
+          <div><small>ESTIMATE RADIUS</small><strong id="radius">Unknown</strong></div>
+        </div>
+        <div class="location-actions" id="locationActions" hidden>
+          <button id="copyCoords" class="button secondary" type="button">Copy coordinates</button>
+          <a id="openOsm" class="button secondary" target="_blank" rel="noopener noreferrer">Open in OpenStreetMap ↗</a>
+        </div>
+        <p id="accuracy" class="accuracy">Experimental navigation. Real-world location accuracy has not been validated.</p>
+        <div class="sky"><span class="sky-icon">✦</span><div><strong id="stars">Waiting for the star catalogue</strong><p id="constellations">Matched stars and constellations will appear here.</p></div></div>
+        <div class="actions"><button id="repeat" class="button secondary" type="button">Choose another photo</button><a id="download" class="button text-action" hidden>Download JSON result ↓</a></div>
+        <details class="technical-note"><summary>How reliable is this location estimate?</summary><p>Coordinates require a correct star match, accurate UTC and independently known camera orientation. A manually checked level is only an assumption about the camera's optical axis, not a precision measurement. Shown uncertainty bounds are illustrative and are not validated geographic accuracy. Do not rely on this prototype for navigation or safety.</p></details>
+        <button id="reference" type="button" class="reference">View reference sky recognition →</button><p id="referenceResult" class="small"></p>
+      </section>
+    </div>
+    <footer><span>© 2026 Zenith Fix · Experimental star-navigation research</span><span>Star processing: local · Detailed map: online OpenStreetMap tiles</span></footer>
+  </main>
+</body>
+</html>

@@ -25,7 +25,7 @@ for status_path in RUNS.glob('*/status.json'):
         recovered=json.loads(status_path.read_text(encoding='utf-8'))
         if recovered['id']!=status_path.parent.name:continue
         if recovered.get('status') in {'queued','working'}:
-            recovered.update(status='retry',message='Приложение было перезапущено. Снимок сохранён; можно повторить обработку.')
+            recovered.update(status='retry',message='The application restarted. The photo was saved; you can run the analysis again.')
         jobs[recovered['id']]=recovered
     except (ValueError,KeyError,OSError):pass
 
@@ -37,14 +37,14 @@ def store(job):
 def run_solve(ident,utc,confirmed):
     job=jobs[ident];folder=RUNS/ident
     try:
-        job.update(status='working',message='Находим звёзды и сверяем с каталогом');store(job)
+        job.update(status='working',message='Detecting stars and matching the catalogue');store(job)
         original=next(folder.glob('original.*'))
         job['metadata'].update(normalise_photo(original,folder/'working.png'))
         def progress(message):job.update(message=message);store(job)
         plate=solve_photo(folder/'working.png',utc,focal_35mm=job['metadata'].get('focal_35mm'),progress=progress)
         (folder/'sky_solution.json').write_text(json.dumps(plate,ensure_ascii=False,indent=2),encoding='utf-8')
         if known_allsky(job['photo_sha256']):
-            job.update(status='sky_only',message='Звёзды опознаны. Это архивный кадр всенебесной камеры, а не горизонтально установленного телефона. Место по нему не вычисляется.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
+            job.update(status='sky_only',message='Stars identified. This archival all-sky image has no independently measured phone orientation. No Earth location is calculated.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
             store(job);return
         tilt=job['metadata'].get('zenith_tilt_deg')
         measured_level=isinstance(tilt,(int,float)) and math.isfinite(tilt) and 0<=tilt<=5
@@ -54,15 +54,15 @@ def run_solve(ident,utc,confirmed):
         manually_levelled=(confirmed is True and tilt is None)
         if not (measured_level or manually_levelled):
             job.pop('result',None)
-            reason=('Замеренный наклон слишком велик для режима камеры вверх. '
-                    'Положите телефон ровно и сделайте новый снимок.'
+            reason=('Measured tilt is too large for camera-up navigation. '
+                    'Level the phone and take a new photo.'
                     if tilt is not None else
-                    'Звёзды опознаны, но положение камеры вверх не подтверждено. '
-                    'Проверьте уровень поверхности и подтвердите его.')
+                    'Stars identified, but camera-up orientation is not confirmed. '
+                    'Check the level surface and confirm the camera direction.')
             job.update(status='sky_only',message=reason,
                 result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
             store(job);return
-        job.update(message='Рассчитываем предварительное место по звёздам и времени');store(job)
+        job.update(message='Calculating a preliminary position from the stars and capture time');store(job)
         if measured_level:
             source='approximate_zenith_bounded_by_accelerometer'
             level_error=max(1,float(tilt)+.5)
@@ -91,7 +91,7 @@ def run_solve(ident,utc,confirmed):
             camera_alignment_error_bound_deg=alignment_error,
             assumed_angular_bound_deg=angular_bound,location_confirmed=False)
         (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
-        job.update(status='done',message='Получена предварительная оценка',result=solution);store(job)
+        job.update(status='done',message='Preliminary location estimate ready',result=solution);store(job)
     except Exception as error:
         (folder/'error.log').write_text(traceback.format_exc(),encoding='utf-8')
         if hasattr(error,'attempts'):
@@ -115,11 +115,11 @@ def status():
 
 @app.post('/api/photo')
 def upload():
-    if shutil.disk_usage(ROOT).free<2*1024**3:return jsonify(error='Недостаточно места для сохранения оригинала'),507
+    if shutil.disk_usage(ROOT).free<2*1024**3:return jsonify(error='Not enough disk space to save the original photo'),507
     f=request.files.get('photo')
-    if not f:return jsonify(error='Выберите оригинальный снимок'),400
+    if not f:return jsonify(error='Select an original photo'),400
     suffix=Path(f.filename or '').suffix.lower()
-    if suffix not in {'.jpg','.jpeg','.png','.heic','.heif'}:return jsonify(error='Поддерживаются HEIC, JPEG и PNG'),400
+    if suffix not in {'.jpg','.jpeg','.png','.heic','.heif'}:return jsonify(error='Supported formats: HEIC, HEIF, JPEG and PNG'),400
     ident=uuid.uuid4().hex;folder=RUNS/ident;folder.mkdir()
     original=folder/('original'+suffix);f.save(original)
     try:
@@ -127,27 +127,27 @@ def upload():
         with Image.open(folder/'working.png') as im:
             im.thumbnail((1200,1200));im.info.clear();im.save(folder/'preview.jpg',quality=90)
         job={'id':ident,'status':'ready','metadata':metadata,'photo_sha256':hashlib.sha256(original.read_bytes()).hexdigest(),
-            'message':'Оригинал сохранён','created_utc':datetime.now(timezone.utc).isoformat()}
+            'message':'Original photo saved','created_utc':datetime.now(timezone.utc).isoformat()}
         metadata['archival_allsky']=known_allsky(job['photo_sha256'])
         with lock:jobs[ident]=job
         store(job);return jsonify(job)
     except Exception:
-        return jsonify(error='Не удалось прочитать снимок. Выберите оригинальный HEIC или JPEG.'),400
+        return jsonify(error='The photo could not be decoded. Select an original HEIC, JPEG or PNG image.'),400
 
 
 @app.post('/api/solve')
 def solve():
     data=request.get_json(silent=True) or {}
-    if set(data)-{'id','utc','zenith_confirmed'}:return jsonify(error='Расчёт принимает только снимок, время и подтверждение направления вверх'),400
+    if set(data)-{'id','utc','zenith_confirmed'}:return jsonify(error='Only a photo ID, capture UTC and camera-up confirmation are accepted'),400
     job=jobs.get(data.get('id'))
-    if job is None:return jsonify(error='Сначала загрузите снимок'),404
+    if job is None:return jsonify(error='Upload a photo first'),404
     try:parse_utc(data.get('utc'))
-    except Exception:return jsonify(error='Нужно точное время съёмки'),400
+    except Exception:return jsonify(error='An accurate capture timestamp in UTC is required'),400
     bounded=job['metadata'].get('zenith_tilt_deg',99)<=5
     with lock:
-        if any(j['status'] in {'working','queued'} for j in jobs.values()):return jsonify(error='Уже обрабатывается снимок. Дождитесь результата.'),409
+        if any(j['status'] in {'working','queued'} for j in jobs.values()):return jsonify(error='Another photo is being analyzed. Retry when that analysis is complete.'),409
         job.pop('result',None)
-        job.update(status='queued',message='Снимок в очереди',utc=data['utc']);store(job)
+        job.update(status='queued',message='Photo queued for analysis',utc=data['utc']);store(job)
         pool.submit(run_solve,job['id'],data['utc'],data.get('zenith_confirmed') is True)
     return jsonify(id=job['id'],status=job['status'])
 
@@ -155,27 +155,27 @@ def solve():
 @app.get('/api/job/<ident>')
 def job_status(ident):
     job=jobs.get(ident)
-    if job is None:return jsonify(error='Снимок не найден'),404
+    if job is None:return jsonify(error='Photo not found'),404
     # Older saved estimates may have assumed a level camera without evidence.
     if job.get('status')=='done' and job.get('result',{}).get('orientation_source')=='levelled_zenith_attestation':
         plate=job['result'].get('plate')
         if plate:
-            return jsonify({**job,'status':'sky_only','message':'Звёзды опознаны. Старый расчёт места скрыт: наклон не измерен.',
+            return jsonify({**job,'status':'sky_only','message':'Stars identified. An older estimate without measured orientation has been hidden.',
                 'result':{'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None}})
     return jsonify(job)
 
 
 @app.get('/api/preview/<ident>')
 def preview(ident):
-    if ident not in jobs:return jsonify(error='Снимок не найден'),404
+    if ident not in jobs:return jsonify(error='Photo not found'),404
     return send_file(RUNS/ident/'preview.jpg')
 
 
 @app.get('/api/report/<ident>')
 def report(ident):
-    if ident not in jobs or jobs[ident]['status'] not in {'done','sky_only'}:return jsonify(error='Расчёт ещё не готов'),404
+    if ident not in jobs or jobs[ident]['status'] not in {'done','sky_only'}:return jsonify(error='Analysis is not complete yet'),404
     if jobs[ident].get('result',{}).get('orientation_source')=='levelled_zenith_attestation':
-        return jsonify(error='Старый расчёт места не подтверждён замером наклона'),409
+        return jsonify(error='Older location estimate is not supported by a measured camera direction'),409
     name='sky_solution.json' if jobs[ident]['status']=='sky_only' else 'solution.json'
     return send_file(RUNS/ident/name,as_attachment=True,download_name='zenith-fix-result.json')
 
@@ -183,15 +183,15 @@ def report(ident):
 @app.get('/api/reference-sky')
 def reference():
     p=ROOT/'reports/navigation/real_frame_sky_solution.json'
-    if not p.exists():return jsonify(error='Контрольная звёздная привязка ещё не готова'),404
+    if not p.exists():return jsonify(error='A reference sky solution is not available yet'),404
     data=json.loads(p.read_text(encoding='utf-8'))
     return jsonify({'status':'sky_only_reference','star_count':data['star_count'],'constellations':data['constellations'],
         'rmse_arcsec':data['plate_rmse_arcsec'],'gps_used':False,'location':None,
-        'message':'Реальный контрольный RAW: каталоговая привязка без GPS. Место не вычислялось — независимого замера уровня для этого кадра нет.'})
+        'message':'Real RAW reference: stars matched without GPS. Location was not calculated because this image has no independent vertical measurement.'})
 
 
 @app.errorhandler(413)
-def too_big(error):return jsonify(error='Файл больше 100 МБ. Выберите HEIC или JPEG исходного снимка.'),413
+def too_big(error):return jsonify(error='File exceeds 100 MB. Select a smaller original HEIC, JPEG or PNG photo.'),413
 
 
 def main():
