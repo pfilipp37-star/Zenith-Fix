@@ -2,8 +2,10 @@
 __pycache__/
 .pytest_cache/
 *.pyc
-runs/
 navigation_runs/
 bootstrap/
 audit/public_export.json
+audit/checkpoint_snapshots/
 dependencies/tetra3/tetra3/data/default_database.npz
+runs/**/*.log
+runs/**/*.json
