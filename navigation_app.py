@@ -47,25 +47,49 @@ def run_solve(ident,utc,confirmed):
             job.update(status='sky_only',message='Звёзды опознаны. Это архивный кадр всенебесной камеры, а не горизонтально установленного телефона. Место по нему не вычисляется.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
             store(job);return
         tilt=job['metadata'].get('zenith_tilt_deg')
-        bounded=tilt is not None and 0<=tilt<=5
-        if not bounded:
+        measured_level=isinstance(tilt,(int,float)) and math.isfinite(tilt) and 0<=tilt<=5
+        # The user may independently check a level surface and place the phone
+        # screen-down, rear camera facing the zenith. Never override a measured
+        # tilt >5 degrees with a checkbox.
+        manually_levelled=(confirmed is True and tilt is None)
+        if not (measured_level or manually_levelled):
             job.pop('result',None)
-            job.update(status='sky_only',message='Звёзды опознаны. В файле нет подходящего замера наклона телефона; место не вычислено.',
+            reason=('Замеренный наклон слишком велик для режима камеры вверх. '
+                    'Положите телефон ровно и сделайте новый снимок.'
+                    if tilt is not None else
+                    'Звёзды опознаны, но положение камеры вверх не подтверждено. '
+                    'Проверьте уровень поверхности и подтвердите его.')
+            job.update(status='sky_only',message=reason,
                 result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
             store(job);return
-        job.update(message='Рассчитываем место по направлению зенита и времени');store(job)
-        source='approximate_zenith_bounded_by_accelerometer' if bounded else 'levelled_zenith_attestation'
-        level_error=max(1,float(tilt)+.5) if bounded else 1
-        # Demo assumption only. Larger measured tilts must expand the envelope.
-        alignment_error=1
+        job.update(message='Рассчитываем предварительное место по звёздам и времени');store(job)
+        if measured_level:
+            source='approximate_zenith_bounded_by_accelerometer'
+            level_error=max(1,float(tilt)+.5)
+            utc_error=30
+            alignment_error=1
+            uncertainty='assumed_demo_bounds_not_measured'
+            evidence='Approximate camera-up estimate using Apple acceleration tilt magnitude, not a fully calibrated gravity vector.'
+        else:
+            source='manual_level_checked'
+            # Human confirmation gives an orientation assumption, NOT a measured
+            # angular error bound. Do not invent a geographic accuracy radius.
+            level_error=None
+            utc_error=None
+            alignment_error=None
+            uncertainty='manual_level_uncertainty_not_measured'
+            evidence='User checked a level surface and confirmed screen-down, rear camera facing the sky. No measured tilt or calibrated angular uncertainty.'
         solution=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],utc,[0,0,1],
-            orientation_source=source,orientation_error_deg=level_error,utc_error_s=30 if bounded else 10,
-            camera_alignment_error_deg=alignment_error,uncertainty_source='assumed_demo_bounds_not_measured')
+            orientation_source=source,orientation_error_deg=level_error,utc_error_s=utc_error,
+            camera_alignment_error_deg=alignment_error,uncertainty_source=uncertainty)
+        angular_bound=(level_error+alignment_error+3*solution['angular_rms_deg']
+                       if level_error is not None else None)
         solution.update(photo_sha256=job['photo_sha256'],plate=plate,
-            level_evidence='Approximate optical-axis estimate; acceleration tilt is included in angular error bound, not used as a calibrated camera-frame vector.' if bounded else 'User attested independently levelled, rear camera facing zenith; no reference site fitted orientation.',
-            measured_body_tilt_deg=tilt,orientation_error_bound_deg=level_error,camera_alignment_error_bound_deg=alignment_error,
-            assumed_angular_bound_deg=level_error+alignment_error+3*solution['angular_rms_deg'],
-            location_confirmed=False)
+            level_evidence=evidence,measured_body_tilt_deg=tilt,
+            manual_level_confirmed=manually_levelled,
+            orientation_error_bound_deg=level_error,
+            camera_alignment_error_bound_deg=alignment_error,
+            assumed_angular_bound_deg=angular_bound,location_confirmed=False)
         (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
         job.update(status='done',message='Получена предварительная оценка',result=solution);store(job)
     except Exception as error:
@@ -86,7 +110,7 @@ def asset(name):return send_from_directory(WEB,name)
 @app.get('/api/status')
 def status():
     return jsonify({'service':'Zenith Fix — zenith mode','gps_enabled':False,'originals_kept':True,
-        'confirmed_phone_geolocations':0,'mode':'experimental_awaiting_real_levelled_phone_capture'})
+        'confirmed_phone_geolocations':0,'mode':'experimental_zenith_with_manual_level_check'})
 
 
 @app.post('/api/photo')
