@@ -5,7 +5,7 @@ from zenith.calibration import calibrated_vertical
 from zenith.navigation import solve_from_gravity
 
 def test_android_si_gravity_and_capture_binding():
-    r=dict(platform='android',photo_sha256='photo',utc='2024-11-03T02:47:39Z',sensor_to_camera=np.eye(3).tolist(),gravity_m_s2=[0,8.4957,4.905],axis_alignment_source='independent_camera_calibration')
+    r=dict(platform='android',photo_sha256='photo',utc='2024-11-03T02:47:39Z',sensor_to_camera=np.eye(3).tolist(),gravity_m_s2=[0,8.4957,4.905],axis_alignment_source='independent_camera_calibration',stationary=True)
     up,bounds=calibrated_vertical(r,'photo',r['utc'])
     assert np.allclose(up,[0,np.sqrt(3)/2,.5],atol=1e-4)
     assert bounds==[None,None,None]
