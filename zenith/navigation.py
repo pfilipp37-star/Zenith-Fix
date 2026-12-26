@@ -23,11 +23,12 @@ def proper_rotation(source,target):
 
 
 def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
-    """Fit attitude while rejecting a minority of mismatched star correspondences.
+    """Deterministic three-star RANSAC followed by a five-plus-star consensus fit.
 
-    Deterministic consensus sampling handles multiple false catalogue
-    matches. Report residuals only for accepted inliers; never silently accept
-    an underconstrained fit.
+    Three non-collinear correspondences determine a rotation hypothesis. Using
+    three rather than five for hypotheses greatly improves recovery when false
+    catalogue correspondences contaminate an otherwise valid star field.
+    Final estimates still require at least five inliers and a strict majority.
     """
     a=unit_rows(source);b=unit_rows(target)
     if a.shape!=b.shape or a.ndim!=2 or a.shape[1]!=3 or len(a)<min_inliers:
@@ -36,17 +37,29 @@ def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
         raise ValueError('Invalid angular inlier threshold')
     if min_inliers<5:raise ValueError('At least five inliers are required')
     n=len(a)
-    candidates=[np.arange(n)]
-    if n>=min_inliers+1:
-        candidates.extend(np.delete(np.arange(n),i) for i in range(n))
-    if n>=min_inliers+2:
-        rng=np.random.default_rng(20261226)
-        candidates.extend(rng.choice(n,size=min_inliers,replace=False) for _ in range(256))
     required=max(min_inliers,n//2+1)
+    rng=np.random.default_rng(20261226)
+    candidates=[np.arange(n)]
+    # For small inputs exhaust triples; for larger inputs sample reproducibly.
+    if n<=16:
+        from itertools import combinations
+        candidates.extend(np.array(c) for c in combinations(range(n),3))
+    else:
+        candidates.extend(rng.choice(n,size=3,replace=False) for _ in range(1200))
     best=None
     for sample in candidates:
-        try:rotation,_=proper_rotation(a[sample],b[sample])
-        except ValueError:continue
+        try:
+            if len(sample)>=5:
+                rotation,_=proper_rotation(a[sample],b[sample])
+            else:
+                x=a[sample];y=b[sample]
+                if np.linalg.svd(x)[1][-1]<1e-4 or np.linalg.svd(y)[1][-1]<1e-4:
+                    continue
+                u,_,vt=np.linalg.svd(x.T@y)
+                correction=np.eye(3);correction[-1,-1]=np.linalg.det(vt.T@u.T)
+                rotation=vt.T@correction@u.T
+        except (ValueError,np.linalg.LinAlgError):
+            continue
         residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
         mask=residual<=threshold_deg
         if mask.sum()<required:continue
@@ -55,7 +68,7 @@ def robust_rotation(source,target,*,threshold_deg=0.25,min_inliers=5):
         if mask.all():break
     if best is None:raise ValueError('Insufficient geometrically consistent star matches')
     mask=best[1]
-    for _ in range(3):
+    for _ in range(5):
         rotation,_=proper_rotation(a[mask],b[mask])
         residual=np.rad2deg(np.arccos(np.clip(np.sum((a@rotation.T)*b,axis=1),-1,1)))
         updated=residual<=threshold_deg
