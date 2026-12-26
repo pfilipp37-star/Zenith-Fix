@@ -1,0 +1,957 @@
+{
+  "status": "calibration_rejected",
+  "training_assets": [
+    9,
+    13,
+    14,
+    21,
+    22,
+    23,
+    24,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36
+  ],
+  "test_assets": [
+    33
+  ],
+  "gps_used_for_fit": false,
+  "deployed": false,
+  "results": [
+    {
+      "asset": 9,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "772982939f649661eb53f94c4d8bb2ab1941355482b6e31a5ead17c218d796c1",
+      "status": "sky_identified",
+      "stars": 13,
+      "prediction": {
+        "latitude": 40.03221665990227,
+        "longitude": -74.61550097850802,
+        "gps_used": false,
+        "utc": "2025-10-02T04:07:22.425000+00:00",
+        "star_count": 13,
+        "angular_rms_deg": 0.010618153673104572,
+        "inlier_star_count": 13,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.03808229222492473,
+          -0.7833484952642201,
+          0.6204150820105662
+        ],
+        "star_fit_jackknife_max_deg": 0.019026155221277683,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 34.20968089321722,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 2.402097185273114,
+        "clock_sensitivity_km_per_second": 0.35572145265657223,
+        "rotation_camera_to_itrs": [
+          [
+            0.23387477896801862,
+            0.4227539904258634,
+            0.8755464872533434
+          ],
+          [
+            -0.5702033395792027,
+            0.7890359977897143,
+            -0.22867082394724983
+          ],
+          [
+            -0.7875091994988912,
+            -0.44575919258159863,
+            0.42559135674214166
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.03808229222492473,
+        -0.7833484952642201,
+        0.6204150820105662
+      ]
+    },
+    {
+      "asset": 13,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "387107daf22446b8af067c92111c09801b85f4a485d20e6f84b7ce55e9f9be3c",
+      "status": "sky_identified",
+      "stars": 431,
+      "prediction": {
+        "latitude": 40.450375416757716,
+        "longitude": -74.52455276010359,
+        "gps_used": false,
+        "utc": "2025-10-02T02:05:48.440000+00:00",
+        "star_count": 431,
+        "angular_rms_deg": 0.01748213789683698,
+        "inlier_star_count": 431,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.031523123539627176,
+          -0.4380343461210777,
+          0.8984053674709348
+        ],
+        "star_fit_jackknife_max_deg": 0.0001588387046825916,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 36.26704540909378,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.7827742433902753,
+        "clock_sensitivity_km_per_second": 0.3535310869641628,
+        "rotation_camera_to_itrs": [
+          [
+            -0.02463056739017281,
+            0.7912866406314019,
+            0.6109490874928186
+          ],
+          [
+            -0.64186021169217,
+            0.4560141570934718,
+            -0.6164953829322751
+          ],
+          [
+            -0.7664259936853135,
+            -0.4073285417063222,
+            0.4966635232376943
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.031523123539627176,
+        -0.4380343461210777,
+        0.8984053674709348
+      ]
+    },
+    {
+      "asset": 14,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "42843f12ac9d0ee270ef5177e5b1e339ab663e2010794e7333ad63b8f5e02fdd",
+      "status": "sky_identified",
+      "stars": 535,
+      "prediction": {
+        "latitude": 40.315066761133785,
+        "longitude": -74.56849421431097,
+        "gps_used": false,
+        "utc": "2025-10-02T01:47:20.815000+00:00",
+        "star_count": 535,
+        "angular_rms_deg": 0.02284707717221011,
+        "inlier_star_count": 535,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.01103904000896256,
+          -0.664269442810324,
+          0.7474116984260698
+        ],
+        "star_fit_jackknife_max_deg": 0.00038617209873113265,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 25.94615072623097,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 1.6377743043914599,
+        "clock_sensitivity_km_per_second": 0.35424191635840196,
+        "rotation_camera_to_itrs": [
+          [
+            0.19306632497732026,
+            0.5809970797265439,
+            0.790675526059192
+          ],
+          [
+            -0.6089259963378784,
+            0.7028256218392772,
+            -0.36775708867424456
+          ],
+          [
+            -0.7693728128441205,
+            -0.4104613728908743,
+            0.48947618555029254
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.011039040008962558,
+        -0.6642694428103239,
+        0.7474116984260697
+      ]
+    },
+    {
+      "asset": 21,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "495f0cee908e3afd50f9f82712d050dc0d415d8d91d767ca4c2b10f9fb16476e",
+      "status": "sky_identified",
+      "stars": 632,
+      "prediction": {
+        "latitude": 40.13886272631648,
+        "longitude": -74.1643133473498,
+        "gps_used": false,
+        "utc": "2025-10-02T02:16:37.839000+00:00",
+        "star_count": 632,
+        "angular_rms_deg": 0.024376279836420826,
+        "inlier_star_count": 632,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.021345590105861654,
+          -0.5389953501688921,
+          0.8420382285142083
+        ],
+        "star_fit_jackknife_max_deg": 0.00021050787649373848,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 29.111239089661336,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 1.0400621210747445,
+        "clock_sensitivity_km_per_second": 0.3551646230791415,
+        "rotation_camera_to_itrs": [
+          [
+            0.8722717859904172,
+            0.24214869256473995,
+            0.42485990873966367
+          ],
+          [
+            -0.1354266227545405,
+            0.9544306949673972,
+            -0.26593547780120036
+          ],
+          [
+            -0.4698952662183219,
+            0.17443067159545275,
+            0.8653163465417562
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.02134559010586165,
+        -0.538995350168892,
+        0.8420382285142082
+      ]
+    },
+    {
+      "asset": 22,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "0f863cd29aa2ecadcb3c0f27179f775648b3ea0b6fd77cae249c47fde371c928",
+      "status": "sky_identified",
+      "stars": 689,
+      "prediction": {
+        "latitude": 40.446622599665154,
+        "longitude": -73.81437467379611,
+        "gps_used": false,
+        "utc": "2025-10-02T02:12:12.034000+00:00",
+        "star_count": 689,
+        "angular_rms_deg": 0.0216826704187227,
+        "inlier_star_count": 689,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.10090369855036406,
+          -0.28832044615209074,
+          0.9522025855612432
+        ],
+        "star_fit_jackknife_max_deg": 0.00021539131574429583,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 41.52415409255516,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.6345454438296659,
+        "clock_sensitivity_km_per_second": 0.35355082858534137,
+        "rotation_camera_to_itrs": [
+          [
+            0.562286322739868,
+            -0.8224748245650744,
+            -0.08584436042237745
+          ],
+          [
+            0.5628843564629384,
+            0.4567185307281758,
+            -0.688889965770151
+          ],
+          [
+            0.6058013639048533,
+            0.33903295805296935,
+            0.7197647955025817
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        0.10090369855036406,
+        -0.28832044615209074,
+        0.9522025855612432
+      ]
+    },
+    {
+      "asset": 23,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "4fcc7a5ca613549bc7b34a16643719c392032fc73dad24473bc3c8576fe18fad",
+      "status": "sky_identified",
+      "stars": 622,
+      "prediction": {
+        "latitude": 40.62181131978674,
+        "longitude": -74.58603985749278,
+        "gps_used": false,
+        "utc": "2025-10-02T02:24:26.650000+00:00",
+        "star_count": 622,
+        "angular_rms_deg": 0.022861551853402388,
+        "inlier_star_count": 622,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.0066682642300900236,
+          0.0365416653912382,
+          0.999309882340104
+        ],
+        "star_fit_jackknife_max_deg": 0.0001955480886497068,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 54.54432981721047,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.1074446645056252,
+        "clock_sensitivity_km_per_second": 0.3526276358964565,
+        "rotation_camera_to_itrs": [
+          [
+            -0.9367378858869724,
+            0.28894615814864866,
+            0.19756581393333728
+          ],
+          [
+            -0.34030170034811735,
+            -0.6196150078099795,
+            -0.7072990844309213
+          ],
+          [
+            -0.08195660976508193,
+            -0.7297858314517868,
+            0.6787457214068009
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        0.006668264230090023,
+        0.036541665391238196,
+        0.9993098823401039
+      ]
+    },
+    {
+      "asset": 24,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "126c959d17c859acad0ff17f925a4e8cd856fba2c55d9558297b7ce98071e7bd",
+      "status": "sky_identified",
+      "stars": 527,
+      "prediction": {
+        "latitude": 40.26467997234408,
+        "longitude": -74.1550000974327,
+        "gps_used": false,
+        "utc": "2025-10-02T02:03:00.044000+00:00",
+        "star_count": 527,
+        "angular_rms_deg": 0.02084191358550368,
+        "inlier_star_count": 527,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.047288826618965246,
+          -0.5203266307373937,
+          0.8526570026818951
+        ],
+        "star_fit_jackknife_max_deg": 0.0003179676033510821,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 30.341838053009255,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.902060284229256,
+        "clock_sensitivity_km_per_second": 0.35450611329080256,
+        "rotation_camera_to_itrs": [
+          [
+            0.8318384535476256,
+            0.3630821243724562,
+            0.4197810836146369
+          ],
+          [
+            -0.2600413724601187,
+            0.9231460473994468,
+            -0.28316048414253797
+          ],
+          [
+            -0.49032975823271474,
+            0.12638333011897968,
+            0.8623247544049081
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        0.047288826618965246,
+        -0.5203266307373937,
+        0.8526570026818951
+      ]
+    },
+    {
+      "asset": 28,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "c645c075ce0fb691ec8a1394812dd0b9b47b629db0a823b57aff49e4a424b403",
+      "status": "sky_identified",
+      "stars": 298,
+      "prediction": {
+        "latitude": 40.6674174482879,
+        "longitude": -74.81005820161423,
+        "gps_used": false,
+        "utc": "2025-10-02T01:43:04.492000+00:00",
+        "star_count": 298,
+        "angular_rms_deg": 0.017291498399580357,
+        "inlier_star_count": 297,
+        "rejected_star_count": 1,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.006243307909245721,
+          -0.7627933623615862,
+          0.6466121769990543
+        ],
+        "star_fit_jackknife_max_deg": 0.0009032199496907124,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 29.484916016826315,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 1.864740827888487,
+        "clock_sensitivity_km_per_second": 0.35238676393136364,
+        "rotation_camera_to_itrs": [
+          [
+            -0.4664079608860525,
+            0.408406358847758,
+            0.7846450535591416
+          ],
+          [
+            -0.6511321692278206,
+            0.4418975321659152,
+            -0.6170522419231168
+          ],
+          [
+            -0.5987407721366445,
+            -0.7987057137133706,
+            0.05982199146489349
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.00624330790924572,
+        -0.7627933623615861,
+        0.6466121769990542
+      ]
+    },
+    {
+      "asset": 29,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "9cedf84e00656b50390626c1bee73679336d62c2947ae470761887c6d8c52d66",
+      "status": "sky_identified",
+      "stars": 24,
+      "prediction": {
+        "latitude": 23.506218742382202,
+        "longitude": -134.16677810429812,
+        "gps_used": false,
+        "utc": "2025-10-02T04:13:44.965000+00:00",
+        "star_count": 24,
+        "angular_rms_deg": 0.009541398682193116,
+        "inlier_star_count": 24,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.437768341576815,
+          -0.022755652019940186,
+          0.8987997882811458
+        ],
+        "star_fit_jackknife_max_deg": 0.001677429640683672,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 53.329828956775906,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.9345334387029239,
+        "clock_sensitivity_km_per_second": 0.4260282531684309,
+        "rotation_camera_to_itrs": [
+          [
+            0.9613015276623819,
+            -0.12440503932254625,
+            -0.24581041293062852
+          ],
+          [
+            -0.11698848751870265,
+            0.6234654554275749,
+            -0.773048846889104
+          ],
+          [
+            0.24942547324212255,
+            0.7718900258972403,
+            0.5847843373572013
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.437768341576815,
+        -0.022755652019940186,
+        0.8987997882811458
+      ]
+    },
+    {
+      "asset": 31,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "ec3cd0318dfe17072e1c698e648acb100f5ee2b0784b166418778bf67cc1bdb7",
+      "status": "sky_identified",
+      "stars": 19,
+      "prediction": {
+        "latitude": 39.89566410660652,
+        "longitude": -74.53546734857123,
+        "gps_used": false,
+        "utc": "2025-10-02T01:44:32.884000+00:00",
+        "star_count": 19,
+        "angular_rms_deg": 0.014022754804707332,
+        "inlier_star_count": 19,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.04566925742739421,
+          -0.3590805196188035,
+          0.9321885535428552
+        ],
+        "star_fit_jackknife_max_deg": 0.0017445704901454958,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 55.842711385290336,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.6340462905423738,
+        "clock_sensitivity_km_per_second": 0.35643263301540173,
+        "rotation_camera_to_itrs": [
+          [
+            0.46772117548754705,
+            0.7160433442138531,
+            0.5181880268855977
+          ],
+          [
+            -0.46229131735085877,
+            0.6978651099340133,
+            -0.5470566938067708
+          ],
+          [
+            -0.7533416488569809,
+            0.016316174301248806,
+            0.6574269104270196
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        -0.04566925742739421,
+        -0.3590805196188035,
+        0.9321885535428552
+      ]
+    },
+    {
+      "asset": 32,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "3550bb2b8d9c855c773339e7b561dc55b702637ff634e2437dcfb93247350cac",
+      "status": "sky_identified",
+      "stars": 647,
+      "prediction": {
+        "latitude": 40.302813609773985,
+        "longitude": -74.49842180559413,
+        "gps_used": false,
+        "utc": "2025-10-02T04:14:21.928000+00:00",
+        "star_count": 647,
+        "angular_rms_deg": 0.01860718051277932,
+        "inlier_star_count": 647,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.024846325810054044,
+          -0.0852386168183868,
+          0.9960507207449975
+        ],
+        "star_fit_jackknife_max_deg": 0.00034496052007508164,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 50.189480700612066,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.3137509942026513,
+        "clock_sensitivity_km_per_second": 0.354306189469389,
+        "rotation_camera_to_itrs": [
+          [
+            0.2614533436616256,
+            0.9245456884753744,
+            0.2772317063572514
+          ],
+          [
+            -0.6156166486309474,
+            0.3809478540045973,
+            -0.6898513422888254
+          ],
+          [
+            -0.743409907800911,
+            0.00969548610898358,
+            0.6687658084356239
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        0.024846325810054044,
+        -0.0852386168183868,
+        0.9960507207449975
+      ]
+    },
+    {
+      "asset": 34,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "cf305c816ccfd1a897122b18f1f9932dab6ce9925e4d720d5461513064f7e789",
+      "status": "unusable",
+      "reason": ""
+    },
+    {
+      "asset": 35,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "a9488916465e2f37c4f13e5ecb5b62dca034a3b766ae799b27dbd32bdb2d1f52",
+      "status": "sky_identified",
+      "stars": 644,
+      "prediction": {
+        "latitude": 40.84861960570645,
+        "longitude": -74.29567629196457,
+        "gps_used": false,
+        "utc": "2025-10-03T03:03:03.422000+00:00",
+        "star_count": 644,
+        "angular_rms_deg": 0.026857573676010972,
+        "inlier_star_count": 644,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.1148485048594912,
+          -0.5212841336374094,
+          0.8456196975883633
+        ],
+        "star_fit_jackknife_max_deg": 0.0001745648388166853,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 31.695878282764845,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.8968177636944085,
+        "clock_sensitivity_km_per_second": 0.35142752772706437,
+        "rotation_camera_to_itrs": [
+          [
+            -0.8320921879132674,
+            -0.5544771331874081,
+            0.013330400818598796
+          ],
+          [
+            0.0985652974509484,
+            -0.17148130877124013,
+            -0.9802443791629252
+          ],
+          [
+            0.545809007760148,
+            -0.8143397752255348,
+            0.19734046096405786
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        0.11484850485949119,
+        -0.5212841336374093,
+        0.8456196975883632
+      ]
+    },
+    {
+      "asset": 36,
+      "split": "calibration",
+      "model": "iPhone 17 Pro",
+      "sha256": "f0c3ef54a32ba3366c28fd538848ab23be29bbb62c70411e6b611185d336fbdd",
+      "status": "unusable",
+      "reason": ""
+    },
+    {
+      "asset": 33,
+      "split": "test",
+      "model": "iPhone 17 Pro",
+      "sha256": "055fe73c7483d43d0a8f646ce41afbb989f306d9120be466085f61a0550c64e2",
+      "status": "sky_identified",
+      "stars": 21,
+      "prediction": {
+        "latitude": 41.044255688109246,
+        "longitude": -74.73844749941577,
+        "gps_used": false,
+        "utc": "2025-10-03T02:39:40.532000+00:00",
+        "star_count": 21,
+        "angular_rms_deg": 0.01488951407738035,
+        "inlier_star_count": 21,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.03700704677910079,
+          -0.1993156329495641,
+          0.979236313129065
+        ],
+        "star_fit_jackknife_max_deg": 0.008465627115859393,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 72.29376712605517,
+        "low_elevation_refraction_warning": false,
+        "atmospheric_refraction_corrected": true,
+        "refraction_model": "bennett_assumed_weather",
+        "assumed_pressure_hpa": 1010.0,
+        "assumed_temperature_c": 10.0,
+        "refraction_position_shift_km": 0.3958065273927257,
+        "clock_sensitivity_km_per_second": 0.3503879363719841,
+        "rotation_camera_to_itrs": [
+          [
+            -0.9574972718507806,
+            -0.21179427019840555,
+            0.19581154590431318
+          ],
+          [
+            -0.0569209762788966,
+            -0.526767591939172,
+            -0.8481013539324552
+          ],
+          [
+            0.28277018382030583,
+            -0.8232005170028325,
+            0.4923229955511927
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      },
+      "up": [
+        0.037007046779100786,
+        -0.19931563294956406,
+        0.9792363131290649
+      ],
+      "evaluation_reference": [
+        40.45250277777778,
+        -74.17471944444445
+      ],
+      "nominal_error_km": 81.14615351457032
+    }
+  ],
+  "assumptions": [
+    "One stationary site per source series remains unverified",
+    "Native orientation 1 Apple axes are a research hypothesis for this device",
+    "One 1x main lens, no digital zoom"
+  ],
+  "target_below_19km_confirmed": false,
+  "reason": "Calibration residual 15.199 degrees exceeds 0.100; inspect mixed zoom, stabilization and sensor timing",
+  "calibration": {
+    "nominal_camera_to_calibrated_camera": [
+      [
+        0.9999898559461027,
+        0.003796295857539163,
+        -0.0024240756289426475
+      ],
+      [
+        -0.003785661260951494,
+        0.9999832565225102,
+        0.004376693209827535
+      ],
+      [
+        0.0024406502637891085,
+        -0.004367472083213617,
+        0.9999874841286226
+      ]
+    ],
+    "series_residual_rms_deg": 15.198874371954057,
+    "per_frame_residual_deg": [
+      0.2007027745751521,
+      0.14026321483790502,
+      0.0686322909128931,
+      0.02959404811486812,
+      0.03872660474713637,
+      0.1515972000666784,
+      0.12089043706248091,
+      0.22375278310816482,
+      52.64793590685629,
+      0.32768719771374843,
+      0.041914895625111484,
+      0.019805149066377706
+    ],
+    "max_series_rms_deg": 0.1,
+    "pointings": 12,
+    "condition_number": 6.207895956987156,
+    "gps_used": false,
+    "status": "rejected_inconsistent_series",
+    "assumptions": [
+      "One fixed location",
+      "One camera and unchanged image processing",
+      "Synchronized capture-time gravity and UTC"
+    ],
+    "geographic_accuracy_m": null
+  }
+}

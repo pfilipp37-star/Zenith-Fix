@@ -40,3 +40,8 @@ Generation takes a few minutes and about 2 GB of RAM, and writes the
 `dependencies/tetra3/tetra3/data/`. Until the file exists, `zenith/star_database.py`
 uses the upstream default database — the per-year epoch refresh then works on that
 table instead, so nothing breaks before the first build.
+
+
+## Current merge qualification
+
+The verification section above records upstream-reported experiments. This merge does not claim to have reproduced those real-photo timings or to have completed a new local database build. See QUALITY_WORK_STATUS.md for actual checks. The local merge retains primary 180-arcsecond RMSE and 0.004 match-radius gates while preserving epoch-aware loading, sparse-proposal handling and hint-free retries. Near-pole proper motion is propagated in tangent-vector coordinates and checked against Astropy. No new geographic accuracy claim follows from a deeper catalogue alone.

@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let active=null,activeArchive=false,activeBounded=false,activeTiltInvalid=false,poll=null,position=null,captureOriginalUtc=null;
+let active=null,activePhotoSha256=null,activeArchive=false,activeBounded=false,activeTiltInvalid=false,poll=null,position=null,captureOriginalUtc=null;
 let leafletMap=null,positionMarker=null,uncertaintyCircle=null,worldOutline=null,loadedTiles=0;
 let offlineWorld=null,offlineView={lon:0,lat:15,zoom:1},offlineDrag=null;
 const fallbackCanvas=$('fallbackMap');
@@ -135,7 +135,8 @@ function captureEvidence(meta,utc){
 }
 function setJobMetadata(job){
   captureEvidence(job.metadata,job.utc);
-  active=job.id;activeArchive=job.metadata.archival_allsky===true;
+  if(active!==job.id)$('gravityRecord').value='';
+  active=job.id;activePhotoSha256=job.photo_sha256;activeArchive=job.metadata.archival_allsky===true;
   activeBounded=job.metadata.nominal_tilt_supported===true||(Number.isFinite(job.metadata.zenith_tilt_deg)&&job.metadata.zenith_tilt_deg>=0&&job.metadata.zenith_tilt_deg<=5);
   activeTiltInvalid=!activeBounded&&Number.isFinite(job.metadata.zenith_tilt_deg)&&job.metadata.zenith_tilt_deg>5;
   $('level').checked=false;$('level').disabled=activeArchive||activeBounded||activeTiltInvalid;
@@ -165,7 +166,21 @@ async function upload(file){
 $('file').addEventListener('change',e=>upload(e.target.files[0]));
 $('camera').addEventListener('change',e=>upload(e.target.files[0]));
 $('level').addEventListener('change',ready);
-$('gravityRecord').addEventListener('change',ready);
+$('gravityRecord').addEventListener('change',async()=>{
+  try{
+    const file=$('gravityRecord').files[0];if(!file){ready();return}
+    const record=JSON.parse(await file.text());
+    if(!active||record.photo_sha256!==activePhotoSha256)throw Error('The sensor record must match the uploaded original photo by SHA-256.');
+    if(record.gravity_samples&&record.utc_reference==='exposure_midpoint'){
+      const date=new Date(record.utc);
+      if(!Number.isFinite(date.getTime())||!/(Z|\+00:00)$/.test(record.utc))throw Error('The paired exposure midpoint must use UTC.');
+      captureOriginalUtc=record.utc;$('captureTime').value=localString(date);
+      $('timeHelp').textContent='Exposure midpoint UTC from the selected sensor record, shown in your device time zone. Timing and motion are checked on analysis; clock accuracy is not established by this import.';
+      show('Sensor record loaded. Exposure timing and motion will be checked before processing.');
+    }
+  }catch(error){$('gravityRecord').value='';show(error.message,true)}
+  ready();
+});
 $('captureTime').addEventListener('input',ready);
 $('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('dragover')});
 $('drop').addEventListener('dragleave',()=>{$('drop').classList.remove('dragover')});
@@ -216,6 +231,8 @@ async function checkJob(){
       if(refinement?.status==='accepted')$('accuracy').textContent+=' Full-image optical refinement passed its checks; sensor alignment remains approximate.';
       else if(refinement?.status==='not_accepted')$('accuracy').textContent+=' Optical refinement was not accepted; the original star solution was preserved.';
       if(s.atmospheric_refraction_corrected)$('accuracy').textContent+=' Refraction correction uses assumed weather (1010 hPa, 10 °C).';
+      if(s.capture_sensor_quality?.status==='declared_capture_window_consistent')$('accuracy').textContent+=' Capture-time sensor samples passed timing and motion checks; sensor bias and calibration accuracy remain unverified.';
+      if(s.capture_sensor_quality?.status==='single_sample_attestation_not_exposure_window')$('accuracy').textContent+=' The supplied orientation is a single-sample attestation, without a verified sensor window across the exposure.';
       if(Number.isFinite(s.optics_model_spread_km))$('accuracy').textContent+=` Alternative lens-centre assumptions move the optical axis by about ${s.optics_model_spread_km.toFixed(0)} km. This is model sensitivity, not a measured error or accuracy radius.`;
       $('stars').textContent='Matched '+s.star_count+' catalogue stars';
       $('constellations').textContent=(s.plate?.constellations||[]).join(' · ')||'No constellation labels available';

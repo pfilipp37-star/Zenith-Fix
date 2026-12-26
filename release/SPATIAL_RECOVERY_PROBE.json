@@ -1,0 +1,762 @@
+[
+  {
+    "asset": 17,
+    "status": "not_recovered",
+    "reason": "No verified full-native camera axes recovered from non-central regions",
+    "attempts": [
+      {
+        "centre": [
+          0.75,
+          0.25
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 12348.261900013313,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3178.1755999836605,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3128.2257999992,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.98930002423,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3004.29380001151,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3007.258500001626,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      },
+      {
+        "centre": [
+          0.25,
+          0.25
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 12180.686800013063,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3086.066399991978,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3088.322800002061,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.189800019143,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 2596.959999995306,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.1578999799676,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      },
+      {
+        "centre": [
+          0.75,
+          0.75
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 8662.657300010324,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.437599985162,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3003.613500011852,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3004.6480000019073,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3275.0218999863137,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3027.111999981571,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      },
+      {
+        "centre": [
+          0.25,
+          0.75
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 12045.069700019667,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3001.209000009112,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3004.1340999887325,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3004.9391000065953,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3003.625799989095,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 62,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3109.838000003947,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      }
+    ],
+    "seconds": 110.64000000001397
+  },
+  {
+    "asset": 4,
+    "status": "not_recovered",
+    "reason": "No verified full-native camera axes recovered from non-central regions",
+    "attempts": [
+      {
+        "centre": [
+          0.75,
+          0.25
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 9581.548699992709,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3003.074700012803,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.961100013228,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3041.2950000027195,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3016.5890000062063,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3298.0441999970935,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      },
+      {
+        "centre": [
+          0.25,
+          0.25
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 7248.175499989884,
+            "matches": 15,
+            "rmse_arcsec": 143.07060146296365
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3029.3497999955434,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3025.9721000038553,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3381.9284999917727,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 2181.701099994825,
+            "matches": 11,
+            "rmse_arcsec": 92.89245651935938
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3008.4746000065934,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      },
+      {
+        "centre": [
+          0.75,
+          0.75
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 12002.412699977867,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.2533000078984,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3026.5544000139926,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3001.8752999894787,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3034.5117999822833,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3029.6731000125874,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      },
+      {
+        "centre": [
+          0.25,
+          0.75
+        ],
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 12000,
+            "solver_elapsed_ms": 12036.679499986349,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3000.3829000052065,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 28.11406023864476,
+            "fov_max_error": 3.373687228637371,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3004.2481000127736,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3027.127500012284,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3010.283400013577,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.75618253405162,
+            "fov_max_error": 2.4907419040861947,
+            "solver_budget_ms": 3000,
+            "solver_elapsed_ms": 3001.421900000423,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ]
+      }
+    ],
+    "seconds": 104.4539999999979
+  }
+]

@@ -31,6 +31,37 @@
     }
   },
   {
+    "file": "capture_series/new_iphone17_search/asset_9.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/EgWdRzDNhu56JoPYR5j5e3.jpg",
+    "sha256": "772982939f649661eb53f94c4d8bb2ab1941355482b6e31a5ead17c218d796c1",
+    "metadata": {
+      "datetime_original": "2025:10:02 00:07:22",
+      "offset_original": "-04:00",
+      "subsec_original": "425",
+      "exposure_s": 2.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.783805549454572,
+        -0.03810451180068805,
+        0.6207770707227482
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 51.65354769968569,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T04:07:22.425000+00:00"
+    }
+  },
+  {
     "file": "capture_series/new_iphone17_search/asset_13.jpg",
     "source_asset": "https://cdn.mos.cms.futurecdn.net/aSV7DQPqhHkB8wcAEA8QMR.jpg",
     "sha256": "387107daf22446b8af067c92111c09801b85f4a485d20e6f84b7ce55e9f9be3c",
@@ -310,6 +341,68 @@
     }
   },
   {
+    "file": "capture_series/new_iphone17_search/asset_28.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/TdQCrdCGa2kKWNo2ECWM8A.jpg",
+    "sha256": "c645c075ce0fb691ec8a1394812dd0b9b47b629db0a823b57aff49e4a424b403",
+    "metadata": {
+      "datetime_original": "2025:10:01 21:43:04",
+      "offset_original": "-04:00",
+      "subsec_original": "492",
+      "exposure_s": 1.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.763915776868576,
+        -0.006252494642789451,
+        0.6475636363636363
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 49.71334114636965,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T01:43:04.492000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_29.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/b7pxYvbPBqdtHBMikH6s8A.jpg",
+    "sha256": "9cedf84e00656b50390626c1bee73679336d62c2947ae470761887c6d8c52d66",
+    "metadata": {
+      "datetime_original": "2025:10:02 00:13:44",
+      "offset_original": "-04:00",
+      "subsec_original": "965",
+      "exposure_s": 2.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.022680023697958743,
+        -0.43631342017702196,
+        0.8958126306411267
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 25.999249504093452,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T04:13:44.965000+00:00"
+    }
+  },
+  {
     "file": "capture_series/new_iphone17_search/asset_30.jpg",
     "source_asset": "https://cdn.mos.cms.futurecdn.net/FtgkFTc5bJne7YzNPCHTCA.jpg",
     "sha256": "e1303da6fd1b5b5b5651208e54cf221478fa06fb2747c03afd3e08d5ced13bf0",
@@ -338,6 +431,192 @@
       "multi_frame": true,
       "nominal_tilt_supported": false,
       "utc_from_exif": "2025-10-03T03:05:42.538000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_31.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/235uvrLeCKevWaLmaonCEA.jpg",
+    "sha256": "ec3cd0318dfe17072e1c698e648acb100f5ee2b0784b166418778bf67cc1bdb7",
+    "metadata": {
+      "datetime_original": "2025:10:01 21:44:32",
+      "offset_original": "-04:00",
+      "subsec_original": "884",
+      "exposure_s": 3.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.3586795331943519,
+        -0.04561825841396232,
+        0.931147575448592
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 21.221418314139193,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T01:44:32.884000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_32.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/4gjAvjXSSGQ2kYwtxS8sGA.jpg",
+    "sha256": "3550bb2b8d9c855c773339e7b561dc55b702637ff634e2437dcfb93247350cac",
+    "metadata": {
+      "datetime_original": "2025:10:02 00:14:21",
+      "offset_original": "-04:00",
+      "subsec_original": "928",
+      "exposure_s": 2.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.08486852044398234,
+        0.024738445890801417,
+        0.9917259818621961
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 5.093772975714135,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T04:14:21.928000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_33.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/QKbrwBAV7v5FdscbqnuHHA.jpg",
+    "sha256": "055fe73c7483d43d0a8f646ce41afbb989f306d9120be466085f61a0550c64e2",
+    "metadata": {
+      "datetime_original": "2025:10:02 22:39:40",
+      "offset_original": "-04:00",
+      "subsec_original": "532",
+      "exposure_s": 2.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.19876877952285943,
+        0.03690551219275707,
+        0.9765496260616048
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 11.696184370958811,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-03T02:39:40.532000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_34.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/5oVn2AfVJAY2VtyUcpiNHA.jpg",
+    "sha256": "cf305c816ccfd1a897122b18f1f9932dab6ce9925e4d720d5461513064f7e789",
+    "metadata": {
+      "datetime_original": "2025:10:02 00:12:52",
+      "offset_original": "-04:00",
+      "subsec_original": "944",
+      "exposure_s": 1.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.018423939123877426,
+        -0.7166007750420793,
+        0.6934179660549192
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 45.951403141804626,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 3024,
+      "height": 4032,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T04:12:52.944000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_35.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/pMQ7LeDxSTSDWPYTy42vHA.jpg",
+    "sha256": "a9488916465e2f37c4f13e5ecb5b62dca034a3b766ae799b27dbd32bdb2d1f52",
+    "metadata": {
+      "datetime_original": "2025:10:02 23:03:03",
+      "offset_original": "-04:00",
+      "subsec_original": "422",
+      "exposure_s": 2.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.5206594467820929,
+        0.11471087482874795,
+        0.8446063394683027
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 32.26160774476121,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-03T03:03:03.422000+00:00"
+    }
+  },
+  {
+    "file": "capture_series/new_iphone17_search/asset_36.jpg",
+    "source_asset": "https://cdn.mos.cms.futurecdn.net/MEwb88PSTCtEoJFrV2qsHA.jpg",
+    "sha256": "f0c3ef54a32ba3366c28fd538848ab23be29bbb62c70411e6b611185d336fbdd",
+    "metadata": {
+      "datetime_original": "2025:10:02 00:19:10",
+      "offset_original": "-04:00",
+      "subsec_original": "685",
+      "exposure_s": 5.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999866370901,
+      "lens_model": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 17 Pro",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.010787944304724807,
+        -0.5666049124484551,
+        0.8208993673103476
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 34.6192457657027,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 3024,
+      "height": 4032,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": false,
+      "utc_from_exif": "2025-10-02T04:19:10.685000+00:00"
     }
   }
 ]

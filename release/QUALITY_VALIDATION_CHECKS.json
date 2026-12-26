@@ -1,0 +1,18 @@
+{
+  "selected_tests_passed": 79,
+  "skipped": 0,
+  "actual_synchronized_phone_windows_tested": 0,
+  "native_phone_recorder_implemented": false,
+  "new_geographic_accuracy_improvement_established": false,
+  "production_profile_replaced": false,
+  "weights_sha256": "2a9c693d694bf41e710fe9ef748d26f25f73f23755fc109ba97dce393ea69a96",
+  "tests_kind": "functional vector/timing tests, API boundary tests and geometry regressions; no fabricated photos or measured sensor streams",
+  "old_real_capture_errors_km": [
+    4.699579093676184,
+    17.067815928152786,
+    48.77501381152008
+  ],
+  "old_real_capture_identification_failures": 2,
+  "base_commit": "0b9a0afa7e97b76bd010b09173a000faac37c007",
+  "new_database_build_status": "in_progress_not_a_verified_artifact"
+}

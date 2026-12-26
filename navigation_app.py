@@ -131,6 +131,13 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             orientation_error_bound_deg=level_error,
             camera_alignment_error_bound_deg=alignment_error,
             assumed_angular_bound_deg=angular_bound,location_confirmed=False)
+        if gravity_record is not None:
+            if 'gravity_samples' in gravity_record:
+                from zenith.capture_window import assess_capture_window
+                solution['capture_sensor_quality']=assess_capture_window(gravity_record)
+            else:
+                solution['capture_sensor_quality']={'status':'single_sample_attestation_not_exposure_window',
+                    'geographic_accuracy_m':None}
         (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
         solution['tilt_direction_corrected']=source=='apple_documented_nominal_axes' or calibrated is not None
         if source=='apple_documented_nominal_axes':

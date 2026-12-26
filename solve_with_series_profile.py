@@ -11,6 +11,13 @@ from zenith.full_field import refine_plate
 from zenith.navigation import solve_from_gravity,unit_rows
 
 
+def require_native_geometry(plate):
+    if (plate.get('full_field_refinement',{}).get('status')!='accepted'
+        or plate.get('projection_model')!='full_native_radial_polynomial'
+        or plate.get('virtual_crop_camera')):
+        raise ValueError('Stars are identified, but the physical camera axes failed verification; no calibrated location is returned')
+
+
 def calibrated_up(metadata,profile):
     if profile.get('gps_used_for_fit') is not False:
         raise ValueError('A GPS-free profile is required')
@@ -45,6 +52,8 @@ def main():
             if plate['photo_sha256']!=hashlib.sha256(work.read_bytes()).hexdigest():
                 raise ValueError('Cached plate belongs to different pixels')
         else:plate=refine_plate(work,solve_photo(work,metadata['utc_from_exif'],focal_35mm=metadata['focal_35mm']))
+        try:require_native_geometry(plate)
+        except ValueError as error:p.error(str(error))
         result=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],metadata['utc_from_exif'],up,
             orientation_source='apple_documented_nominal_axes',pressure_hpa=1010)
     result.update(photo_sha256=hashlib.sha256(a.photo.read_bytes()).hexdigest(),plate=plate,

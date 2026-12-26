@@ -1,7 +1,7 @@
 import copy
 import numpy as np
 import pytest
-from solve_with_series_profile import calibrated_up
+from solve_with_series_profile import calibrated_up,require_native_geometry
 
 
 def example():
@@ -27,5 +27,15 @@ def test_profile_does_not_transfer_to_another_camera_or_rotation(change):
 def test_reflection_and_reference_fitted_profile_are_rejected():
     metadata,profile=example();profile['nominal_camera_to_calibrated_camera']=(-np.eye(3)).tolist()
     with pytest.raises(ValueError):calibrated_up(metadata,profile)
-    _,profile=example();profile['gps_used_for_fit']=True
+
+
+def test_unstable_and_virtual_camera_axes_do_not_produce_calibrated_locations():
+    for plate in [{}, {'projection_model':'full_native_radial_polynomial',
+                       'full_field_refinement':{'status':'not_accepted'}},
+                      {'projection_model':'full_native_radial_polynomial',
+                       'full_field_refinement':{'status':'accepted'},'virtual_crop_camera':True}]:
+        with pytest.raises(ValueError):require_native_geometry(plate)
+    require_native_geometry({'projection_model':'full_native_radial_polynomial',
+                             'full_field_refinement':{'status':'accepted'}})
+    metadata,profile=example();profile['gps_used_for_fit']=True
     with pytest.raises(ValueError):calibrated_up(metadata,profile)

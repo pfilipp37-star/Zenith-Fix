@@ -78,6 +78,7 @@
           <p class="helper">A tilted photo can be processed when a calibrated vertical was recorded at exposure. Upload its JSON record here. Android records may use TYPE_GRAVITY in m/s² and an independently calibrated sensor-to-photo matrix. Without a capture record, keep the phone level. A live reading cannot correct an older photo.</p>
           <label class="field-label" for="gravityRecord">CAPTURE GRAVITY RECORD (JSON)</label>
           <input id="gravityRecord" type="file" accept=".json,application/json">
+          <p class="helper">Paired native sensor windows can be checked across the exposure. A reading taken before opening the camera is not a synchronized capture record. <a href="/assets/capture-record.html">Capture record requirements</a></p>
         </details>
         <button id="solve" class="button primary full solve-button" disabled><span>Analyze the stars</span><span aria-hidden="true">↗</span></button>
         <p class="privacy"><span>◎</span> No GPS permission is requested. Photos and star calculations stay on your local Zenith Fix computer.</p>

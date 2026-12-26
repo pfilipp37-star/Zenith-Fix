@@ -39,7 +39,10 @@ def calibrated_vertical(record,photo_sha256,utc):
     matrix=np.asarray(record['sensor_to_camera'],float)
     if matrix.shape!=(3,3) or not np.isfinite(matrix).all() or not np.allclose(matrix.T@matrix,np.eye(3),atol=1e-5) or not np.isclose(np.linalg.det(matrix),1,atol=1e-5):
         raise ValueError('Camera calibration must be a proper rotation matrix')
-    if record.get('platform')=='android' and 'gravity_m_s2' in record:
+    if 'gravity_samples' in record:
+        from .capture_window import assess_capture_window
+        up=np.asarray(assess_capture_window(record)['up_sensor'])
+    elif record.get('platform')=='android' and 'gravity_m_s2' in record:
         # Android TYPE_GRAVITY follows accelerometer sign (screen-up => +Z).
         # The supplied matrix must map device axes to the normalized photo.
         gravity=np.asarray(record['gravity_m_s2'],float)

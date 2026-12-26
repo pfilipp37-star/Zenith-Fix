@@ -19,3 +19,4 @@ def test_strict_fallback_rejects_insufficient_or_inaccurate_matches(monkeypatch,
     monkeypatch.setattr(plate,'solver_at_epoch',lambda year:Solver())
     with pytest.raises(PlateSolveError):
         solve_photo(source,'2024-02-05T04:19:42.593Z',allow_contrast=False,focal_35mm=23,_catalogue_only=True)
+

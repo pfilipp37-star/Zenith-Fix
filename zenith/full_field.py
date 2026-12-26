@@ -113,6 +113,8 @@ def refine_plate(photo,seed,*,progress=None):
     h,w=gray.shape;size=(w,h)
     if seed.get('projection_model')=='full_native_radial_polynomial':return fallback
     crop_size=seed['crop'][2];k=float(seed['distortion']);f=crop_size/(2*np.tan(np.deg2rad(seed['fov_crop_deg'])/2))*(1-k)
+    if seed.get('virtual_crop_camera'):
+        f=float(seed['native_focal_estimate_px']);k=0.0
     if np.rad2deg(2*np.arctan(w/(2*f)))>90:
         diagnostics['reason']='Wide or fisheye projection requires separate calibration';return fallback
     initial=np.array([f,w/2,h/2,-4*k*f*f/crop_size**2,0.])

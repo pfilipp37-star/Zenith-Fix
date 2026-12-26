@@ -49,3 +49,53 @@ def fit_alignment(attitudes_camera_to_itrs,up_camera_nominal,*,max_series_rms_de
             f"Calibration residual {report['series_residual_rms_deg']:.3f} degrees exceeds {max_series_rms_deg:.3f}; inspect mixed zoom, stabilization and sensor timing",
             report)
     return report
+
+
+def fit_robust_alignment(attitudes_camera_to_itrs,up_camera_nominal,*,max_capture_error_deg=.15,
+                         max_rejected_fraction=.25,max_series_rms_deg=.1):
+    """Reject inconsistent calibration captures using stars/gravity, never GPS.
+
+    Input attitudes must already have verified physical native-camera axes.
+    Requires seven retained captures so every leave-one-capture-out fit still
+    contains six independent pointings. No failed fold may be silently dropped.
+    """
+    attitudes=np.asarray(attitudes_camera_to_itrs,float);up=unit_rows(up_camera_nominal)
+    if len(up)<7:raise ValueError('At least seven verified captures are required for held-out stability')
+    if not np.isfinite(max_capture_error_deg) or max_capture_error_deg<=0:
+        raise ValueError('Invalid capture consistency limit')
+    if not 0<=max_rejected_fraction<=.25:raise ValueError('Rejecting more than one quarter is not supported')
+    retained=list(range(len(up)));removed=[];limit=int(len(up)*max_rejected_fraction)
+    for _ in range(limit+1):
+        # A relaxed diagnostic fit identifies inconsistent training captures;
+        # final and every held-out fit still use the strict RMS limit.
+        diagnostic=fit_alignment(attitudes[retained],up[retained],max_series_rms_deg=5.)
+        errors=np.asarray(diagnostic['per_frame_residual_deg'])
+        worst=int(np.argmax(errors))
+        if errors[worst]>max_capture_error_deg:
+            if len(removed)>=limit or len(retained)<=7:
+                raise CalibrationQualityError('Too many inconsistent calibration captures',diagnostic)
+            removed.append({'input_index':retained.pop(worst),'residual_deg':float(errors[worst]),
+                            'reason':'in_sample_capture_inconsistency'})
+            continue
+        result=fit_alignment(attitudes[retained],up[retained],max_series_rms_deg=max_series_rms_deg)
+        folds=[]
+        for omitted in retained:
+            keep=[i for i in retained if i!=omitted]
+            fit=fit_alignment(attitudes[keep],up[keep],max_series_rms_deg=max_series_rms_deg)
+            correction=np.asarray(fit['nominal_camera_to_calibrated_camera'])
+            mapped=np.einsum('nij,nj->ni',attitudes[keep],up[keep]@correction.T)
+            centre=unit_rows(mapped.mean(axis=0));held=attitudes[omitted]@correction@up[omitted]
+            error=float(np.rad2deg(np.arctan2(np.linalg.norm(np.cross(centre,held)),np.dot(centre,held))))
+            folds.append({'input_index':omitted,'heldout_error_deg':error})
+        worst_fold=max(folds,key=lambda x:x['heldout_error_deg'])
+        if worst_fold['heldout_error_deg']>max_capture_error_deg:
+            if len(removed)>=limit or len(retained)<=7:
+                raise CalibrationQualityError('Calibration failed held-out capture stability',{'folds':folds,'rejected_captures':removed})
+            retained.remove(worst_fold['input_index'])
+            removed.append({**worst_fold,'reason':'leave_one_capture_out_inconsistency'})
+            continue
+        result.update(retained_input_indices=retained,rejected_captures=removed,
+                      leave_one_capture_out=folds,reference_coordinates_used=False,
+                      selection_kind='native_camera_axis_and_gravity_consistency_only')
+        return result
+    raise ValueError('Calibration consensus did not converge')

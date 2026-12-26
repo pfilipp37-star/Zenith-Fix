@@ -82,32 +82,33 @@ def propagate_to_epoch(star_table, ids, epoch):
     star_table columns are (ra_rad, dec_rad, x, y, z, magnitude) in the tetra3
     layout. Positions are recomputed from the bundled catalogue positions and
     proper motions; pattern hashes are untouched because their binned edge
-    ratios change by orders of magnitude less than pattern_max_error.
+    ratios are not regenerated here. Large epoch changes require a rebuilt
+    pattern index and real-image validation.
     """
-    catalogue = load_hipparcos()
-    lookup = {int(row[0]): row[1:] for row in catalogue}
-    years = epoch - HIPPARCOS_EPOCH
-    updated = np.array(star_table, copy=True)
-    replaced = 0
-    for index, hip in enumerate(np.asarray(ids).ravel()):
-        row = lookup.get(int(hip))
-        if row is None:
-            continue
-        ra, dec = row[0], row[1]
-        mu_ra_cosdec, mu_dec = row[3] / 3.6e6, row[4] / 3.6e6  # mas/yr -> deg/yr
-        cos_dec = np.cos(np.deg2rad(dec))
-        if cos_dec > 0.1:
-            ra = (ra + mu_ra_cosdec / cos_dec * years) % 360.0
-            dec = dec + mu_dec * years
-        updated[index, 0] = np.deg2rad(ra)
-        updated[index, 1] = np.deg2rad(dec)
-        updated[index, 2:5] = (np.cos(np.deg2rad(ra)) * np.cos(np.deg2rad(dec)),
-                               np.sin(np.deg2rad(ra)) * np.cos(np.deg2rad(dec)),
-                               np.sin(np.deg2rad(dec)))
-        replaced += 1
-    if replaced == 0:
-        raise ValueError('No database stars were found in the bundled catalogue')
+    if not np.isfinite(epoch):raise ValueError('Invalid catalogue epoch')
+    updated=np.array(star_table,copy=True)
+    identifiers=np.asarray(ids).ravel()
+    if updated.ndim!=2 or updated.shape[1]<6 or len(identifiers)!=len(updated):
+        raise ValueError('Star table and catalogue identifiers do not match')
+    catalogue=load_hipparcos();lookup={int(row[0]):row[1:] for row in catalogue}
+    replaced=0;years=float(epoch)-HIPPARCOS_EPOCH
+    for index,hip in enumerate(identifiers):
+        row=lookup.get(int(hip))
+        if row is None:continue
+        ra,dec=np.deg2rad(row[:2]);cos_dec=np.cos(dec);sin_dec=np.sin(dec)
+        position=np.array([cos_dec*np.cos(ra),cos_dec*np.sin(ra),sin_dec])
+        east=np.array([-np.sin(ra),np.cos(ra),0.])
+        north=np.array([-sin_dec*np.cos(ra),-sin_dec*np.sin(ra),cos_dec])
+        # Tangent-vector propagation avoids dividing by cos(dec), so proper
+        # motion is not silently discarded within six degrees of a pole.
+        motion=np.deg2rad(years/3.6e6)*(row[3]*east+row[4]*north)
+        vector=position+motion;vector/=np.linalg.norm(vector)
+        updated[index,0]=np.arctan2(vector[1],vector[0])%(2*np.pi)
+        updated[index,1]=np.arctan2(vector[2],np.hypot(vector[0],vector[1]))
+        updated[index,2:5]=vector;replaced+=1
+    if replaced==0:raise ValueError('No database stars were found in the bundled catalogue')
     return updated
+
 
 
 @lru_cache(maxsize=8)
@@ -127,3 +128,4 @@ def default_solver():
     import tetra3
 
     return tetra3.Tetra3(load_database=str(restore_parts()))
+

@@ -1,5 +1,7 @@
 # Zenith Fix
 
+Latest quality/capture work: [QUALITY_WORK_STATUS.md](QUALITY_WORK_STATUS.md) and [CAPTURE_WINDOW_PROTOCOL.md](CAPTURE_WINDOW_PROTOCOL.md). These changes strengthen validation; they do not establish new geographic accuracy.
+
 The current implementation and real-dependency geometry audit are documented in [GEOMETRY_AUDIT.md](GEOMETRY_AUDIT.md). On two previously inspected iPhone control photographs, a fresh end-to-end run gives 25.96 km and 19.00 km error against the original EXIF location, compared with 25.92 km and 21.34 km previously. One control worsens by 39 m; the other improves by 2.34 km. These are known-photo regressions, **not independent geographic accuracy validation**. No GPS field is used by the solver. Use the current source checkout; the older split ZIP does not contain these changes. Run `START_ZENITH_FIX.cmd` or `SETUP_ZENITH_FIX.cmd`.
 
 **Experimental GPS-free star identification and celestial navigation with an English user interface.**
@@ -42,3 +44,4 @@ Personal uploads, training logs and local caches are excluded from this public r
 ## ForgeHacks December 2026
 
 See [FORGEHACKS_SUBMISSION.md](FORGEHACKS_SUBMISSION.md) for the Open Innovation pitch, demo script, reproducibility steps, and submission checklist. The latest navigation fit can reject isolated inconsistent star matches and reports accepted/rejected counts; this is **not** a measured improvement in geographic accuracy. The map also supports coordinate inspection and an optional latitude/longitude grid. Independent phone-photo validation remains necessary before making any accuracy claims.
+

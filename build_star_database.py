@@ -65,6 +65,7 @@ def build(epoch, magnitude, pattern_stars, verification_stars, max_fov, min_fov,
     write_hip_main_dat(load_rows(), synthetic)
     try:
         solver = tetra3.Tetra3(load_database=None)
+        temporary_target = TARGET.with_name('zenith_database.building.npz')
         started = time.perf_counter()
         kwargs = {}
         if range_dec is not None:
@@ -76,7 +77,8 @@ def build(epoch, magnitude, pattern_stars, verification_stars, max_fov, min_fov,
             star_max_magnitude=magnitude,
             epoch_proper_motion=epoch,
             save_largest_edge=save_largest_edge,
-            save_as=str(TARGET), **kwargs)
+            save_as=str(temporary_target), **kwargs)
+        temporary_target.replace(TARGET)
         print(f'Generation took {time.perf_counter() - started:.0f} s')
     finally:
         synthetic.unlink(missing_ok=True)
@@ -128,3 +130,4 @@ if __name__ == '__main__':
           args.max_fov, args.min_fov, range_dec=args.range_dec)
     if args.split:
         split_parts()
+
