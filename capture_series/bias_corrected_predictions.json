@@ -1,0 +1,108 @@
+[
+  {
+    "id": "f85278b9eee34b6792903bb54e306ec7",
+    "index": "04",
+    "prediction": {
+      "latitude": 38.98404094871558,
+      "longitude": -73.97855621198272,
+      "gps_used": false,
+      "utc": "2024-11-03T02:47:39.636000+00:00",
+      "star_count": 21,
+      "angular_rms_deg": 0.014747095463384973,
+      "inlier_star_count": 21,
+      "rejected_star_count": 0,
+      "orientation_source": "apple_documented_nominal_axes",
+      "up_camera": [
+        0.05014972637776302,
+        0.04147895219053446,
+        0.997880003542215
+      ],
+      "star_fit_jackknife_max_deg": 0.0021482509318400296,
+      "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+      "minimum_star_elevation_deg": 72.99084509912191,
+      "clock_sensitivity_km_per_second": 0.3611283954813642,
+      "rotation_camera_to_itrs": [
+        [
+          0.11625115274042559,
+          0.9788285238314527,
+          0.1684648046936193
+        ],
+        [
+          -0.6592616857930138,
+          0.20290739545760783,
+          -0.7240183827182595
+        ],
+        [
+          -0.7428725995296073,
+          -0.02689441954284976,
+          0.6688923613449154
+        ]
+      ],
+      "estimated_radius_m": null,
+      "radius_kind": "not_established",
+      "uncertainty_source": "not_established",
+      "confidence_level": null,
+      "geographic_accuracy_m": null,
+      "status": "estimate_requires_independent_reference_evaluation",
+      "limitations": [
+        "This radius is not a validated 95% confidence interval.",
+        "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+      ]
+    },
+    "heldout_norm_residual_before_g": 0.012503917747798687,
+    "heldout_norm_residual_after_g": 0.0010095805735482744
+  },
+  {
+    "id": "51e0d3e3c9914036a910dfab3fed4914",
+    "index": "12",
+    "prediction": {
+      "latitude": 39.156122729047524,
+      "longitude": -75.78029613285582,
+      "gps_used": false,
+      "utc": "2024-11-04T04:26:09.653000+00:00",
+      "star_count": 23,
+      "angular_rms_deg": 0.008940910928767145,
+      "inlier_star_count": 23,
+      "rejected_star_count": 0,
+      "orientation_source": "apple_documented_nominal_axes",
+      "up_camera": [
+        -0.03667157569129187,
+        -0.822090794897078,
+        0.5681741990638157
+      ],
+      "star_fit_jackknife_max_deg": 0.009906246195834734,
+      "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+      "minimum_star_elevation_deg": 26.244921408998497,
+      "clock_sensitivity_km_per_second": 0.360248967692794,
+      "rotation_camera_to_itrs": [
+        [
+          -0.3449817605389822,
+          0.3775887337056428,
+          0.8593103822682422
+        ],
+        [
+          -0.6260745580102195,
+          0.589521501506735,
+          -0.510387154103186
+        ],
+        [
+          -0.6992983860325503,
+          -0.714066626751182,
+          0.03302453409902148
+        ]
+      ],
+      "estimated_radius_m": null,
+      "radius_kind": "not_established",
+      "uncertainty_source": "not_established",
+      "confidence_level": null,
+      "geographic_accuracy_m": null,
+      "status": "estimate_requires_independent_reference_evaluation",
+      "limitations": [
+        "This radius is not a validated 95% confidence interval.",
+        "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+      ]
+    },
+    "heldout_norm_residual_before_g": 0.01548827444132217,
+    "heldout_norm_residual_after_g": 0.0002952511697996707
+  }
+]

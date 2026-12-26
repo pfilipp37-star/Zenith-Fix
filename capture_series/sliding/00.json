@@ -1,0 +1,139 @@
+{
+  "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\00.jpg",
+  "sha256": "b33d7d1539f018fb45008f4bf62fe1c5d725357ab25b6818251c943fc1aada07",
+  "size": [
+    4032,
+    3024
+  ],
+  "matches": [],
+  "attempts": [
+    {
+      "size": 1400,
+      "x0": 1316,
+      "y0": 56,
+      "sigma": 5,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 1316,
+      "y0": 56,
+      "sigma": 9,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1024,
+      "x0": 1504,
+      "y0": 244,
+      "sigma": 5,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1024,
+      "x0": 1504,
+      "y0": 244,
+      "sigma": 9,
+      "centroids": 83,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 308,
+      "y0": 56,
+      "sigma": 5,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 308,
+      "y0": 56,
+      "sigma": 9,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 2324,
+      "y0": 56,
+      "sigma": 5,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 2324,
+      "y0": 56,
+      "sigma": 9,
+      "centroids": 84,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 1316,
+      "y0": 660,
+      "sigma": 5,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1400,
+      "x0": 1316,
+      "y0": 660,
+      "sigma": 9,
+      "centroids": 4,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1024,
+      "x0": 496,
+      "y0": 848,
+      "sigma": 5,
+      "centroids": 65,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1024,
+      "x0": 496,
+      "y0": 848,
+      "sigma": 9,
+      "centroids": 6,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1024,
+      "x0": 2512,
+      "y0": 848,
+      "sigma": 5,
+      "centroids": 120,
+      "matches": null,
+      "rmse": null
+    },
+    {
+      "size": 1024,
+      "x0": 2512,
+      "y0": 848,
+      "sigma": 9,
+      "centroids": 20,
+      "matches": null,
+      "rmse": null
+    }
+  ],
+  "gps_used": false,
+  "seconds": 52.6869999999908
+}

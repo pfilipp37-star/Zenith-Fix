@@ -116,7 +116,16 @@ def catalogue_at_time(hips,utc,fallback):
     return ra,dec,used
 
 
-def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350),*,allow_contrast=True,focal_35mm=None,progress=None):
+def candidate_crop_sizes(width,height,focal_35mm,requested):
+    sizes=list(requested)
+    # Narrow lenses need a larger native-pixel region to contain enough sky.
+    # Enlarging the region never resizes the photograph or changes star pixels.
+    if focal_35mm is not None and 50<=float(focal_35mm)<500:
+        sizes=[min(width,height),int(.85*min(width,height))]+sizes
+    return tuple(dict.fromkeys(min(int(value),width,height) for value in sizes))
+
+
+def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350),*,allow_contrast=True,focal_35mm=None,progress=None,_catalogue_only=False):
     import tetra3,torch
     from astropy import units as u
     from astropy.coordinates import SkyCoord
@@ -131,21 +140,24 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         with tempfile.TemporaryDirectory(prefix='zenith_photometry_') as folder:
             adjusted=Path(folder)/'contrast.png'
             Image.fromarray(scientific_scale(rgb)).save(adjusted)
-            result=solve_photo(adjusted,utc,weights,crop_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress)
+            result=solve_photo(adjusted,utc,weights,crop_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress,_catalogue_only=_catalogue_only)
         result.update(photo_sha256=hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
             preprocessing={'method':'linear_percentile_1_99.9','low':float(lo),'high':float(hi),
                            'resized':False,'original_changed':False})
         result['seconds']=time.perf_counter()-start
         return result
-    weights=str(Path(weights or DEFAULT_WEIGHTS).resolve());m=detector(weights)
-    if progress:progress('Detecting star candidates at full image resolution')
-    detections,heat=detect(photo,m,device=next(m.parameters()).device.type);del heat
-    h,w=rgb.shape[:2];neural=np.asarray([[s['y']+.5,s['x']+.5] for s in detections['stars']])
-    if len(neural)<6:raise PlateSolveError('Too few star candidates were detected for a reliable catalogue match. No coordinates were calculated.')
+    weights=str(Path(weights or DEFAULT_WEIGHTS).resolve())
+    h,w=rgb.shape[:2];neural=np.empty((0,2))
+    if not _catalogue_only:
+        m=detector(weights)
+        if progress:progress('Detecting star candidates at full image resolution')
+        detections,heat=detect(photo,m,device=next(m.parameters()).device.type);del heat
+        neural=np.asarray([[s['y']+.5,s['x']+.5] for s in detections['stars']]).reshape(-1,2)
+    elif progress:progress('Checking a strict photometric catalogue fallback; no location is assumed')
     attempts=[]
     best=None
     accepted=0
-    for size,mode in ((s,b) for s in dict.fromkeys(min(int(v),w,h) for v in crop_sizes) for b in ['clean','sensitive','soft']):
+    for size,mode in ((s,b) for s in candidate_crop_sizes(w,h,focal_35mm,crop_sizes) for b in ['clean','sensitive','soft']):
         opened=mode!='sensitive'
         hint={}
         if focal_35mm is not None and 5<float(focal_35mm)<500:
@@ -159,24 +171,30 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             crop=gaussian_filter(crop,.8)
         centroids=tetra3.get_centroids_from_image(crop,sigma=3,min_area=4 if opened else 3,max_area=250 if opened else 600,
             max_axis_ratio=2.5 if opened else 4,max_returned=80 if opened else 100,binary_open=opened)
-        if len(centroids):
+        if len(centroids) and not _catalogue_only and len(neural):
             distance,_=cKDTree(neural).query(centroids+[y0,x0]);centroids=centroids[distance<=10]
-        attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,'neural_supported_photometric_sources':len(centroids),**hint})
-        if len(centroids)<6:continue
+        if not _catalogue_only and len(neural)<6:centroids=centroids[:0]
+        attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,
+                         'proposal_mode':'strict_catalogue_photometry' if _catalogue_only else 'own_StarNet',
+                         'photometric_sources':len(centroids),
+                         'neural_supported_photometric_sources':None if _catalogue_only else len(centroids),**hint})
+        minimum=10 if _catalogue_only else 6
+        if len(centroids)<minimum:continue
         if progress:progress(f'Matching the star catalogue: region {size} × {size}, reference points {len(centroids)}')
-        result=solver().solve_from_centroids(centroids,(size,size),pattern_checking_stars=16,
-            match_radius=.004,match_threshold=1e-8,solve_timeout=3000 if hint else 6000,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
+        result=solver().solve_from_centroids(centroids,(size,size),pattern_checking_stars=20 if _catalogue_only else 16,
+            match_radius=.004,match_threshold=1e-10 if _catalogue_only else 1e-8,solve_timeout=3000 if hint else 6000,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
         attempts[-1]['matches']=int(result['Matches']) if result.get('Matches') is not None else None
         attempts[-1]['rmse_arcsec']=float(result['RMSE']) if result.get('RMSE') is not None else None
-        if result.get('Matches') is None or result['Matches']<6 or result['RMSE']>180:continue
+        if result.get('Matches') is None or result['Matches']<minimum or result['RMSE']>(80 if _catalogue_only else 180):continue
         ids=result.get('matched_catID')
         if ids is None:continue
         ra,dec,used=catalogue_at_time(ids,utc,result['matched_stars'])
-        if len(ra)<6:continue
+        if len(ra)<minimum:continue
+        if _catalogue_only and np.any(np.ptp(np.asarray(result['matched_centroids'])[used],axis=0)<size*.35):continue
         rays=camera_rays(np.asarray(result['matched_centroids'])[used],(size,size),result['FOV'],result['distortion'])
         xyz=unit_rows(SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).cartesian.xyz.value.T)
         try:
-            rotation,error,inliers=robust_rotation(rays,xyz,threshold_deg=.12,min_inliers=6)
+            rotation,error,inliers=robust_rotation(rays,xyz,threshold_deg=.08 if _catalogue_only else .12,min_inliers=minimum)
         except ValueError:
             continue
         rays=rays[inliers];error=error[inliers]
@@ -200,7 +218,7 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             'plate_false_match_probability':float(result['Prob']),'fov_crop_deg':float(result['FOV']),
             'crop':[x0,y0,size,size],'distortion':float(result['distortion']),
             'seconds':time.perf_counter()-start,'gps_used':False,'attempts':attempts,
-            'detector':'own_StarNet_proposals_with_photometric_centroid_refinement',
+            'detector':'strict_catalogue_verified_photometric_fallback' if _catalogue_only else 'own_StarNet_proposals_with_photometric_centroid_refinement',
             'coordinate_convention':'normalised working photo pixels, x right/y down; rays right/down/forward'}
         score=(len(matched),-candidate['angular_rms_deg'],-candidate['plate_false_match_probability'])
         if best is None or score>best[0]:best=(score,candidate)
@@ -220,4 +238,15 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         candidate['seconds']=time.perf_counter()-start
         candidate['accepted_plate_solutions']=accepted
         return candidate
+    if not _catalogue_only:
+        try:
+            # Bound fallback latency on unfamiliar cameras; retain the two
+            # largest useful native regions rather than retrying every small crop.
+            fallback_sizes=candidate_crop_sizes(w,h,focal_35mm,crop_sizes)[:2]
+            fallback=solve_photo(photo,utc,weights,fallback_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress,_catalogue_only=True)
+            fallback['attempts']=attempts+fallback['attempts'];fallback['seconds']=time.perf_counter()-start
+            fallback['primary_neural_candidates']=len(neural)
+            return fallback
+        except PlateSolveError as error:
+            attempts.extend(error.attempts)
     raise PlateSolveError('Several recognition strategies were attempted, but no reliable star-catalogue match was found. The photo was saved; try another with more visible sky.',attempts)

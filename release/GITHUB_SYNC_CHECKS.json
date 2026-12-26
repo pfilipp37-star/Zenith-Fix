@@ -1,0 +1,9 @@
+{
+  "parent": "a86b02ba7aa1d043cefc8b46a47990cde2584b59",
+  "merged_remote_geometry_changes": true,
+  "focused_tests_passed": 37,
+  "focused_tests_skipped": 1,
+  "scope": "Merged source functional regressions; historical geographic measurements were not independently revalidated by these tests.",
+  "detector_weights_changed": false,
+  "legacy_split_zip_is_not_latest_source": true
+}

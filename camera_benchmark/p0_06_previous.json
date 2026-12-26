@@ -1,0 +1,477 @@
+{
+  "status": "sky_identified",
+  "photo_sha256": "b9d4fff02b735c329732fe472d542189e7a82413e18789a590803ff8347687bb",
+  "weights_sha256": "2a9c693d694bf41e710fe9ef748d26f25f73f23755fc109ba97dce393ea69a96",
+  "neural_candidates": 50144,
+  "star_count": 12,
+  "stars": [
+    {
+      "hip": 22957,
+      "ra": 74.09225722393548,
+      "dec": 13.514148068421912,
+      "x": 2244.984893798828,
+      "y": 1730.85107421875,
+      "camera_ray": [
+        0.06984734524053439,
+        0.06909264273683616,
+        0.9951620747810325
+      ],
+      "constellation": "Orion"
+    },
+    {
+      "hip": 23497,
+      "ra": 75.77445966685171,
+      "dec": 21.58968005233652,
+      "x": 1915.9289016723633,
+      "y": 1495.0016326904297,
+      "camera_ray": [
+        -0.046739833443672364,
+        -0.014386798792676033,
+        0.9988034881748045
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 23607,
+      "ra": 76.14242150965192,
+      "dec": 15.403891061980454,
+      "x": 2110.2913208007812,
+      "y": 1729.0075378417969,
+      "camera_ray": [
+        0.02226834986927136,
+        0.06862560147303459,
+        0.9973939279023931
+      ],
+      "constellation": "Orion"
+    },
+    {
+      "hip": 23835,
+      "ra": 76.86643574594403,
+      "dec": 18.645179968136897,
+      "x": 1976.8394927978516,
+      "y": 1635.2383117675781,
+      "camera_ray": [
+        -0.02510935778096993,
+        0.03544221732321866,
+        0.9990562393494378
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 22565,
+      "ra": 72.8441752019819,
+      "dec": 18.839634783956075,
+      "x": 2106.8416748046875,
+      "y": 1500.4933319091797,
+      "camera_ray": [
+        0.02110353416230278,
+        -0.012449334074491312,
+        0.9996997823981768
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 23871,
+      "ra": 76.95129597466881,
+      "dec": 20.418162144874874,
+      "x": 1914.8847122192383,
+      "y": 1573.5972137451172,
+      "camera_ray": [
+        -0.047110465075945074,
+        0.013533715718103507,
+        0.9987979989062802
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 23043,
+      "ra": 74.34300511249262,
+      "dec": 17.15359188568332,
+      "x": 2113.1326904296875,
+      "y": 1607.8582763671875,
+      "camera_ray": [
+        0.023332283468523368,
+        0.025723213179335975,
+        0.9993967784878411
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 23068,
+      "ra": 74.45271651121865,
+      "dec": 23.948497379601523,
+      "x": 1880.0949516296387,
+      "y": 1368.5146942138672,
+      "camera_ray": [
+        -0.05930348829403632,
+        -0.0591547972788555,
+        0.9964857280639079
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 22913,
+      "ra": 73.95893964995764,
+      "dec": 15.040198576103379,
+      "x": 2197.173309326172,
+      "y": 1670.8564147949219,
+      "camera_ray": [
+        0.053082885354448474,
+        0.04800527620926336,
+        0.9974355621986408
+      ],
+      "constellation": "Orion"
+    },
+    {
+      "hip": 23883,
+      "ra": 76.98099606720501,
+      "dec": 21.70477766201912,
+      "x": 1870.8122100830078,
+      "y": 1528.8977508544922,
+      "camera_ray": [
+        -0.06270869007585775,
+        -0.0023432228796428805,
+        0.9980291225688288
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 22176,
+      "ra": 71.57065298298573,
+      "dec": 18.734210346824078,
+      "x": 2152.5816345214844,
+      "y": 1462.1464157104492,
+      "camera_ray": [
+        0.03733677766290808,
+        -0.02606341564919048,
+        0.9989627938008742
+      ],
+      "constellation": "Taurus"
+    },
+    {
+      "hip": 22441,
+      "ra": 72.43370270648074,
+      "dec": 15.904173419031755,
+      "x": 2221.1190185546875,
+      "y": 1590.434555053711,
+      "camera_ray": [
+        0.061610679799127294,
+        0.019494151736611814,
+        0.9979098667629052
+      ],
+      "constellation": "Taurus"
+    }
+  ],
+  "constellations": [
+    "Orion",
+    "Taurus"
+  ],
+  "camera_rays": [
+    [
+      0.06984734524053439,
+      0.06909264273683616,
+      0.9951620747810325
+    ],
+    [
+      -0.046739833443672364,
+      -0.014386798792676033,
+      0.9988034881748045
+    ],
+    [
+      0.02226834986927136,
+      0.06862560147303459,
+      0.9973939279023931
+    ],
+    [
+      -0.02510935778096993,
+      0.03544221732321866,
+      0.9990562393494378
+    ],
+    [
+      0.02110353416230278,
+      -0.012449334074491312,
+      0.9996997823981768
+    ],
+    [
+      -0.047110465075945074,
+      0.013533715718103507,
+      0.9987979989062802
+    ],
+    [
+      0.023332283468523368,
+      0.025723213179335975,
+      0.9993967784878411
+    ],
+    [
+      -0.05930348829403632,
+      -0.0591547972788555,
+      0.9964857280639079
+    ],
+    [
+      0.053082885354448474,
+      0.04800527620926336,
+      0.9974355621986408
+    ],
+    [
+      -0.06270869007585775,
+      -0.0023432228796428805,
+      0.9980291225688288
+    ],
+    [
+      0.03733677766290808,
+      -0.02606341564919048,
+      0.9989627938008742
+    ],
+    [
+      0.061610679799127294,
+      0.019494151736611814,
+      0.9979098667629052
+    ]
+  ],
+  "ra_deg": [
+    74.09225722393548,
+    75.77445966685171,
+    76.14242150965192,
+    76.86643574594403,
+    72.8441752019819,
+    76.95129597466881,
+    74.34300511249262,
+    74.45271651121865,
+    73.95893964995764,
+    76.98099606720501,
+    71.57065298298573,
+    72.43370270648074
+  ],
+  "dec_deg": [
+    13.514148068421912,
+    21.58968005233652,
+    15.403891061980454,
+    18.645179968136897,
+    18.839634783956075,
+    20.418162144874874,
+    17.15359188568332,
+    23.948497379601523,
+    15.040198576103379,
+    21.70477766201912,
+    18.734210346824078,
+    15.904173419031755
+  ],
+  "utc": "2024-11-19T04:18:11.608000+00:00",
+  "pointing_ra_deg": 74.29157777305252,
+  "pointing_dec_deg": 19.147898941589034,
+  "rotation_camera_to_icrs": [
+    [
+      0.7600082780161517,
+      -0.5974718581966041,
+      0.25576316390368
+    ],
+    [
+      0.0205498767600631,
+      0.41542940053271155,
+      0.9093932679199789
+    ],
+    [
+      -0.6495884234744871,
+      -0.6858905100933599,
+      0.3280077563896943
+    ]
+  ],
+  "angular_rms_deg": 0.010629452502538722,
+  "plate_rmse_arcsec": 38.27037588264179,
+  "plate_false_match_probability": 4.821265836864101e-24,
+  "fov_crop_deg": 8.135446637233539,
+  "crop": [
+    1848,
+    1336,
+    400,
+    400
+  ],
+  "distortion": 0.0005129955871587113,
+  "seconds": 52.494251399999484,
+  "gps_used": false,
+  "attempts": [
+    {
+      "size": 1400,
+      "noise_opening": true,
+      "centroid_mode": "clean",
+      "neural_supported_photometric_sources": 59,
+      "fov_estimate": 28.846555189138947,
+      "fov_max_error": 3.4615866226966734,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 1400,
+      "noise_opening": false,
+      "centroid_mode": "sensitive",
+      "neural_supported_photometric_sources": 67,
+      "fov_estimate": 28.846555189138947,
+      "fov_max_error": 3.4615866226966734,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 1400,
+      "noise_opening": true,
+      "centroid_mode": "soft",
+      "neural_supported_photometric_sources": 59,
+      "fov_estimate": 28.846555189138947,
+      "fov_max_error": 3.4615866226966734,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 1024,
+      "noise_opening": true,
+      "centroid_mode": "clean",
+      "neural_supported_photometric_sources": 60,
+      "fov_estimate": 21.30746286162619,
+      "fov_max_error": 2.5568955433951426,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 1024,
+      "noise_opening": false,
+      "centroid_mode": "sensitive",
+      "neural_supported_photometric_sources": 71,
+      "fov_estimate": 21.30746286162619,
+      "fov_max_error": 2.5568955433951426,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 1024,
+      "noise_opening": true,
+      "centroid_mode": "soft",
+      "neural_supported_photometric_sources": 61,
+      "fov_estimate": 21.30746286162619,
+      "fov_max_error": 2.5568955433951426,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 900,
+      "noise_opening": true,
+      "centroid_mode": "clean",
+      "neural_supported_photometric_sources": 66,
+      "fov_estimate": 18.776259498893797,
+      "fov_max_error": 2.2531511398672555,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 900,
+      "noise_opening": false,
+      "centroid_mode": "sensitive",
+      "neural_supported_photometric_sources": 78,
+      "fov_estimate": 18.776259498893797,
+      "fov_max_error": 2.2531511398672555,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 900,
+      "noise_opening": true,
+      "centroid_mode": "soft",
+      "neural_supported_photometric_sources": 66,
+      "fov_estimate": 18.776259498893797,
+      "fov_max_error": 2.2531511398672555,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 700,
+      "noise_opening": true,
+      "centroid_mode": "clean",
+      "neural_supported_photometric_sources": 52,
+      "fov_estimate": 14.655439990569898,
+      "fov_max_error": 2,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 700,
+      "noise_opening": false,
+      "centroid_mode": "sensitive",
+      "neural_supported_photometric_sources": 65,
+      "fov_estimate": 14.655439990569898,
+      "fov_max_error": 2,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 700,
+      "noise_opening": true,
+      "centroid_mode": "soft",
+      "neural_supported_photometric_sources": 54,
+      "fov_estimate": 14.655439990569898,
+      "fov_max_error": 2,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 500,
+      "noise_opening": true,
+      "centroid_mode": "clean",
+      "neural_supported_photometric_sources": 24,
+      "fov_estimate": 10.496169062748423,
+      "fov_max_error": 2,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 500,
+      "noise_opening": false,
+      "centroid_mode": "sensitive",
+      "neural_supported_photometric_sources": 27,
+      "fov_estimate": 10.496169062748423,
+      "fov_max_error": 2,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 500,
+      "noise_opening": true,
+      "centroid_mode": "soft",
+      "neural_supported_photometric_sources": 23,
+      "fov_estimate": 10.496169062748423,
+      "fov_max_error": 2,
+      "matches": null,
+      "rmse_arcsec": null
+    },
+    {
+      "size": 400,
+      "noise_opening": true,
+      "centroid_mode": "clean",
+      "neural_supported_photometric_sources": 19,
+      "fov_estimate": 8.40539029393858,
+      "fov_max_error": 2,
+      "matches": 12,
+      "rmse_arcsec": 39.1486520464695
+    },
+    {
+      "size": 400,
+      "noise_opening": false,
+      "centroid_mode": "sensitive",
+      "neural_supported_photometric_sources": 24,
+      "fov_estimate": 8.40539029393858,
+      "fov_max_error": 2,
+      "matches": 12,
+      "rmse_arcsec": 39.63944241376546
+    },
+    {
+      "size": 400,
+      "noise_opening": true,
+      "centroid_mode": "soft",
+      "neural_supported_photometric_sources": 22,
+      "fov_estimate": 8.40539029393858,
+      "fov_max_error": 2,
+      "matches": 12,
+      "rmse_arcsec": 38.27037588264179
+    }
+  ],
+  "detector": "own_StarNet_proposals_with_photometric_centroid_refinement",
+  "coordinate_convention": "normalised working photo pixels, x right/y down; rays right/down/forward",
+  "accepted_plate_solutions": 3
+}

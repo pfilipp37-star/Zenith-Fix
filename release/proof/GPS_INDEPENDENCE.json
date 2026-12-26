@@ -1,0 +1,19 @@
+{
+  "test": "GPS metadata replaced by zero latitude/longitude",
+  "image_pixels_identical": true,
+  "original_untouched": true,
+  "counterfactual_is_geographic_reference": false,
+  "original_estimate": [
+    40.33295621288325,
+    -73.97740372236066
+  ],
+  "counterfactual_estimate": [
+    40.33295621288325,
+    -73.97740372236066
+  ],
+  "max_coordinate_difference_deg": 0.0,
+  "passed": true,
+  "gps_used_reported_by_solver": false,
+  "result_id": "8af4d1d0ce1c402aacfa2b699a5cda8b",
+  "limitations": "Demonstrates invariance to this GPS metadata change, not geographic accuracy on independent captures."
+}

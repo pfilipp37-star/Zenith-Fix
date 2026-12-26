@@ -8,10 +8,19 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 from .navigation import unit_rows
 
-def fit_alignment(attitudes_camera_to_itrs,up_camera_nominal):
+class CalibrationQualityError(ValueError):
+    """The fit exists, but inconsistent observations make it unusable."""
+    def __init__(self,message,diagnostics):
+        super().__init__(message)
+        self.diagnostics=diagnostics
+
+
+def fit_alignment(attitudes_camera_to_itrs,up_camera_nominal,*,max_series_rms_deg=.1):
     attitudes=np.asarray(attitudes_camera_to_itrs,float)
     up=unit_rows(up_camera_nominal)
     n=len(up)
+    if not np.isfinite(max_series_rms_deg) or max_series_rms_deg<=0:
+        raise ValueError('A positive finite calibration residual limit is required')
     if attitudes.shape!=(n,3,3) or n<6:raise ValueError('At least six independent pointings at one fixed site are required')
     if not np.isfinite(attitudes).all() or not np.allclose(attitudes@attitudes.transpose(0,2,1),np.eye(3),atol=1e-5) or not np.allclose(np.linalg.det(attitudes),1,atol=1e-5):raise ValueError('Invalid camera attitudes')
     normal0=unit_rows(np.mean(np.einsum('nij,nj->ni',attitudes,up),axis=0))
@@ -29,7 +38,14 @@ def fit_alignment(attitudes_camera_to_itrs,up_camera_nominal):
     correction,normal=unpack(result.x)
     mapped=unit_rows(np.einsum('nij,nj->ni',attitudes,up@correction.T))
     angles=np.rad2deg(np.arctan2(np.linalg.norm(np.cross(mapped,normal),axis=1),mapped@normal))
-    return {'nominal_camera_to_calibrated_camera':correction.tolist(),'series_residual_rms_deg':float(np.sqrt(np.mean(angles**2))),
+    report={'nominal_camera_to_calibrated_camera':correction.tolist(),'series_residual_rms_deg':float(np.sqrt(np.mean(angles**2))),
+            'per_frame_residual_deg':angles.tolist(),'max_series_rms_deg':float(max_series_rms_deg),
             'pointings':n,'condition_number':float(singular[0]/singular[-1]),'gps_used':False,
             'status':'requires_independent_capture_validation','assumptions':['One fixed location','One camera and unchanged image processing','Synchronized capture-time gravity and UTC'],
             'geographic_accuracy_m':None}
+    if report['series_residual_rms_deg']>max_series_rms_deg:
+        report['status']='rejected_inconsistent_series'
+        raise CalibrationQualityError(
+            f"Calibration residual {report['series_residual_rms_deg']:.3f} degrees exceeds {max_series_rms_deg:.3f}; inspect mixed zoom, stabilization and sensor timing",
+            report)
+    return report

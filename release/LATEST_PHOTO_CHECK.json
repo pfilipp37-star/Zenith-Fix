@@ -1,0 +1,17 @@
+{
+  "id": "5dd6a22bc50a483399a73dca0e8d03ba",
+  "url": "http://127.0.0.1:8765/?photo=5dd6a22bc50a483399a73dca0e8d03ba",
+  "stars": 23,
+  "predicted": [
+    40.22611466153775,
+    -74.30379738542663
+  ],
+  "reference": [
+    40.45233888888889,
+    -74.17471944444445
+  ],
+  "error_km": 27.430969948569917,
+  "gps_used_in_solver": false,
+  "reference_source": "Original EXIF GPS; not independently surveyed",
+  "plate_seconds": 8.749318499991205
+}

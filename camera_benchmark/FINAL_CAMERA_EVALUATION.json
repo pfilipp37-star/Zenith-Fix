@@ -1,0 +1,2192 @@
+{
+  "cases": [
+    {
+      "id": "p0_00",
+      "model": "Galaxy S24 Ultra",
+      "sha256": "37d56eb6d05d1ed3dc9698307502c23970443e2def82f3d62dc88b384b4dc6fd",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/i6eT5fogrCVdJ7sczHxU3T.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 2000,
+      "height": 1500,
+      "focal_35mm": 23.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 13,
+          "catalogue_associations": 13,
+          "blind_false_match_probability": 1.0440944103140844e-22,
+          "blind_rmse_arcsec": 55.44503410783872,
+          "full_field_refinement": "not_attempted",
+          "constellations": [
+            "Cancer",
+            "Canis Minor",
+            "Gemini"
+          ],
+          "seconds": 43.655999999988126
+        },
+        "candidate": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 13,
+          "catalogue_associations": 64,
+          "blind_false_match_probability": 1.0440944103140844e-22,
+          "blind_rmse_arcsec": 55.44503410783872,
+          "full_field_refinement": "accepted",
+          "constellations": [
+            "Cancer",
+            "Canis Minor",
+            "Gemini",
+            "Hydra",
+            "Leo",
+            "Lynx",
+            "Monoceros"
+          ],
+          "seconds": 41.796999999991385
+        }
+      }
+    },
+    {
+      "id": "p0_01",
+      "model": "Galaxy S24 Ultra",
+      "sha256": "0bb534eff9329624ff0b88c8e3e1891e913d4a91a186662e431e36a80397a728",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/W9gE43vZbeQBoLu4ASSYdS.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 2000,
+      "height": 1500,
+      "focal_35mm": 23.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 76,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 91,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 74,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 79,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 77,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 55,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 37,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 99,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 40.921000000002095
+        },
+        "candidate": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 76,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 91,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 74,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 79,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 77,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 55,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 37,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 99,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 84.25099999998929
+        },
+        "candidate_before_fallback": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 76,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 91,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 74,
+              "fov_estimate": 29.508999161049047,
+              "fov_max_error": 3.5410798993258856,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 79,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 77,
+              "fov_estimate": 21.307462861626192,
+              "fov_max_error": 2.556895543395143,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 55,
+              "fov_estimate": 17.116730094616877,
+              "fov_max_error": 2.054007611354025,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 37,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 99,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 15.003210826322642,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 40.48499999998603
+        }
+      },
+      "strict_fallback_check": {
+        "id": "p0_01",
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 700,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 29.508999161049047,
+            "fov_max_error": 3.5410798993258856,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 700,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 29.508999161049047,
+            "fov_max_error": 3.5410798993258856,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 700,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 29.508999161049047,
+            "fov_max_error": 3.5410798993258856,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 500,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 21.307462861626192,
+            "fov_max_error": 2.556895543395143,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 500,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 21.307462861626192,
+            "fov_max_error": 2.556895543395143,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 500,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 21.307462861626192,
+            "fov_max_error": 2.556895543395143,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 47,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 17.116730094616877,
+            "fov_max_error": 2.054007611354025,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 17.116730094616877,
+            "fov_max_error": 2.054007611354025,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 57,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 17.116730094616877,
+            "fov_max_error": 2.054007611354025,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 350,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 38,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 15.003210826322642,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 350,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 15.003210826322642,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 350,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 48,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 15.003210826322642,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ],
+        "gps_used": false,
+        "seconds": 43.76600000000326
+      }
+    },
+    {
+      "id": "p0_02",
+      "model": "Galaxy S24 Ultra",
+      "sha256": "6ac37e3c991f48a7ab145722d0d8d301f96da23c2df7e7b9edde7c9ee71be741",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/VUCQDC9pRmRea79mR5Vz5b.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 2000,
+      "height": 1500,
+      "focal_35mm": 115.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 16,
+          "catalogue_associations": 16,
+          "blind_false_match_probability": 3.077539266444344e-32,
+          "blind_rmse_arcsec": 13.513480021325822,
+          "full_field_refinement": "not_attempted",
+          "constellations": [
+            "Eridanus",
+            "Orion"
+          ],
+          "seconds": 3.35999999998603
+        },
+        "candidate": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 16,
+          "catalogue_associations": 139,
+          "blind_false_match_probability": 3.077539266444344e-32,
+          "blind_rmse_arcsec": 16.44401320845895,
+          "full_field_refinement": "accepted",
+          "constellations": [
+            "Eridanus",
+            "Lepus",
+            "Orion"
+          ],
+          "seconds": 5.64000000001397
+        }
+      }
+    },
+    {
+      "id": "p0_06",
+      "model": "OnePlus 12",
+      "sha256": "8a0f3cb48296108519c8f99d91f4b35331d9ec9e52e63dd89d5634c7466e7423",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/uHgN347ngdTDZMxqZ53sEM.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 4096,
+      "height": 3072,
+      "focal_35mm": 23.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 12,
+          "catalogue_associations": 12,
+          "blind_false_match_probability": 4.821265836864101e-24,
+          "blind_rmse_arcsec": 38.27037588264179,
+          "full_field_refinement": "not_attempted",
+          "constellations": [
+            "Orion",
+            "Taurus"
+          ],
+          "seconds": 52.5
+        },
+        "candidate": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 12,
+          "catalogue_associations": 12,
+          "blind_false_match_probability": 4.821265836864101e-24,
+          "blind_rmse_arcsec": 38.27037588264179,
+          "full_field_refinement": "not_accepted",
+          "constellations": [
+            "Orion",
+            "Taurus"
+          ],
+          "seconds": 56.905999999988126
+        }
+      }
+    },
+    {
+      "id": "p0_07",
+      "model": "OnePlus 12",
+      "sha256": "e6eabeb3b50ba79775caa803395c888def76b826ee7a34250624060bf3cf78e2",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/AAd5b274smUM7XbBXgq3WL.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 4096,
+      "height": 3072,
+      "focal_35mm": 70.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 78,
+              "fov_estimate": 9.660619839976517,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 97,
+              "fov_estimate": 9.660619839976517,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 78,
+              "fov_estimate": 9.660619839976517,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 59,
+              "fov_estimate": 7.07384212489987,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 65,
+              "fov_estimate": 7.07384212489987,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 55,
+              "fov_estimate": 7.07384212489987,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 46,
+              "fov_estimate": 6.219040457960078,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 54,
+              "fov_estimate": 6.219040457960078,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 44,
+              "fov_estimate": 6.219040457960078,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 25,
+              "fov_estimate": 4.838907806700839,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 29,
+              "fov_estimate": 4.838907806700839,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 24,
+              "fov_estimate": 4.838907806700839,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 9,
+              "fov_estimate": 3.457369129962397,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 12,
+              "fov_estimate": 3.457369129962397,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 9,
+              "fov_estimate": 3.457369129962397,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 5,
+              "fov_estimate": 2.766197444886249,
+              "fov_max_error": 2
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 8,
+              "fov_estimate": 2.766197444886249,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 6,
+              "fov_estimate": 2.766197444886249,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 4,
+              "fov_estimate": 2.4205329505056348,
+              "fov_max_error": 2
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 6,
+              "fov_estimate": 2.4205329505056348,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 4,
+              "fov_estimate": 2.4205329505056348,
+              "fov_max_error": 2
+            }
+          ],
+          "seconds": 50.046999999991385
+        },
+        "candidate": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 13,
+          "catalogue_associations": 132,
+          "blind_false_match_probability": 1.0440944103140844e-22,
+          "blind_rmse_arcsec": 76.6783854526317,
+          "full_field_refinement": "accepted",
+          "constellations": [
+            "Aries",
+            "Perseus",
+            "Taurus"
+          ],
+          "seconds": 72.5
+        }
+      }
+    },
+    {
+      "id": "p0_08",
+      "model": "OnePlus 12",
+      "sha256": "b198b811cec20ad8101a4d098d4fd47307c1984af831ad0f70a8091db3db78dc",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/xSjKmX2RHtVnor8zGrmYBM.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 4096,
+      "height": 3072,
+      "focal_35mm": 23.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 24,
+          "catalogue_associations": 24,
+          "blind_false_match_probability": 3.502615469743057e-60,
+          "blind_rmse_arcsec": 69.21522658249764,
+          "full_field_refinement": "not_attempted",
+          "constellations": [
+            "Eridanus",
+            "Orion",
+            "Taurus"
+          ],
+          "seconds": 7.187000000005355
+        },
+        "candidate": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 24,
+          "catalogue_associations": 512,
+          "blind_false_match_probability": 3.502615469743057e-60,
+          "blind_rmse_arcsec": 69.21522658249764,
+          "full_field_refinement": "accepted",
+          "constellations": [
+            "Aries",
+            "Auriga",
+            "Canis Major",
+            "Cetus",
+            "Eridanus",
+            "Gemini",
+            "Lepus",
+            "Monoceros",
+            "Orion",
+            "Taurus"
+          ],
+          "seconds": 17.594000000011874
+        }
+      }
+    },
+    {
+      "id": "p0_10",
+      "model": "Pixel 9 Pro XL",
+      "sha256": "c0d8af121aa25742893801ffff0d1ef299ee94dbd24d47b84ea9caa3c0b66195",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/6kMU6ha2iA6STcRWSiwLoQ.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 4080,
+      "height": 3072,
+      "focal_35mm": 24.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 77,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 93,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 38,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 42,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 38,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 26,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 29,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 26,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 17,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 19,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 17,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 70.65599999998813
+        },
+        "candidate": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 77,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 93,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 38,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 42,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 38,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 26,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 29,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 26,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 17,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 19,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 17,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 137.54699999999139
+        },
+        "candidate_before_fallback": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 27.758483060926956,
+              "fov_max_error": 3.331017967311235,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 20.48886026715447,
+              "fov_max_error": 2.4586632320585364,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 18.051358932308297,
+              "fov_max_error": 2.1661630718769955,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 77,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 93,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 14.085867267085545,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 38,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 42,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 38,
+              "fov_estimate": 10.086189415839444,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 26,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 29,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 26,
+              "fov_estimate": 8.076453936360823,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 17,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 19,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 17,
+              "fov_estimate": 7.069638936510379,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 71.375
+        }
+      },
+      "strict_fallback_check": {
+        "id": "p0_10",
+        "status": "no_reliable_catalogue_match",
+        "attempts": [
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 27.758483060926956,
+            "fov_max_error": 3.331017967311235,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 27.758483060926956,
+            "fov_max_error": 3.331017967311235,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 27.758483060926956,
+            "fov_max_error": 3.331017967311235,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.48886026715447,
+            "fov_max_error": 2.4586632320585364,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.48886026715447,
+            "fov_max_error": 2.4586632320585364,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 1024,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 20.48886026715447,
+            "fov_max_error": 2.4586632320585364,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 900,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 18.051358932308297,
+            "fov_max_error": 2.1661630718769955,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 900,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 100,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 18.051358932308297,
+            "fov_max_error": 2.1661630718769955,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 900,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 18.051358932308297,
+            "fov_max_error": 2.1661630718769955,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 700,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 77,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 14.085867267085545,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 700,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 93,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 14.085867267085545,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 700,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 80,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 14.085867267085545,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 500,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 38,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 10.086189415839444,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 500,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 42,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 10.086189415839444,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 500,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 38,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 10.086189415839444,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 400,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 26,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 8.076453936360823,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 400,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 29,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 8.076453936360823,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 400,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 26,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 8.076453936360823,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 350,
+            "noise_opening": true,
+            "centroid_mode": "clean",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 17,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 7.069638936510379,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 350,
+            "noise_opening": false,
+            "centroid_mode": "sensitive",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 19,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 7.069638936510379,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          },
+          {
+            "size": 350,
+            "noise_opening": true,
+            "centroid_mode": "soft",
+            "proposal_mode": "strict_catalogue_photometry",
+            "photometric_sources": 17,
+            "neural_supported_photometric_sources": null,
+            "fov_estimate": 7.069638936510379,
+            "fov_max_error": 2,
+            "matches": null,
+            "rmse_arcsec": null
+          }
+        ],
+        "gps_used": false,
+        "seconds": 66.17199999999139
+      }
+    },
+    {
+      "id": "p0_11",
+      "model": "Pixel 9 Pro XL",
+      "sha256": "36d2dac29d8124e6550642b6c0b49cf9a864b2289d0f1408008e6d5474d809ef",
+      "source_original": "https://cdn.mos.cms.futurecdn.net/3NPTBBqxSGYt8vQB4KJPuW.jpg",
+      "source_page": "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+      "width": 4080,
+      "height": 3072,
+      "focal_35mm": 110.0,
+      "exact_hash_in_local_dataset_indexes": false,
+      "geographic_error_km": null,
+      "missing_geolocation_evidence": [
+        "independent capture-time camera vertical"
+      ],
+      "gps_used": false,
+      "phases": {
+        "previous": {
+          "status": "no_reliable_catalogue_match",
+          "attempts": [
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 6.171732053587633,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 100,
+              "fov_estimate": 6.171732053587633,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 6.171732053587633,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 4.516211319961514,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 98,
+              "fov_estimate": 4.516211319961514,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 1024,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 4.516211319961514,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 3.9697938997641153,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 82,
+              "fov_estimate": 3.9697938997641153,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 900,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 80,
+              "fov_estimate": 3.9697938997641153,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 45,
+              "fov_estimate": 3.088105474587556,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 45,
+              "fov_estimate": 3.088105474587556,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 700,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 45,
+              "fov_estimate": 3.088105474587556,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 14,
+              "fov_estimate": 2.206051181854455,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 14,
+              "fov_estimate": 2.206051181854455,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 500,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 14,
+              "fov_estimate": 2.206051181854455,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 8,
+              "fov_estimate": 1.764919435659569,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 9,
+              "fov_estimate": 1.764919435659569,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 400,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 8,
+              "fov_estimate": 1.764919435659569,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "clean",
+              "neural_supported_photometric_sources": 8,
+              "fov_estimate": 1.5443331256576145,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": false,
+              "centroid_mode": "sensitive",
+              "neural_supported_photometric_sources": 8,
+              "fov_estimate": 1.5443331256576145,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            },
+            {
+              "size": 350,
+              "noise_opening": true,
+              "centroid_mode": "soft",
+              "neural_supported_photometric_sources": 8,
+              "fov_estimate": 1.5443331256576145,
+              "fov_max_error": 2,
+              "matches": null,
+              "rmse_arcsec": null
+            }
+          ],
+          "seconds": 56.53200000000652
+        },
+        "candidate": {
+          "status": "catalogue_identified",
+          "blind_seed_matches": 19,
+          "catalogue_associations": 217,
+          "blind_false_match_probability": 2.8064680473427995e-42,
+          "blind_rmse_arcsec": 21.95162737914231,
+          "full_field_refinement": "accepted",
+          "constellations": [
+            "Eridanus",
+            "Lepus",
+            "Monoceros",
+            "Orion"
+          ],
+          "seconds": 18.203000000008615
+        }
+      }
+    }
+  ],
+  "gps_used": false,
+  "dataset_indexes_checked": [
+    "C:\\Codex\\zenith-fix\\manifest.csv",
+    "C:\\Codex\\zenith-fix\\manifest_v3.csv",
+    "C:\\Codex\\zenith-fix\\manifest_v6.csv",
+    "C:\\Codex\\zenith-fix\\manifest_v6_reviewed.csv",
+    "C:\\Codex\\zenith-fix\\manifest_v8.csv",
+    "C:\\Codex\\zenith-fix\\manifest_v9.csv"
+  ],
+  "exact_hash_overlap": 0,
+  "models": [
+    "Galaxy S24 Ultra",
+    "OnePlus 12",
+    "Pixel 9 Pro XL"
+  ],
+  "previous_identified": 4,
+  "candidate_identified": 6,
+  "limitations": [
+    "Eight published original samples from one author; not a representative camera benchmark.",
+    "Exact-hash separation does not prove absence of all recompressed near-duplicates.",
+    "Publisher-provided sizes are preserved; full sensor-resolution provenance is not independently verified.",
+    "No complete manual star/background truth; no detector recall or false-positive rate claimed.",
+    "No independent capture-time gravity, so no geographic-error claim for these Android photos.",
+    "The fallback was developed after initial recognition failures were inspected. This is a development/regression evaluation, not a fully blind final benchmark."
+  ],
+  "model_training_performed": false,
+  "cross_photo_sensor_calibration_performed": false,
+  "per_photo_optical_fit": true,
+  "runtime_kind": "Offline evaluation including exhaustive fallback diagnostics; deployment caps fallback at two region sizes.",
+  "candidate_before_strict_fallback_identified": 6,
+  "evaluation_used_for_development": true
+}

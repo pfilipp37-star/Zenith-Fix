@@ -1,6 +1,6 @@
 # Zenith Fix
 
-Current local demo release is documented in [DEMO_README_RU.md](DEMO_README_RU.md). Two available original iPhone examples have 21 and 23 catalogue matches and externally measured position errors of 25.92 km and 27.43 km. These are previously inspected regression examples, not an independent estimate of generalization accuracy. The release includes local Leaflet assets, saved-demo buttons and a catalogue-star overlay. Run `START_ZENITH_FIX.cmd` to reuse this laptop's environment, or `SETUP_ZENITH_FIX.cmd` for a new environment.
+Current local demo is documented in [DEMO_README_RU.md](DEMO_README_RU.md). Adaptive full-image optical refinement reduced the tilted iPhone example's external EXIF-reference error from 27.43 km to 21.34 km; the near-zenith example remains 25.92 km because its unstable refinement is rejected. The tilted example expands 23 blind-seed matches to 408 catalogue-guided PSF associations. These are previously inspected regression examples, not an independent estimate of generalization accuracy. See [ADAPTIVE_OPTICS.md](ADAPTIVE_OPTICS.md). Run `START_ZENITH_FIX.cmd` to reuse this laptop's environment, or `SETUP_ZENITH_FIX.cmd` for a new environment.
 
 **Experimental GPS-free star identification and celestial navigation with an English user interface.**
 

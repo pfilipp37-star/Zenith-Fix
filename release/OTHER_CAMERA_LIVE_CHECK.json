@@ -1,0 +1,13 @@
+{
+  "id": "bddf77b1394847c7b33b3c2cfdfd7173",
+  "url": "http://127.0.0.1:8765/?photo=bddf77b1394847c7b33b3c2cfdfd7173",
+  "model": "Galaxy S24 Ultra",
+  "catalogue_associations": 64,
+  "status": "sky_only",
+  "location": null,
+  "gps_used": false,
+  "full_field_refinement": "accepted",
+  "original_sha256": "37d56eb6d05d1ed3dc9698307502c23970443e2def82f3d62dc88b384b4dc6fd",
+  "seconds": 46.82799999997951,
+  "reason": "Independent capture-time camera vertical is unavailable; geographic accuracy is not scored."
+}

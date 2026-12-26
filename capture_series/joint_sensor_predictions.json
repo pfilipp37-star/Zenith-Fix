@@ -1,0 +1,210 @@
+{
+  "parameters": [
+    -0.027400515227407336,
+    0.01683190863603782,
+    0.0024374286478015964,
+    0.012269096666153882,
+    0.029999999999999995,
+    0.024969194272142885,
+    0.004502381040796558,
+    0.005805776916241882
+  ],
+  "checks": {
+    "series_rms_deg": 0.8310118563569693,
+    "max_leave_one_exposure_out_error_deg": 2.7283343685366424,
+    "condition_number": 147.0357268446283,
+    "bias_not_on_bound": false
+  },
+  "folds": [
+    {
+      "omitted": "00_rectified",
+      "heldout_error_deg": 0.6118122041847306,
+      "parameters": [
+        -0.020531129396527573,
+        -0.022754495682589627,
+        -0.019180300726743062,
+        -0.02206254106297042,
+        0.029999999999999995,
+        0.02910849379290021,
+        0.011716422375830626,
+        0.009592961417883001
+      ]
+    },
+    {
+      "omitted": "08_rectified",
+      "heldout_error_deg": 1.9229287329201155,
+      "parameters": [
+        -0.012881495130807444,
+        -0.020207915386818473,
+        -0.01994885612251738,
+        -0.029999999999999995,
+        0.029999999999999995,
+        0.02370063141224711,
+        0.00405746838349404,
+        0.02073290818729722
+      ]
+    },
+    {
+      "omitted": "01_zoom",
+      "heldout_error_deg": 1.5615074687799517,
+      "parameters": [
+        -0.027824684990729962,
+        0.016716248595569045,
+        0.002840443899359716,
+        0.008146833669130266,
+        0.029999999999999995,
+        0.02399177954151409,
+        0.0005264661046719601,
+        0.007130001123081034
+      ]
+    },
+    {
+      "omitted": "05_zoom",
+      "heldout_error_deg": 2.7283343685366424,
+      "parameters": [
+        0.015431448521283657,
+        -0.0034475070408140707,
+        -0.03279573161424137,
+        -0.029999999999999995,
+        0.029999999999999995,
+        -0.029999999999999995,
+        0.0014855230878908035,
+        0.003120863418273141
+      ]
+    },
+    {
+      "omitted": "09_zoom",
+      "heldout_error_deg": 1.9239371145225839,
+      "parameters": [
+        -0.03522745101383405,
+        0.03294538371514084,
+        0.011912114721703712,
+        0.029999999999999995,
+        0.029999999999999995,
+        0.026628551013419956,
+        0.003908644148974881,
+        -0.0015272812599921067
+      ]
+    },
+    {
+      "omitted": "13_zoom",
+      "heldout_error_deg": 0.44042263259581005,
+      "parameters": [
+        -0.023265219707036957,
+        0.03595526279238426,
+        0.005919980334301653,
+        0.029999999999999995,
+        0.029999999999999995,
+        0.029893172297827897,
+        0.005482897456834896,
+        0.010373006944857608
+      ]
+    }
+  ],
+  "internal_checks_passed": false,
+  "gps_used_for_fit": false,
+  "controls_used_for_fit": false,
+  "deployed": false,
+  "predictions": [
+    {
+      "id": "f85278b9eee34b6792903bb54e306ec7",
+      "prediction": {
+        "latitude": 40.31463881881594,
+        "longitude": -74.64157161876382,
+        "gps_used": false,
+        "utc": "2024-11-03T02:47:39.636000+00:00",
+        "star_count": 21,
+        "angular_rms_deg": 0.014747095463384973,
+        "inlier_star_count": 21,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          0.027587161841529165,
+          0.0310857695901949,
+          0.9991359384140451
+        ],
+        "star_fit_jackknife_max_deg": 0.002140183950582637,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 74.13456194343881,
+        "clock_sensitivity_km_per_second": 0.35424416137513565,
+        "rotation_camera_to_itrs": [
+          [
+            0.11625115274042559,
+            0.9788285238314527,
+            0.1684648046936193
+          ],
+          [
+            -0.6592616857930138,
+            0.20290739545760783,
+            -0.7240183827182595
+          ],
+          [
+            -0.7428725995296073,
+            -0.02689441954284976,
+            0.6688923613449154
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      }
+    },
+    {
+      "id": "51e0d3e3c9914036a910dfab3fed4914",
+      "prediction": {
+        "latitude": 40.484178374026925,
+        "longitude": -74.88798299777973,
+        "gps_used": false,
+        "utc": "2024-11-04T04:26:09.653000+00:00",
+        "star_count": 23,
+        "angular_rms_deg": 0.008940910928767145,
+        "inlier_star_count": 23,
+        "rejected_star_count": 0,
+        "orientation_source": "apple_documented_nominal_axes",
+        "up_camera": [
+          -0.06270180428597238,
+          -0.8216026237981319,
+          0.5666018110695632
+        ],
+        "star_fit_jackknife_max_deg": 0.009932396718644215,
+        "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+        "minimum_star_elevation_deg": 25.9868337697897,
+        "clock_sensitivity_km_per_second": 0.3533531988192865,
+        "rotation_camera_to_itrs": [
+          [
+            -0.3449817605389822,
+            0.3775887337056428,
+            0.8593103822682422
+          ],
+          [
+            -0.6260745580102195,
+            0.589521501506735,
+            -0.510387154103186
+          ],
+          [
+            -0.6992983860325503,
+            -0.714066626751182,
+            0.03302453409902148
+          ]
+        ],
+        "estimated_radius_m": null,
+        "radius_kind": "not_established",
+        "uncertainty_source": "not_established",
+        "confidence_level": null,
+        "geographic_accuracy_m": null,
+        "status": "estimate_requires_independent_reference_evaluation",
+        "limitations": [
+          "This radius is not a validated 95% confidence interval.",
+          "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+        ]
+      }
+    }
+  ]
+}

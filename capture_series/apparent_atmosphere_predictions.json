@@ -1,0 +1,632 @@
+[
+  {
+    "id": "f85278b9eee34b6792903bb54e306ec7",
+    "models": [
+      {
+        "mode": "apparent",
+        "parameters": [
+          2786.512670008761,
+          2006.7822343013975,
+          1516.3304694830608,
+          -0.08781909359891342,
+          -0.08200799319132691
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            0.11704073437634707,
+            0.9785533359299426,
+            0.16951352523331992
+          ],
+          [
+            -0.6615010719286657,
+            0.2041263183221063,
+            -0.7216292524596607
+          ],
+          [
+            -0.7407548841107103,
+            -0.02767336099291517,
+            0.671205174858988
+          ]
+        ],
+        "refraction_scale": 0.0,
+        "cv_arcsec": 772.7856480099689,
+        "max_axis_spread_deg": 0.11019456988325749,
+        "folds": [
+          {
+            "fold": 0,
+            "stars": 90,
+            "rms_arcsec": 88.94069354567056,
+            "axis_spread_deg": 0.014919461460084497,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 1,
+            "stars": 90,
+            "rms_arcsec": 90.68591132340684,
+            "axis_spread_deg": 0.026587224250931196,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 2,
+            "stars": 90,
+            "rms_arcsec": 78.0616672516411,
+            "axis_spread_deg": 0.02223946330843598,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 3,
+            "stars": 90,
+            "rms_arcsec": 1717.5834888203733,
+            "axis_spread_deg": 0.11019456988325749,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 4,
+            "stars": 89,
+            "rms_arcsec": 84.32509049266442,
+            "axis_spread_deg": 0.004693313417672106,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          }
+        ],
+        "prediction": {
+          "latitude": 40.75552174957783,
+          "longitude": -74.3067910349081,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "atmosphere",
+        "parameters": [
+          2787.614180091026,
+          2006.7940884767515,
+          1516.3434732211192,
+          -0.08828974693653725,
+          -0.0819712686557485
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            0.11703805408232505,
+            0.9785501805237201,
+            0.16953358986825784
+          ],
+          [
+            -0.6614911970426658,
+            0.20413969298481363,
+            -0.7216345210583591
+          ],
+          [
+            -0.7407641258401249,
+            -0.027686277197593426,
+            0.671194442708858
+          ]
+        ],
+        "refraction_scale": 1.3999999999999997,
+        "cv_arcsec": 771.593130201055,
+        "max_axis_spread_deg": 0.11013056598688281,
+        "folds": [
+          {
+            "fold": 0,
+            "stars": 90,
+            "rms_arcsec": 88.89956555188265,
+            "axis_spread_deg": 0.014926233183266722,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 1,
+            "stars": 90,
+            "rms_arcsec": 90.63024985875312,
+            "axis_spread_deg": 0.026614199283923726,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 2,
+            "stars": 90,
+            "rms_arcsec": 78.01808504823352,
+            "axis_spread_deg": 0.02223155544767893,
+            "refraction_scale": 1.3999999999999968,
+            "optimizer_success": true
+          },
+          {
+            "fold": 3,
+            "stars": 90,
+            "rms_arcsec": 1714.9152912414752,
+            "axis_spread_deg": 0.11013056598688281,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 4,
+            "stars": 89,
+            "rms_arcsec": 84.29367196692986,
+            "axis_spread_deg": 0.004717824405760564,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          }
+        ],
+        "prediction": {
+          "latitude": 40.75466193125831,
+          "longitude": -74.30543725612374,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "standard_atmosphere",
+        "parameters": [
+          2787.2994596831622,
+          2006.790706111421,
+          1516.3397612445199,
+          -0.08815528480769236,
+          -0.08198179462347173
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            0.11703881963376148,
+            0.9785510818857825,
+            0.16952785859233083
+          ],
+          [
+            -0.6614940172287477,
+            0.20413587258575777,
+            -0.721633016632571
+          ],
+          [
+            -0.7407614864916434,
+            -0.02768258773700151,
+            0.6711975077925086
+          ]
+        ],
+        "refraction_scale": 1.0,
+        "cv_arcsec": 771.9337226308654,
+        "max_axis_spread_deg": 0.11014888474576669,
+        "folds": [
+          {
+            "fold": 0,
+            "stars": 90,
+            "rms_arcsec": 88.9112814055149,
+            "axis_spread_deg": 0.014924314850599666,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 1,
+            "stars": 90,
+            "rms_arcsec": 90.64610852490047,
+            "axis_spread_deg": 0.026606490800855052,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 2,
+            "stars": 90,
+            "rms_arcsec": 78.03050874465751,
+            "axis_spread_deg": 0.02223380463275771,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 3,
+            "stars": 90,
+            "rms_arcsec": 1715.6773574442063,
+            "axis_spread_deg": 0.11014888474576669,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 4,
+            "stars": 89,
+            "rms_arcsec": 84.30261568976681,
+            "axis_spread_deg": 0.004710808807451293,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          }
+        ],
+        "prediction": {
+          "latitude": 40.754907494193716,
+          "longitude": -74.30582395683975,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "weather_low",
+        "parameters": [
+          2787.1421006405426,
+          2006.7890128913396,
+          1516.3379038218097,
+          -0.08808805028332042,
+          -0.08198704621041972
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            0.11703920252891756,
+            0.9785515326455956,
+            0.16952499234140087
+          ],
+          [
+            -0.6614954278503206,
+            0.20413396200512976,
+            -0.7216322640301012
+          ],
+          [
+            -0.7407601663187057,
+            -0.02768074263897714,
+            0.6711990408831339
+          ]
+        ],
+        "refraction_scale": 0.8,
+        "cv_arcsec": null,
+        "max_axis_spread_deg": null,
+        "folds": [],
+        "prediction": {
+          "latitude": 40.755030319270894,
+          "longitude": -74.30601734502024,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "weather_high",
+        "parameters": [
+          2787.456819471041,
+          2006.7923975438587,
+          1516.3416175756633,
+          -0.08822251736355104,
+          -0.08197653373059692
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            0.11703843684802022,
+            0.9785506311858825,
+            0.16953072437137776
+          ],
+          [
+            -0.6614926070641824,
+            0.20413778288167908,
+            -0.7216337688880583
+          ],
+          [
+            -0.7407628062339546,
+            -0.027684432554498335,
+            0.6711959751775429
+          ]
+        ],
+        "refraction_scale": 1.2,
+        "cv_arcsec": null,
+        "max_axis_spread_deg": null,
+        "folds": [],
+        "prediction": {
+          "latitude": 40.754784706746264,
+          "longitude": -74.30563059669379,
+          "gps_used": false
+        }
+      }
+    ],
+    "atmosphere_internal_checks_passed": false,
+    "standard_atmosphere_checks_passed": false,
+    "weather_scenario_spread_deg": 0.00019117072784353636,
+    "gps_used_for_fit": false,
+    "weather_measured": false,
+    "deployed": false,
+    "stars": 449
+  },
+  {
+    "id": "51e0d3e3c9914036a910dfab3fed4914",
+    "models": [
+      {
+        "mode": "apparent",
+        "parameters": [
+          2794.0824816063014,
+          1994.6857402907622,
+          1521.6857311874403,
+          -0.13632323327042278,
+          0.1975827077506765
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            -0.33805904479784415,
+            0.3748460444166767,
+            0.8632534536366144
+          ],
+          [
+            -0.6294383309853907,
+            0.5918612497657272,
+            -0.5034954304778549
+          ],
+          [
+            -0.6996595384304407,
+            -0.7135759973618265,
+            0.0358584198254484
+          ]
+        ],
+        "refraction_scale": 0.0,
+        "cv_arcsec": 72.33256056243434,
+        "max_axis_spread_deg": 0.027494713976844432,
+        "folds": [
+          {
+            "fold": 0,
+            "stars": 82,
+            "rms_arcsec": 68.44174829893365,
+            "axis_spread_deg": 0.009705340314909775,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 1,
+            "stars": 82,
+            "rms_arcsec": 67.89449494442326,
+            "axis_spread_deg": 0.01137860148876757,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 2,
+            "stars": 82,
+            "rms_arcsec": 72.40451724654339,
+            "axis_spread_deg": 0.013949921333399534,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 3,
+            "stars": 81,
+            "rms_arcsec": 81.6746416318616,
+            "axis_spread_deg": 0.027494713976844432,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 4,
+            "stars": 81,
+            "rms_arcsec": 70.47848379564002,
+            "axis_spread_deg": 0.02124329660323669,
+            "refraction_scale": 0.0,
+            "optimizer_success": true
+          }
+        ],
+        "prediction": {
+          "latitude": 40.319880799004366,
+          "longitude": -73.96358336330188,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "atmosphere",
+        "parameters": [
+          2796.9377610541846,
+          1995.4993619924544,
+          1519.4240045351428,
+          -0.1372631921521581,
+          0.19966251852882688
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            -0.3383897455706881,
+            0.3759610166497671,
+            0.8626387969783649
+          ],
+          [
+            -0.6293953375079496,
+            0.5910569053028529,
+            -0.504493056262494
+          ],
+          [
+            -0.6995383400614018,
+            -0.7136561137224925,
+            0.03662051516088111
+          ]
+        ],
+        "refraction_scale": 1.399999982354865,
+        "cv_arcsec": 69.49472199375502,
+        "max_axis_spread_deg": 0.039099377874447415,
+        "folds": [
+          {
+            "fold": 0,
+            "stars": 82,
+            "rms_arcsec": 64.98749296343479,
+            "axis_spread_deg": 0.012332539860789533,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 1,
+            "stars": 82,
+            "rms_arcsec": 65.94738478186858,
+            "axis_spread_deg": 0.008986939056481071,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 2,
+            "stars": 82,
+            "rms_arcsec": 69.18502117383608,
+            "axis_spread_deg": 0.008032560591181055,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 3,
+            "stars": 81,
+            "rms_arcsec": 79.31205853953414,
+            "axis_spread_deg": 0.039099377874447415,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          },
+          {
+            "fold": 4,
+            "stars": 81,
+            "rms_arcsec": 67.1723559456383,
+            "axis_spread_deg": 0.02532417211045664,
+            "refraction_scale": 1.3999999999999997,
+            "optimizer_success": true
+          }
+        ],
+        "prediction": {
+          "latitude": 40.357106928563006,
+          "longitude": -74.05167264388182,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "standard_atmosphere",
+        "parameters": [
+          2796.144807558484,
+          1995.2766489529554,
+          1520.0792908996757,
+          -0.13693350160093903,
+          0.1989918133167873
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            -0.3382977820672811,
+            0.375640527069107,
+            0.8628144673518197
+          ],
+          [
+            -0.6294047365817417,
+            0.5912895201092679,
+            -0.5042086680903288
+          ],
+          [
+            -0.6995743621780527,
+            -0.7136321866565426,
+            0.03639799377676533
+          ]
+        ],
+        "refraction_scale": 1.0,
+        "cv_arcsec": 69.7342773187215,
+        "max_axis_spread_deg": 0.035149512309225216,
+        "folds": [
+          {
+            "fold": 0,
+            "stars": 82,
+            "rms_arcsec": 65.52029375030506,
+            "axis_spread_deg": 0.01078169541371525,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 1,
+            "stars": 82,
+            "rms_arcsec": 66.00091051282936,
+            "axis_spread_deg": 0.009518623700719344,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 2,
+            "stars": 82,
+            "rms_arcsec": 69.35830451300802,
+            "axis_spread_deg": 0.009383998278204122,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 3,
+            "stars": 81,
+            "rms_arcsec": 79.27013857872961,
+            "axis_spread_deg": 0.035149512309225216,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          },
+          {
+            "fold": 4,
+            "stars": 81,
+            "rms_arcsec": 67.71209005773359,
+            "axis_spread_deg": 0.0243298064056962,
+            "refraction_scale": 1.0,
+            "optimizer_success": true
+          }
+        ],
+        "prediction": {
+          "latitude": 40.34620548461986,
+          "longitude": -74.02642579112927,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "weather_low",
+        "parameters": [
+          2795.741196332814,
+          1995.1695119257024,
+          1520.385331552969,
+          -0.136807991487738,
+          0.1987071944523094
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            -0.338253641645412,
+            0.37548629655192073,
+            0.8628989019667034
+          ],
+          [
+            -0.62940930291013,
+            0.5914012817818305,
+            -0.504071873165916
+          ],
+          [
+            -0.6995915975223,
+            -0.7136207431181735,
+            0.03629093092858195
+          ]
+        ],
+        "refraction_scale": 0.8,
+        "cv_arcsec": null,
+        "max_axis_spread_deg": null,
+        "folds": [],
+        "prediction": {
+          "latitude": 40.34096480307484,
+          "longitude": -74.0142804769301,
+          "gps_used": false
+        }
+      },
+      {
+        "mode": "weather_high",
+        "parameters": [
+          2796.5433840981477,
+          1995.3851369453394,
+          1519.7633436211108,
+          -0.1370812371921508,
+          0.1993048755953609
+        ],
+        "rotation_camera_to_itrs": [
+          [
+            -0.3383426073517753,
+            0.37579746379229684,
+            0.8627285472601923
+          ],
+          [
+            -0.6294002793869006,
+            0.5911756127758074,
+            -0.5043477799761226
+          ],
+          [
+            -0.6995566941700266,
+            -0.7136439315698194,
+            0.03650713047440999
+          ]
+        ],
+        "refraction_scale": 1.2,
+        "cv_arcsec": null,
+        "max_axis_spread_deg": null,
+        "folds": [],
+        "prediction": {
+          "latitude": 40.3515525265982,
+          "longitude": -74.03878236921543,
+          "gps_used": false
+        }
+      }
+    ],
+    "atmosphere_internal_checks_passed": false,
+    "standard_atmosphere_checks_passed": false,
+    "weather_scenario_spread_deg": 0.010829291669989501,
+    "gps_used_for_fit": false,
+    "weather_measured": false,
+    "deployed": false,
+    "stars": 408
+  }
+]

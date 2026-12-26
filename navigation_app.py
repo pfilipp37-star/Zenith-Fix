@@ -52,6 +52,15 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
         job['metadata'].update(normalise_photo(original,folder/'working.png'))
         def progress(message):job.update(message=message);store(job)
         plate=solve_photo(folder/'working.png',utc,focal_35mm=job['metadata'].get('focal_35mm'),progress=progress)
+        # Optical refinement depends on verified sky geometry, not a phone model.
+        # It never supplies missing camera orientation; failed checks preserve the seed.
+        if not known_allsky(job['photo_sha256']):
+            try:
+                from zenith.full_field import refine_plate
+                plate=refine_plate(folder/'working.png',plate,progress=progress)
+            except Exception:
+                (folder/'full_field_refinement_error.log').write_text(traceback.format_exc(),encoding='utf-8')
+                plate['full_field_refinement']={'status':'not_accepted','reason':'Refinement failed; verified seed preserved','gps_used':False}
         (folder/'sky_solution.json').write_text(json.dumps(plate,ensure_ascii=False,indent=2),encoding='utf-8')
         if known_allsky(job['photo_sha256']):
             job.update(status='sky_only',message='Stars identified. This archival all-sky image has no independently measured phone orientation. No Earth location is calculated.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
@@ -151,6 +160,13 @@ def status():
 @app.get('/api/demos')
 def demos():
     cases=[('f85278b9eee34b6792903bb54e306ec7','iPhone · near zenith'),('51e0d3e3c9914036a910dfab3fed4914','iPhone · tilted 55 degrees')]
+    latest=ROOT/'data/navigation_demos.json'
+    if latest.exists():
+        try:
+            records=json.loads(latest.read_text(encoding='utf-8'))
+            if len(records)==2 and all(r['id'] in jobs and isinstance(r['title'],str) for r in records):
+                cases=[(r['id'],r['title']) for r in records]
+        except (ValueError,TypeError,KeyError):pass
     return jsonify([{'id':ident,'title':title,'saved_result':True} for ident,title in cases
                     if ident in jobs and any((RUNS/ident).glob('original.*'))])
 

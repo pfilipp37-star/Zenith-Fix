@@ -1,0 +1,158 @@
+[
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\00.jpg",
+    "index": "00",
+    "orientation": 1,
+    "focal35": 24.0,
+    "apple_acceleration": [
+      -0.734807192705415,
+      -0.029282543810930043,
+      0.6808739305663579
+    ],
+    "utc_local": "2024:11:02 22:38:36",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\01.jpg",
+    "index": "01",
+    "orientation": 1,
+    "focal35": 121.0,
+    "apple_acceleration": [
+      -0.6762101649959044,
+      0.027951441708196034,
+      0.7408806682353823
+    ],
+    "utc_local": "2024:11:02 22:39:40",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\02.jpg",
+    "index": "02",
+    "orientation": 1,
+    "focal35": 666.0,
+    "apple_acceleration": [
+      -0.6942964791477199,
+      0.021416867152948656,
+      0.7237494583794714
+    ],
+    "utc_local": "2024:11:02 22:40:38",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\04.jpg",
+    "index": "04",
+    "orientation": 1,
+    "focal35": 24.0,
+    "apple_acceleration": [
+      0.03355293347495564,
+      0.022789139297294096,
+      0.998627841621258
+    ],
+    "utc_local": "2024:11:02 22:47:39",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\05.jpg",
+    "index": "05",
+    "orientation": 1,
+    "focal35": 121.0,
+    "apple_acceleration": [
+      -0.021538343289764162,
+      -0.046586088864868404,
+      0.9988008746561332
+    ],
+    "utc_local": "2024:11:02 22:50:50",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\06.jpg",
+    "index": "06",
+    "orientation": 1,
+    "focal35": 475.0,
+    "apple_acceleration": [
+      -0.00834908149888486,
+      0.01757965795741359,
+      1.0030874006810442
+    ],
+    "utc_local": "2024:11:02 22:51:58",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\08.jpg",
+    "index": "08",
+    "orientation": 1,
+    "focal35": 24.0,
+    "apple_acceleration": [
+      -0.8382379409647228,
+      0.012076157145066168,
+      0.544245839570309
+    ],
+    "utc_local": "2024:11:02 22:55:54",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\09.jpg",
+    "index": "09",
+    "orientation": 1,
+    "focal35": 121.0,
+    "apple_acceleration": [
+      -0.8132314681632044,
+      0.02890022657256027,
+      0.5736125706850823
+    ],
+    "utc_local": "2024:11:02 22:57:02",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\10.jpg",
+    "index": "10",
+    "orientation": 1,
+    "focal35": 672.0,
+    "apple_acceleration": [
+      -0.8235383632102748,
+      0.03143753111870092,
+      0.5667724011666276
+    ],
+    "utc_local": "2024:11:02 22:58:10",
+    "offset": "-04:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\12.jpg",
+    "index": "12",
+    "orientation": 1,
+    "focal35": 24.0,
+    "apple_acceleration": [
+      -0.818460285764138,
+      -0.0628374517012257,
+      0.5753705499376645
+    ],
+    "utc_local": "2024:11:03 23:26:09",
+    "offset": "-05:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\13.jpg",
+    "index": "13",
+    "orientation": 1,
+    "focal35": 121.0,
+    "apple_acceleration": [
+      -0.8760328287029335,
+      -0.04634834083397135,
+      0.4861317871973674
+    ],
+    "utc_local": "2024:11:03 23:27:10",
+    "offset": "-05:00"
+  },
+  {
+    "file": "C:\\Codex\\zenith-fix\\reports\\navigation\\phone_candidates_2\\14.jpg",
+    "index": "14",
+    "orientation": 1,
+    "focal35": 672.0,
+    "apple_acceleration": [
+      -0.893988370947078,
+      -0.02607730776601203,
+      0.4519673588106973
+    ],
+    "utc_local": "2024:11:03 23:28:09",
+    "offset": "-05:00"
+  }
+]

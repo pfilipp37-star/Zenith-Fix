@@ -54,3 +54,10 @@ def test_location_is_not_faked_by_the_map():
     assert "position.longitude" in js
     assert "The true location error is unknown" not in js  # text is intentionally a qualified estimate
     assert "GPS-FREE EXPERIMENT" in read("web_navigation/index.html")
+
+
+def test_all_published_report_pages_are_english():
+    for path in WEB.glob('*.html'):
+        text=path.read_text(encoding='utf-8')
+        assert '<html lang="en">' in text,path.name
+        assert not re.search(r'[А-Яа-яЁё]',text),path.name

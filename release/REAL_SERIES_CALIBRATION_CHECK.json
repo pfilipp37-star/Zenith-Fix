@@ -1,0 +1,64 @@
+{
+  "source_links": 33,
+  "unique_originals": 27,
+  "unique_matching_phone_originals": 12,
+  "non_control_1x_frames_with_gravity": 2,
+  "experimental_solved_exposures": 6,
+  "experimental_digital_zoom_exposures": 4,
+  "calibration_stars": 116,
+  "gps_used_for_calibration": false,
+  "controls_used_for_fit": false,
+  "deployed": false,
+  "quality_rejection": "Calibration residual 0.896 degrees exceeds 0.100; inspect mixed zoom, stabilization and sensor timing",
+  "series_residual_rms_deg": 0.8960830108463359,
+  "optics_checks": {
+    "heldout_star_rms_before_arcsec": 131.76111395093835,
+    "heldout_star_rms_after_arcsec": 104.05541941545461,
+    "max_axis_cv_spread_deg": 0.05663040551966821,
+    "centre_not_on_bound": true
+  },
+  "photos": [
+    {
+      "id": "f85278b9eee34b6792903bb54e306ec7",
+      "stars": 21,
+      "reference": [
+        40.45249166666667,
+        -74.17471388888889
+      ],
+      "baseline_prediction": [
+        40.57928866028026,
+        -74.43203259139071
+      ],
+      "baseline_error_km": 25.92170801097267,
+      "experimental_optics_error_km": 61.41831118017507,
+      "rejected_alignment_error_km": 92.99478278636327
+    },
+    {
+      "id": "51e0d3e3c9914036a910dfab3fed4914",
+      "stars": 23,
+      "reference": [
+        40.45233888888889,
+        -74.17471944444445
+      ],
+      "baseline_prediction": [
+        40.22611466153775,
+        -74.30379738542663
+      ],
+      "baseline_error_km": 27.430969948569917,
+      "experimental_optics_error_km": 11.913705539335457,
+      "rejected_alignment_error_km": 65.89634686701727
+    }
+  ],
+  "conclusion": "Found and fitted an experimental real-photo series, but no usable calibration or improvement established. Both failed candidates remain disabled.",
+  "remaining_data_needed": [
+    "Same physical phone, same rear 1x lens and unchanged processing",
+    "At least six distinct roll/tilt directions with synchronized capture-time gravity and exact UTC",
+    "Independent held-out exposures; no control-image GPS in the fit"
+  ],
+  "reference_quality": "Original EXIF GPS only, not independently surveyed",
+  "sources": [
+    "https://www.tomsguide.com/phones/i-tried-astrophotography-on-the-iphone-16-pro-max-vs-galaxy-s24-ultra-vs-pixel-9-pro-xl-heres-the-phone-that-won-me-over",
+    "https://www.tomsguide.com/phones/iphones/i-shot-over-1-000-photos-with-the-iphone-16-pro-max-and-the-iphone-17-pro-max-has-its-work-cut-out-for-itself",
+    "https://www.tomsguide.com/phones/iphones/i-tried-astrophotography-on-my-iphone-16-pro-max-to-shoot-galaxies-nebulas-and-star-clusters-these-were-my-best-captures"
+  ]
+}

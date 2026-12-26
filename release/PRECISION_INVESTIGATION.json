@@ -1,0 +1,175 @@
+{
+  "gps_used_for_fit": false,
+  "reference_used_only_for_external_evaluation": true,
+  "reference_quality": "Original EXIF GPS; not independently surveyed",
+  "production_solver_changed": false,
+  "device_diversity": "Two images from the same iPhone model and article; not cross-device validation",
+  "photos": [
+    {
+      "id": "f85278b9eee34b6792903bb54e306ec7",
+      "stars": 21,
+      "predicted": [
+        40.57928866028026,
+        -74.43203259139071
+      ],
+      "reference": [
+        40.45249166666667,
+        -74.17471388888889
+      ],
+      "baseline_error_km": 25.92170801097267,
+      "leave_one_star_out_max_shift_km": 0.23764148028514728,
+      "experiments": [
+        {
+          "file": "bias_corrected_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                38.98404094871558,
+                -73.97855621198272
+              ],
+              "error_km": 164.1438084148879
+            }
+          ],
+          "deployed": false
+        },
+        {
+          "file": "principal_point_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                40.86152509106629,
+                -74.27470422997581
+              ],
+              "error_km": 46.257924293587976
+            }
+          ],
+          "deployed": false
+        },
+        {
+          "file": "fixed_centre_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                40.579484926006074,
+                -74.4338563664334
+              ],
+              "error_km": 26.06300350973711
+            }
+          ],
+          "deployed": false
+        },
+        {
+          "file": "refraction_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                40.57902403547978,
+                -74.4326694355856
+              ],
+              "error_km": 25.950970372786564
+            },
+            {
+              "predicted": [
+                40.57894120810902,
+                -74.43286876370043
+              ],
+              "error_km": 25.960152299770975
+            },
+            {
+              "predicted": [
+                40.57890094140893,
+                -74.4329656648206
+              ],
+              "error_km": 25.964619893700615
+            }
+          ],
+          "deployed": false
+        }
+      ]
+    },
+    {
+      "id": "51e0d3e3c9914036a910dfab3fed4914",
+      "stars": 23,
+      "predicted": [
+        40.22611466153775,
+        -74.30379738542663
+      ],
+      "reference": [
+        40.45233888888889,
+        -74.17471944444445
+      ],
+      "baseline_error_km": 27.430969948569917,
+      "leave_one_star_out_max_shift_km": 1.098974016729362,
+      "experiments": [
+        {
+          "file": "bias_corrected_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                39.156122729047524,
+                -75.78029613285582
+              ],
+              "error_km": 198.9539361628749
+            }
+          ],
+          "deployed": false
+        },
+        {
+          "file": "principal_point_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                40.39105837481441,
+                -74.33257206578305
+              ],
+              "error_km": 14.999621998338327
+            }
+          ],
+          "deployed": false
+        },
+        {
+          "file": "fixed_centre_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                40.226342792342315,
+                -74.30366168654446
+              ],
+              "error_km": 27.40311341776543
+            }
+          ],
+          "deployed": false
+        },
+        {
+          "file": "refraction_predictions.json",
+          "candidates": [
+            {
+              "predicted": [
+                40.23924500160685,
+                -74.3214706958054
+              ],
+              "error_km": 26.760492334468406
+            },
+            {
+              "predicted": [
+                40.243358954163824,
+                -74.32700663577967
+              ],
+              "error_km": 26.580710454198623
+            },
+            {
+              "predicted": [
+                40.245364628904596,
+                -74.32970141302464
+              ],
+              "error_km": 26.498310325714314
+            }
+          ],
+          "deployed": false
+        }
+      ]
+    }
+  ],
+  "deployed_experiments": [],
+  "conclusion": "No stable additional accuracy improvement established. Device-specific optical/IMU alignment, capture-time synchronization and composite-image projection remain unverified."
+}

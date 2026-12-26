@@ -1,0 +1,162 @@
+[
+  {
+    "id": "f85278b9eee34b6792903bb54e306ec7",
+    "baseline": {
+      "latitude": 40.57928866028026,
+      "longitude": -74.43203259139071,
+      "gps_used": false,
+      "utc": "2024-11-03T02:47:39.636000+00:00",
+      "star_count": 21,
+      "angular_rms_deg": 0.014747095463384973,
+      "inlier_star_count": 21,
+      "rejected_star_count": 0,
+      "orientation_source": "apple_documented_nominal_axes",
+      "up_camera": [
+        0.022801652740577764,
+        0.03357135728309347,
+        0.9991761849656291
+      ],
+      "star_fit_jackknife_max_deg": 0.00213716117682943,
+      "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+      "minimum_star_elevation_deg": 74.4340422636468,
+      "clock_sensitivity_km_per_second": 0.3528520210368628,
+      "rotation_camera_to_itrs": [
+        [
+          0.11625115274042559,
+          0.9788285238314527,
+          0.1684648046936193
+        ],
+        [
+          -0.6592616857930138,
+          0.20290739545760783,
+          -0.7240183827182595
+        ],
+        [
+          -0.7428725995296073,
+          -0.02689441954284976,
+          0.6688923613449154
+        ]
+      ],
+      "estimated_radius_m": null,
+      "radius_kind": "not_established",
+      "uncertainty_source": "not_established",
+      "confidence_level": null,
+      "geographic_accuracy_m": null,
+      "status": "estimate_requires_independent_reference_evaluation",
+      "limitations": [
+        "This radius is not a validated 95% confidence interval.",
+        "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+      ]
+    },
+    "scenarios": [
+      {
+        "pressure_hpa": 800.0,
+        "temperature_c": 20.0,
+        "latitude": 40.57902403547978,
+        "longitude": -74.4326694355856,
+        "position_shift_km": 0.061306697366025495,
+        "fit_rms_arcsec": 51.679251409489524
+      },
+      {
+        "pressure_hpa": 1013.25,
+        "temperature_c": 10.0,
+        "latitude": 40.57894120810902,
+        "longitude": -74.43286876370043,
+        "position_shift_km": 0.08049541664363942,
+        "fit_rms_arcsec": 51.53142738675778
+      },
+      {
+        "pressure_hpa": 1050.0,
+        "temperature_c": -10.0,
+        "latitude": 40.57890094140893,
+        "longitude": -74.4329656648206,
+        "position_shift_km": 0.08982386222663298,
+        "fit_rms_arcsec": 51.511205651614745
+      }
+    ],
+    "gps_used_for_fit": false,
+    "weather_measured": false,
+    "deployed": false,
+    "model_source": "https://github.com/liberfa/erfa/blob/master/src/refco.c"
+  },
+  {
+    "id": "51e0d3e3c9914036a910dfab3fed4914",
+    "baseline": {
+      "latitude": 40.22611466153775,
+      "longitude": -74.30379738542663,
+      "gps_used": false,
+      "utc": "2024-11-04T04:26:09.653000+00:00",
+      "star_count": 23,
+      "angular_rms_deg": 0.008940910928767145,
+      "inlier_star_count": 23,
+      "rejected_star_count": 0,
+      "orientation_source": "apple_documented_nominal_axes",
+      "up_camera": [
+        -0.06268477908275259,
+        -0.8164717188894342,
+        0.573972604507462
+      ],
+      "star_fit_jackknife_max_deg": 0.009883310775880078,
+      "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+      "minimum_star_elevation_deg": 26.496397873855848,
+      "clock_sensitivity_km_per_second": 0.35470814054173283,
+      "rotation_camera_to_itrs": [
+        [
+          -0.3449817605389822,
+          0.3775887337056428,
+          0.8593103822682422
+        ],
+        [
+          -0.6260745580102195,
+          0.589521501506735,
+          -0.510387154103186
+        ],
+        [
+          -0.6992983860325503,
+          -0.714066626751182,
+          0.03302453409902148
+        ]
+      ],
+      "estimated_radius_m": null,
+      "radius_kind": "not_established",
+      "uncertainty_source": "not_established",
+      "confidence_level": null,
+      "geographic_accuracy_m": null,
+      "status": "estimate_requires_independent_reference_evaluation",
+      "limitations": [
+        "This radius is not a validated 95% confidence interval.",
+        "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+      ]
+    },
+    "scenarios": [
+      {
+        "pressure_hpa": 800.0,
+        "temperature_c": 20.0,
+        "latitude": 40.23924500160685,
+        "longitude": -74.3214706958054,
+        "position_shift_km": 2.093443082688788,
+        "fit_rms_arcsec": 34.62636953784161
+      },
+      {
+        "pressure_hpa": 1013.25,
+        "temperature_c": 10.0,
+        "latitude": 40.243358954163824,
+        "longitude": -74.32700663577967,
+        "position_shift_km": 2.7492253196477594,
+        "fit_rms_arcsec": 36.43189206162856
+      },
+      {
+        "pressure_hpa": 1050.0,
+        "temperature_c": -10.0,
+        "latitude": 40.245364628904596,
+        "longitude": -74.32970141302464,
+        "position_shift_km": 3.068678354951676,
+        "fit_rms_arcsec": 37.46159779415323
+      }
+    ],
+    "gps_used_for_fit": false,
+    "weather_measured": false,
+    "deployed": false,
+    "model_source": "https://github.com/liberfa/erfa/blob/master/src/refco.c"
+  }
+]

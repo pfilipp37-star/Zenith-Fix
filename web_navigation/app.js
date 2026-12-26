@@ -212,6 +212,9 @@ async function checkJob(){
           (s.uncorrected_tilt_deg!=null?'Tilt direction is NOT corrected: camera alignment calibration is missing. This tilt alone corresponds to about '+Math.round(s.tilt_displacement_scale_km)+' km. ':'')+
           (s.calibration_kind==='documented_nominal_axes_not_measured_device_calibration'?'Tilt direction corrected using documented Apple axes. Individual lens/sensor calibration remains unverified. ':'')+
           'The circle is illustrative, not a validated accuracy interval.';
+      const refinement=s.plate?.full_field_refinement;
+      if(refinement?.status==='accepted')$('accuracy').textContent+=' Full-image optical refinement passed its checks; sensor alignment remains approximate.';
+      else if(refinement?.status==='not_accepted')$('accuracy').textContent+=' Optical refinement was not accepted; the original star solution was preserved.';
       $('stars').textContent='Matched '+s.star_count+' catalogue stars';
       $('constellations').textContent=(s.plate?.constellations||[]).join(' · ')||'No constellation labels available';
       setStatus('Preliminary location');

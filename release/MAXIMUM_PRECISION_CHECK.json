@@ -1,0 +1,30 @@
+[
+  {
+    "id": "f85278b9eee34b6792903bb54e306ec7",
+    "reference": [
+      40.45249166666667,
+      -74.17471388888889
+    ],
+    "baseline_error_km": 25.92170801097267,
+    "full_field_fixed_centre_error_km": 26.152165996795414,
+    "full_field_free_centre_error_km": 35.681163170632544,
+    "joint_sensor_error_km": 42.409786617533726,
+    "full_field_free_centre_internal_checks_passed": false,
+    "full_field_psf_associations": 449,
+    "gps_used_in_solver": false
+  },
+  {
+    "id": "51e0d3e3c9914036a910dfab3fed4914",
+    "reference": [
+      40.45233888888889,
+      -74.17471944444445
+    ],
+    "baseline_error_km": 27.430969948569917,
+    "full_field_fixed_centre_error_km": 32.75431968844734,
+    "full_field_free_centre_error_km": 21.34140149974448,
+    "joint_sensor_error_km": 60.44091643999653,
+    "full_field_free_centre_internal_checks_passed": true,
+    "full_field_psf_associations": 408,
+    "gps_used_in_solver": false
+  }
+]
