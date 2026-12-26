@@ -57,3 +57,24 @@ The historical training series and test results are documented separately.
 This tests selected numerical geometry and app behaviors; a numerical round-trip is **not** a real photograph benchmark.
 
 Tetra3 source and license: `dependencies/tetra3/`. Natural Earth fallback attribution: `web_navigation/MAP_CREDIT.txt`. Map-tile attribution: © OpenStreetMap contributors; see https://www.openstreetmap.org/copyright .
+
+## Capture-time gravity record for calibrated devices
+
+The optional JSON record must be linked to the **original photo bytes** by `photo_sha256` and to its UTC exposure time (within 0.5 seconds). It now requires `stationary: true` and `axis_alignment_source: "independent_camera_calibration"` for **all** platforms. A nominal axis convention or a reading taken after exposure is insufficient. The `sensor_to_camera` matrix must be a measured proper rotation mapping device sensor axes into the EXIF-normalized photo's right/down/forward ray axes. The record's `up_sensor` must be a normalized sensor-frame up vector; Android `gravity_m_s2` may be supplied instead, with the established sign convention.
+
+Example **schema only** (identity matrix and vertical values are placeholders, not real calibration):
+
+```json
+{
+  "photo_sha256": "REPLACE_WITH_ORIGINAL_PHOTO_SHA256",
+  "utc": "2026-12-26T18:00:00Z",
+  "stationary": true,
+  "axis_alignment_source": "independent_camera_calibration",
+  "sensor_to_camera": [[1,0,0],[0,1,0],[0,0,1]],
+  "up_sensor": [0,0,1]
+}
+```
+
+Do **not** upload this placeholder as evidence. Actual records require capture-synchronized sensor samples and a separately verified optical/IMU alignment. Uncalibrated captures may still use the clearly labelled provisional manual-level workflow; they must not be presented as precision-verified.
+
+For independent geographic evaluation, run `python benchmark_geolocation.py independent_captures.csv --output benchmark_results.json`. Ground truth is for evaluation only and must never be supplied to the star solver.
