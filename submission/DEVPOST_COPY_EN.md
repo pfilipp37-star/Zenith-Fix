@@ -15,7 +15,7 @@ A compact PyTorch StarNet trained from scratch proposes stars. Tetra3 verifies c
 ## Measured results
 In an eight-image development evaluation across Galaxy S24 Ultra, OnePlus 12 and Pixel 9 Pro XL, catalogue identification improved from four to six images. These samples were used during development and are not a blind final benchmark. Catalogue counts are not detector recall or a false-positive measurement.
 
-Two previously inspected iPhone reference images have EXIF-reference location errors of 25.92 and 21.34 km. The second improved from 27.43 km. GPS references were read only after predictions were saved. These examples do not establish accuracy on unseen phones. Android geographic accuracy was not scored because independent capture-time verticals were unavailable.
+Two previously inspected iPhone reference images have EXIF-reference location errors of 25.96 and 19.005 km. Compared with the previous published version, the first is 39 m worse and the second improves by 2.34 km. Nominal refraction is corrected using assumed weather; lens/IMU calibration remains uncertain. GPS references were read only after predictions were saved. These examples do not establish accuracy on unseen phones. Android geographic accuracy was not scored because independent capture-time verticals were unavailable.
 
 ## Challenges
 Camera-to-sensor alignment, night-mode stabilization and timestamp reliability dominate remaining location uncertainty. We rejected unstable calibration and atmospheric candidates rather than publish unsupported accuracy claims.

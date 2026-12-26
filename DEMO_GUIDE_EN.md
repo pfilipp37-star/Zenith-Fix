@@ -42,8 +42,9 @@ preserves the verified seed rather than forcing a correction.
 ## Evidence
 
 The two previously inspected iPhone regression examples currently have errors
-of 25.92 km and 21.34 km against original EXIF GPS. The second improved from
-27.43 km; the first retained its seed. These are not a new independent estimate
+of 25.96 km and 19.005 km against original EXIF GPS. Against the previous
+published version (25.92 and 21.34 km), the first is 39 m worse and the second
+is 2.34 km better. See GEOMETRY_AUDIT.md. These are not a new independent estimate
 of generalization. See `/assets/maximum_precision.html`.
 
 The separate Android-camera recognition evaluation is at

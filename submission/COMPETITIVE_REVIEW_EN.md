@@ -26,4 +26,4 @@ The differentiator is the combination of own trained detection, local processing
 4. Include the eight-image development evaluation and its limits; do not describe it as a blind benchmark.
 5. Seek a genuinely new, correctly timed and levelled capture. Freeze its predicted coordinates before opening its reference location. If unavailable, explicitly retain the independent-validation limitation.
 
-Current measured reference errors remain 25.92 and 21.34 km. Recognition on the development camera set is 6/8, previously 4/8. No guaranteed placement or sub-5-km accuracy is established.
+Current measured known-photo reference errors are 25.96 and 19.005 km (previously 25.92 and 21.34 km). One worsened by 39 m, the other improved by 2.34 km; these do not establish unseen-photo accuracy. Recognition on the development camera set is 6/8, previously 4/8. No guaranteed placement or sub-5-km accuracy is established.
