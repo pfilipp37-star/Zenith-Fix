@@ -1,0 +1,54 @@
+[
+  {
+    "baseline_id": "f85278b9eee34b6792903bb54e306ec7",
+    "id": "feff27cfcb2b49b1a9a2056ec1b356c8",
+    "url": "http://127.0.0.1:8765/?photo=feff27cfcb2b49b1a9a2056ec1b356c8",
+    "reference": [
+      40.45249166666667,
+      -74.17471388888889
+    ],
+    "before_km": 25.92170801097267,
+    "after_km": 25.960815566506664,
+    "improvement_km": -0.03910755553399525,
+    "predicted": [
+      40.578932372970776,
+      -74.43288556775266
+    ],
+    "seed_stars": 21,
+    "catalogue_associations": 21,
+    "refinement": "not_accepted",
+    "gps_used_for_fit": false,
+    "original_unchanged": true,
+    "previous_published_km": 25.92170801097267,
+    "change_from_previous_km": 0.03910755553399525,
+    "evaluation_kind": "known_photo_regression_not_independent_accuracy",
+    "optics_model_spread_km": 22.65335126238527,
+    "atmospheric_refraction_corrected": true
+  },
+  {
+    "baseline_id": "51e0d3e3c9914036a910dfab3fed4914",
+    "id": "3c6dfe0dd5a547538df662d24b4dd21e",
+    "url": "http://127.0.0.1:8765/?photo=3c6dfe0dd5a547538df662d24b4dd21e",
+    "reference": [
+      40.45233888888889,
+      -74.17471944444445
+    ],
+    "before_km": 27.430969948569917,
+    "after_km": 19.00499771499022,
+    "improvement_km": 8.425972233579696,
+    "predicted": [
+      40.35002859213167,
+      -73.99493268745987
+    ],
+    "seed_stars": 23,
+    "catalogue_associations": 408,
+    "refinement": "accepted",
+    "gps_used_for_fit": false,
+    "original_unchanged": true,
+    "previous_published_km": 21.341384059685502,
+    "change_from_previous_km": -2.3363863446952813,
+    "evaluation_kind": "known_photo_regression_not_independent_accuracy",
+    "optics_model_spread_km": 52.19058012050886,
+    "atmospheric_refraction_corrected": true
+  }
+]

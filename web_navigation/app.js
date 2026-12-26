@@ -215,6 +215,8 @@ async function checkJob(){
       const refinement=s.plate?.full_field_refinement;
       if(refinement?.status==='accepted')$('accuracy').textContent+=' Full-image optical refinement passed its checks; sensor alignment remains approximate.';
       else if(refinement?.status==='not_accepted')$('accuracy').textContent+=' Optical refinement was not accepted; the original star solution was preserved.';
+      if(s.atmospheric_refraction_corrected)$('accuracy').textContent+=' Refraction correction uses assumed weather (1010 hPa, 10 °C).';
+      if(Number.isFinite(s.optics_model_spread_km))$('accuracy').textContent+=` Alternative lens-centre assumptions move the optical axis by about ${s.optics_model_spread_km.toFixed(0)} km. This is model sensitivity, not a measured error or accuracy radius.`;
       $('stars').textContent='Matched '+s.star_count+' catalogue stars';
       $('constellations').textContent=(s.plate?.constellations||[]).join(' · ')||'No constellation labels available';
       setStatus('Preliminary location');

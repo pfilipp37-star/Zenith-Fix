@@ -38,6 +38,8 @@ def normalise_photo(source,destination):
                 except Exception:pass
         for key,name in [(271,'make'),(272,'model'),(274,'exif_orientation')]:
             if key in exif:whitelist[name]=str(exif[key])
+        if im.info.get('original_orientation'):
+            whitelist['exif_orientation']=str(im.info['original_orientation'])
         # Read only Apple's acceleration tag, never the GPS IFD. Use magnitude
         # of tilt as an error bound; do not guess the image-axis transformation.
         if str(exif.get(271,'')).lower()=='apple':
@@ -181,8 +183,13 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         minimum=10 if _catalogue_only else 6
         if len(centroids)<minimum:continue
         if progress:progress(f'Matching the star catalogue: region {size} × {size}, reference points {len(centroids)}')
+        # A cold/loaded CPU can miss a valid first-region solve at the old 3 s
+        # deadline. Give that one primary attempt 12 s; keep all other budgets.
+        solve_budget=12000 if len(attempts)==1 and not _catalogue_only else (3000 if hint else 6000)
         result=solver().solve_from_centroids(centroids,(size,size),pattern_checking_stars=20 if _catalogue_only else 16,
-            match_radius=.004,match_threshold=1e-10 if _catalogue_only else 1e-8,solve_timeout=3000 if hint else 6000,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
+            match_radius=.004,match_threshold=1e-10 if _catalogue_only else 1e-8,solve_timeout=solve_budget,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
+        attempts[-1]['solver_budget_ms']=solve_budget
+        attempts[-1]['solver_elapsed_ms']=float(result.get('T_solve') or 0.)
         attempts[-1]['matches']=int(result['Matches']) if result.get('Matches') is not None else None
         attempts[-1]['rmse_arcsec']=float(result['RMSE']) if result.get('RMSE') is not None else None
         if result.get('Matches') is None or result['Matches']<minimum or result['RMSE']>(80 if _catalogue_only else 180):continue

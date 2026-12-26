@@ -1,0 +1,18 @@
+[
+  {
+    "budget_ms": 3000,
+    "sources": 80,
+    "matches": null,
+    "rmse_arcsec": null,
+    "elapsed_s": 3.14000000001397,
+    "T_solve_ms": 3141.0191000031773
+  },
+  {
+    "budget_ms": 12000,
+    "sources": 80,
+    "matches": 21,
+    "rmse_arcsec": 63.2750881064372,
+    "elapsed_s": 3.85999999998603,
+    "T_solve_ms": 3866.9798000191804
+  }
+]

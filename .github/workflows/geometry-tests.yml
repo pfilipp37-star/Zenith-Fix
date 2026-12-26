@@ -23,4 +23,4 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q zenith/navigation.py zenith/calibration.py zenith/series_calibration.py benchmark_geolocation.py
       - name: Run independent geometry regressions
-        run: python -m pytest -q tests/test_robust_rotation_ransac.py tests/test_geolocation_benchmark.py tests/test_tilted_capture.py tests/test_capture_evidence.py tests/test_refraction_safety.py tests/test_series_calibration.py
+        run: python -m pytest -q tests/test_robust_rotation_ransac.py tests/test_geolocation_benchmark.py tests/test_tilted_capture.py tests/test_capture_evidence.py tests/test_refraction_safety.py tests/test_series_calibration.py tests/test_geometry_audit.py tests/test_apple_axes.py

@@ -1,5 +1,7 @@
 # Adaptive full-image optical refinement
 
+Current geometry follow-up: [GEOMETRY_AUDIT.md](GEOMETRY_AUDIT.md). The historical experiments below precede the refraction correction. Current known-photo errors are 25.96 and 19.00 km; this is not independent accuracy evidence.
+
 The current local app first obtains a verified blind catalogue solution using
 the unchanged own StarNet weights. For supported iPhone 16 Pro Max main-camera
 images, it then attempts a catalogue-guided refinement over the original native

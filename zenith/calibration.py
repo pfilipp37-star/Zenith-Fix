@@ -20,6 +20,8 @@ def apple_metadata_up(metadata):
     x,y,z=a[1],a[0],a[2]
     transforms={'1':(x,y,z),'3':(-x,-y,z),'6':(-y,x,z),'8':(y,-x,z)}
     if orientation not in transforms:return None
+    width,height=metadata.get('width'),metadata.get('height')
+    if width and height and width!=height and (height>width)!=(orientation in ('6','8')):return None
     if not 0<=metadata.get('zenith_tilt_deg',99)<=75:return None
     if 'lens_model' in metadata and 'back' not in metadata['lens_model'].lower():return None
     if metadata.get('focal_35mm',24)>28:return None

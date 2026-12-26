@@ -54,6 +54,14 @@ def fit_projection(xy,xyz,initial,*,size,free_centre,weights=None):
     return result.x,rotation,errors
 
 
+def bound_reached(parameters):
+    return bool(np.max(np.abs(np.asarray(parameters,float)[3:5]))>.4-1e-3)
+
+
+def axis_angle_deg(a,b):
+    return float(np.rad2deg(np.arctan2(np.linalg.norm(np.cross(a,b)),np.dot(a,b))))
+
+
 def refine_psf(gray,point):
     x,y=point-.5;ix,iy=int(round(x)),int(round(y));radius=9
     if ix<radius or iy<radius or ix+radius>=gray.shape[1] or iy+radius>=gray.shape[0]:return None
@@ -82,6 +90,7 @@ def refinement_passes(folds,parameters,size):
     after=np.sqrt(sum(r['free_centre_arcsec']**2*r['stars'] for r in folds)/count)
     values=np.array([before,after,*[r['axis_spread_deg'] for r in folds]],float)
     w,h=size
+    if bound_reached(parameters) or any(r.get('bound_reached') for r in folds):return False
     return bool(np.isfinite(values).all() and after<before*.95
                 and max(r['axis_spread_deg'] for r in folds)<.03
                 and np.max(np.abs(np.array(parameters[1:3])-[w/2,h/2]))<.048*w)
@@ -154,7 +163,9 @@ def refine_plate(photo,seed,*,progress=None):
     if np.any(np.ptp(xy,axis=0)<np.array([w,h])*.45):
         diagnostics['reason']='Insufficient two-dimensional sky coverage';return fallback
     free,full_rotation,error=fit_projection(xy,xyz,p,size=size,free_centre=True,weights=weights)
-    fixed,_,_=fit_projection(xy,xyz,p,size=size,free_centre=False,weights=weights)
+    fixed,fixed_rotation,_=fit_projection(xy,xyz,p,size=size,free_centre=False,weights=weights)
+    diagnostics['centre_model_axis_difference_deg']=axis_angle_deg(full_rotation[:,2],fixed_rotation[:,2])
+    diagnostics['principal_point_offset_px']=(free[1:3]-np.array([w/2,h/2])).tolist()
     if progress:progress('Checking optical refinement on withheld catalogue stars')
     folds=[]
     for fold in range(5):
@@ -167,7 +178,7 @@ def refine_plate(photo,seed,*,progress=None):
         axis=ar[:,2];reference=full_rotation[:,2]
         spread=float(np.rad2deg(np.arctan2(np.linalg.norm(np.cross(axis,reference)),np.dot(axis,reference))))
         folds.append({'fold':fold,'stars':int(held.sum()),'fixed_centre_arcsec':held_error(b,br),
-                      'free_centre_arcsec':held_error(a,ar),'axis_spread_deg':spread})
+                      'free_centre_arcsec':held_error(a,ar),'axis_spread_deg':spread,'bound_reached':bound_reached(a) or bound_reached(b)})
     diagnostics.update(folds=folds,psf_catalogue_associations=len(xy),parameters=free.tolist(),seconds=time.monotonic()-start)
     if not refinement_passes(folds,free,size):
         diagnostics['reason']='Withheld-star accuracy or camera-axis stability check failed';return fallback

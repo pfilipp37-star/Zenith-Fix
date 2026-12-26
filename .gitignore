@@ -12,3 +12,5 @@ runs/**/*.json
 release/verification/
 release/*.zip
 *.partial
+
+geometry_ablation/

@@ -1,6 +1,6 @@
 # Zenith Fix
 
-Current local demo is documented in [DEMO_README_RU.md](DEMO_README_RU.md). Adaptive full-image optical refinement reduced the tilted iPhone example's external EXIF-reference error from 27.43 km to 21.34 km; the near-zenith example remains 25.92 km because its unstable refinement is rejected. The tilted example expands 23 blind-seed matches to 408 catalogue-guided PSF associations. These are previously inspected regression examples, not an independent estimate of generalization accuracy. See [ADAPTIVE_OPTICS.md](ADAPTIVE_OPTICS.md). Run `START_ZENITH_FIX.cmd` to reuse this laptop's environment, or `SETUP_ZENITH_FIX.cmd` for a new environment.
+The current implementation and real-dependency geometry audit are documented in [GEOMETRY_AUDIT.md](GEOMETRY_AUDIT.md). On two previously inspected iPhone control photographs, a fresh end-to-end run gives 25.96 km and 19.00 km error against the original EXIF location, compared with 25.92 km and 21.34 km previously. One control worsens by 39 m; the other improves by 2.34 km. These are known-photo regressions, **not independent geographic accuracy validation**. No GPS field is used by the solver. Use the current source checkout; the older split ZIP does not contain these changes. Run `START_ZENITH_FIX.cmd` or `SETUP_ZENITH_FIX.cmd`.
 
 **Experimental GPS-free star identification and celestial navigation with an English user interface.**
 

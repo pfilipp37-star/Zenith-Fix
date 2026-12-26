@@ -37,3 +37,10 @@ def test_gate_scales_to_another_camera_resolution():
     folds=[{'stars':20,'fixed_centre_arcsec':100.,'free_centre_arcsec':75.,'axis_spread_deg':.01} for _ in range(5)]
     assert refinement_passes(folds,[1400,1005,755,0,0],(2000,1500))
     assert not refinement_passes(folds,[1400,1200,755,0,0],(2000,1500))
+def test_distortion_term_on_its_limit_is_never_accepted():
+    from zenith.full_field import refinement_passes
+    folds=[{'stars':20,'fixed_centre_arcsec':100.,'free_centre_arcsec':75.,'axis_spread_deg':.01} for _ in range(5)]
+    assert not refinement_passes(folds,[2800,2010,1515,-.19,.4],(4032,3024))
+    folds[3]['bound_reached']=True
+    assert not refinement_passes(folds,[2800,2010,1515,0,0],(4032,3024))
+

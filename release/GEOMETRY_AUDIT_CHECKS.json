@@ -1,0 +1,23 @@
+{
+  "base_commit": "9f23a9d67f86bcaf639c31d49a35e00d95ffcce6",
+  "selected_tests": 44,
+  "passed": 44,
+  "skipped": 0,
+  "actual_dependencies": {
+    "astropy": "8.0.3",
+    "torch": "2.8.0+cu128",
+    "pillow-heif": "1.9.0",
+    "scipy": "1.17.1",
+    "pytest": "9.2.0"
+  },
+  "model_sha256": "2a9c693d694bf41e710fe9ef748d26f25f73f23755fc109ba97dce393ea69a96",
+  "weights_changed": false,
+  "full_neural_catalogue_live_rerun": true,
+  "evaluation_kind": "known_photo_regression_not_independent_accuracy",
+  "real_heic_orientation_checks": 3,
+  "real_heic_orientations": [
+    3
+  ],
+  "real_opposed_capture_pairs": 0,
+  "real_android_geographic_accuracy_evaluations": 0
+}

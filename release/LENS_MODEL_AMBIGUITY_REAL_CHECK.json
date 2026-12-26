@@ -1,0 +1,168 @@
+{
+  "near_zenith": {
+    "models": {
+      "radial2_fixed_centre": {
+        "heldout_median_arcsec": 74.047584516014,
+        "heldout_p90_arcsec": 163.66073523370866,
+        "position": [
+          40.583953376514685,
+          -74.43009390064323
+        ],
+        "principal_point_offset_px": [
+          0.0,
+          0.0
+        ],
+        "error_km": 26.070998500390388
+      },
+      "radial2_free_centre": {
+        "heldout_median_arcsec": 53.77000116496634,
+        "heldout_p90_arcsec": 128.81005220293494,
+        "position": [
+          40.75947168090364,
+          -74.29388108994378
+        ],
+        "principal_point_offset_px": [
+          -9.499933587011583,
+          4.782099218874691
+        ],
+        "error_km": 35.58622577337069
+      },
+      "radial3_fixed_centre": {
+        "heldout_median_arcsec": 69.04892738038352,
+        "heldout_p90_arcsec": 126.33439872921335,
+        "position": [
+          40.58477315633556,
+          -74.4295468145862
+        ],
+        "principal_point_offset_px": [
+          0.0,
+          0.0
+        ],
+        "error_km": 26.083905031505378
+      },
+      "radial3_free_centre": {
+        "heldout_median_arcsec": 29.00410550835098,
+        "heldout_p90_arcsec": 67.29187117406559,
+        "position": [
+          40.83821748453086,
+          -74.26979364747133
+        ],
+        "principal_point_offset_px": [
+          -13.503850961576518,
+          5.440320594286732
+        ],
+        "error_km": 43.6345219915016
+      },
+      "brown_fixed_centre": {
+        "heldout_median_arcsec": 36.62502354291928,
+        "heldout_p90_arcsec": 74.5556309213079,
+        "position": [
+          40.56457926610769,
+          -74.44190068045798
+        ],
+        "principal_point_offset_px": [
+          0.0,
+          0.0
+        ],
+        "error_km": 25.799002183829394
+      },
+      "brown_free_centre": {
+        "heldout_median_arcsec": 29.21664596529633,
+        "heldout_p90_arcsec": 68.11921000916617,
+        "position": [
+          40.83468120663783,
+          -74.17980831265332
+        ],
+        "principal_point_offset_px": [
+          -13.559335408436255,
+          8.669771791705443
+        ],
+        "error_km": 42.49977015257668
+      }
+    },
+    "largest_model_disagreement_km": 37.28558705166733
+  },
+  "tilted_55": {
+    "models": {
+      "radial2_fixed_centre": {
+        "heldout_median_arcsec": 74.87645373834381,
+        "heldout_p90_arcsec": 136.81274831191794,
+        "position": [
+          40.2011918713198,
+          -74.35798111390038
+        ],
+        "principal_point_offset_px": [
+          0.0,
+          0.0
+        ],
+        "error_km": 31.956602684999552
+      },
+      "radial2_free_centre": {
+        "heldout_median_arcsec": 47.5560004509489,
+        "heldout_p90_arcsec": 101.24970393111818,
+        "position": [
+          40.352921303367054,
+          -74.04874239975258
+        ],
+        "principal_point_offset_px": [
+          -20.612769029565243,
+          7.160113917949047
+        ],
+        "error_km": 15.362199221569883
+      },
+      "radial3_fixed_centre": {
+        "heldout_median_arcsec": 65.16875973044435,
+        "heldout_p90_arcsec": 120.5560027704022,
+        "position": [
+          40.19965209264435,
+          -74.36294995642372
+        ],
+        "principal_point_offset_px": [
+          0.0,
+          0.0
+        ],
+        "error_km": 32.31233843080975
+      },
+      "radial3_free_centre": {
+        "heldout_median_arcsec": 35.94221155662796,
+        "heldout_p90_arcsec": 78.49044883873019,
+        "position": [
+          40.37638471985732,
+          -74.09842270148987
+        ],
+        "principal_point_offset_px": [
+          -20.83769056438541,
+          4.977518201560997
+        ],
+        "error_km": 10.632680155531785
+      },
+      "brown_fixed_centre": {
+        "heldout_median_arcsec": 34.3583535905407,
+        "heldout_p90_arcsec": 73.67067595242005,
+        "position": [
+          40.19381324309022,
+          -74.36668292354042
+        ],
+        "principal_point_offset_px": [
+          0.0,
+          0.0
+        ],
+        "error_km": 33.03355079212029
+      },
+      "brown_free_centre": {
+        "heldout_median_arcsec": 34.17428486530629,
+        "heldout_p90_arcsec": 68.24539336817699,
+        "position": [
+          40.341520596936,
+          -74.32050109146117
+        ],
+        "principal_point_offset_px": [
+          -11.334427065295813,
+          -1.6497881736577256
+        ],
+        "error_km": 17.442701205245324
+      }
+    },
+    "largest_model_disagreement_km": 32.258003746677716
+  }
+}

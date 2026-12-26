@@ -88,9 +88,27 @@ def parse_utc(value):
     return t
 
 
+def refraction_deg(apparent_elevation_deg,pressure_hpa=1010.0,temperature_c=10.0):
+    """Bennett optical refraction for apparent elevation, assuming supplied weather."""
+    h=np.clip(np.asarray(apparent_elevation_deg,float),-1.0,90.0)
+    arcmin=1.0/np.tan(np.deg2rad(h+7.31/(h+4.4)))
+    return np.maximum(arcmin,0.0)/60.0*(pressure_hpa/1010.0)*(283.0/(273.0+temperature_c))
+
+
+def remove_refraction(camera_rays,up_camera,pressure_hpa=1010.0,temperature_c=10.0):
+    """Remove nominal refraction along an independently measured camera vertical."""
+    if not (math.isfinite(pressure_hpa) and math.isfinite(temperature_c) and 0<=pressure_hpa<=1100 and -90<=temperature_c<=60):raise ValueError('Invalid atmosphere')
+    rays=unit_rows(camera_rays);up=unit_rows(up_camera)
+    cosine=np.clip(rays@up,-1,1)
+    bend=np.deg2rad(refraction_deg(np.rad2deg(np.arcsin(cosine)),pressure_hpa,temperature_c))
+    toward=up-rays*cosine[:,None];norm=np.linalg.norm(toward,axis=1,keepdims=True)
+    toward=np.divide(toward,norm,out=np.zeros_like(toward),where=norm>1e-12)
+    return rays*np.cos(bend)[:,None]-toward*np.sin(bend)[:,None]
+
+
 def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_source,
                        orientation_error_deg=None,utc_error_s=None,camera_alignment_error_deg=None,
-                       uncertainty_source='not_established',max_angular_rms_deg=.2):
+                       uncertainty_source='not_established',max_angular_rms_deg=.2,pressure_hpa=0.0,temperature_c=10.0):
     """No GPS or site-coordinate argument. Gravity supplies the local vertical, not heading.
 
     Reference-site fitted orientation is explicitly disallowed. Error envelope is
@@ -109,6 +127,8 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     if up.shape!=(3,) or len(ra_deg)!=len(rays) or len(dec_deg)!=len(rays):raise ValueError('Observation dimensions do not match')
     stars=SkyCoord(ra=np.asarray(ra_deg)*u.deg,dec=np.asarray(dec_deg)*u.deg,frame='icrs')
     earth=unit_rows(stars.transform_to(ITRS(obstime=Time(t))).cartesian.xyz.value.T)
+    observed=rays
+    rays=remove_refraction(observed,up,pressure_hpa,temperature_c)
     rotation,error,inliers=robust_rotation(rays,earth,threshold_deg=max_angular_rms_deg);rms=float(np.sqrt(np.mean(error[inliers]**2)))
     if rms>max_angular_rms_deg:raise ValueError(f'Star match is inconsistent: RMS {rms:.3f}°')
     normal=unit_rows(rotation@up)
@@ -125,6 +145,11 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     elevations=np.rad2deg(np.arcsin(np.clip(rays@up,-1,1)))
     lat=float(np.rad2deg(np.arctan2(normal[2],np.hypot(normal[0],normal[1]))))
     lon=float(np.rad2deg(np.arctan2(normal[1],normal[0])))
+    refraction_shift_km=0.0
+    if pressure_hpa>0:
+        uncorrected,_=proper_rotation(observed[inliers],earth[inliers])
+        other=unit_rows(uncorrected@up)
+        refraction_shift_km=float(6371*np.arctan2(np.linalg.norm(np.cross(other,normal)),np.dot(other,normal)))
     radius=None
     if all(v is not None for v in [orientation_error_deg,utc_error_s,camera_alignment_error_deg]):
         values=[float(orientation_error_deg),float(utc_error_s),float(camera_alignment_error_deg)]
@@ -142,7 +167,10 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
         'star_fit_jackknife_kind':'leave_one_star_out_stability_not_total_geographic_accuracy',
         'minimum_star_elevation_deg':float(elevations[inliers].min()),
         'low_elevation_refraction_warning':low_elevation,
-        'atmospheric_refraction_corrected':False,
+        'atmospheric_refraction_corrected':pressure_hpa>0,
+        'refraction_model':'bennett_assumed_weather' if pressure_hpa>0 else None,
+        'assumed_pressure_hpa':float(pressure_hpa),'assumed_temperature_c':float(temperature_c),
+        'refraction_position_shift_km':refraction_shift_km,
         'clock_sensitivity_km_per_second':float(6371*7.292115e-5*math.cos(math.radians(lat))),
         'rotation_camera_to_itrs':rotation.tolist(),'estimated_radius_m':radius,
         'radius_kind':'conditional_input_error_envelope' if radius is not None else ('withheld_low_elevation_refraction' if low_elevation else 'not_established'),
@@ -150,5 +178,46 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
         'status':'estimate_requires_independent_reference_evaluation',
         'limitations':['This radius is not a validated 95% confidence interval.',
             'Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error.']}
+
+
+def combine_opposed_pointings(first,second,*,max_tilt_difference_deg=3.0,min_azimuth_turn_deg=150.0):
+    """Experimental opposed-view mean; not a validated geographic accuracy method.
+
+    The user must ensure the same stationary site and a rigid half turn about
+    its vertical. These constraints cannot be established from two solutions.
+    Only errors fixed in the phone body cancel to first order.
+    """
+    normals=[];rotations=[];ups=[]
+    for solution in (first,second):
+        rotation=np.asarray(solution['rotation_camera_to_itrs'],float)
+        up=unit_rows(solution['up_camera'])
+        if (rotation.shape!=(3,3) or up.shape!=(3,) or not np.isfinite(rotation).all()
+            or not np.allclose(rotation.T@rotation,np.eye(3),atol=1e-6)
+            or not np.isclose(np.linalg.det(rotation),1,atol=1e-6)):
+            raise ValueError('A proper camera rotation and a three-dimensional vertical are required')
+        rotations.append(rotation);ups.append(up);normals.append(unit_rows(rotation@up))
+    if first.get('photo_sha256') and first.get('photo_sha256')==second.get('photo_sha256'):
+        raise ValueError('Two different photographs are required')
+    angle=lambda a,b:float(np.rad2deg(np.arctan2(np.linalg.norm(np.cross(a,b)),np.dot(a,b))))
+    tilt_difference=angle(ups[0],ups[1])
+    if tilt_difference>max_tilt_difference_deg:
+        raise ValueError(f'The two shots must keep the same tilt; vertical moved {tilt_difference:.1f} deg in the camera frame')
+    turn=rotations[1]@rotations[0].T
+    horizontal=unit_rows(np.cross(normals[0],np.eye(3)[np.argmin(np.abs(normals[0]))]))
+    moved=turn@horizontal;moved=moved-normals[0]*np.dot(moved,normals[0])
+    azimuth_turn=angle(horizontal,unit_rows(moved))
+    if azimuth_turn<min_azimuth_turn_deg:
+        raise ValueError(f'Turn the phone about half a turn between shots; measured {azimuth_turn:.0f} deg')
+    normal=unit_rows(normals[0]+normals[1])
+    return {'latitude':float(np.rad2deg(np.arctan2(normal[2],np.hypot(normal[0],normal[1])))),
+            'longitude':float(np.rad2deg(np.arctan2(normal[1],normal[0]))),
+            'gps_used':False,'method':'opposed_pointing_mean_experimental',
+            'azimuth_turn_deg':azimuth_turn,'tilt_difference_deg':tilt_difference,
+            'half_difference_km':float(6371*np.deg2rad(angle(normals[0],normals[1]))/2),
+            'estimated_radius_m':None,'geographic_accuracy_m':None,
+            'limitations':['Not validated on real opposed capture pairs.',
+                'Same stationary site and rigid half turn must be independently ensured.',
+                'Half separation is a disagreement statistic, not a measured error that was removed.'],
+            'status':'estimate_requires_independent_reference_evaluation'}
 
 

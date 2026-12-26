@@ -114,7 +114,15 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             evidence='User checked a level surface and confirmed screen-down, rear camera facing the sky. No measured tilt or calibrated angular uncertainty.'
         solution=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],utc,up_camera,
             orientation_source=source,orientation_error_deg=level_error,utc_error_s=utc_error,
-            camera_alignment_error_deg=alignment_error,uncertainty_source=uncertainty)
+            camera_alignment_error_deg=alignment_error,uncertainty_source=uncertainty,pressure_hpa=1010.0,temperature_c=10.0)
+        optics=plate.get('full_field_refinement') or {}
+        if 'centre_model_axis_difference_deg' in optics:
+            solution['optics_model_axis_spread_deg']=optics['centre_model_axis_difference_deg']
+            solution['optics_model_spread_km']=111.2*optics['centre_model_axis_difference_deg']
+            solution['limitations'].append(
+                'Lens-model disagreement is a sensitivity diagnostic, not a validated error bound.')
+        solution['limitations'].append(
+            'Atmospheric correction assumes 1010 hPa and 10 C; weather was not measured.')
         angular_bound=(level_error+alignment_error+3*solution['angular_rms_deg']
                        if level_error is not None and alignment_error is not None else None)
         solution.update(photo_sha256=job['photo_sha256'],plate=plate,

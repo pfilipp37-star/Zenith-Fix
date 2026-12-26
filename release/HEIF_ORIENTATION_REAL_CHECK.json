@@ -1,0 +1,55 @@
+{
+  "real_heic_decode_checks": [
+    {
+      "source_sha256": "a98e7da84b4d9049204101188ec5b052d432c75498917255e3250709d577daf7",
+      "decoder_original_orientation": 3,
+      "decoder_rewritten_tag": 1,
+      "decoded_size": [
+        4032,
+        3024
+      ],
+      "working_size": [
+        4032,
+        3024
+      ],
+      "preserved_orientation": "3",
+      "original_untouched": true,
+      "passed": true
+    },
+    {
+      "source_sha256": "1c7fd340aae636040f101fb701bee05ce12ecb8618f18a8088fe99123136fa73",
+      "decoder_original_orientation": 3,
+      "decoder_rewritten_tag": 1,
+      "decoded_size": [
+        4032,
+        3024
+      ],
+      "working_size": [
+        4032,
+        3024
+      ],
+      "preserved_orientation": "3",
+      "original_untouched": true,
+      "passed": true
+    },
+    {
+      "source_sha256": "859e01745a0b183dd134f7a26e706fa83262b84f5950065549c2649465adf67b",
+      "decoder_original_orientation": 3,
+      "decoder_rewritten_tag": 1,
+      "decoded_size": [
+        4032,
+        3024
+      ],
+      "working_size": [
+        4032,
+        3024
+      ],
+      "preserved_orientation": "3",
+      "original_untouched": true,
+      "passed": true
+    }
+  ],
+  "count": 3,
+  "decoder_version": "1.9.0",
+  "scope": "Real local HEIC orientation/normalisation check, not star identification or geographic accuracy. Private originals are not published."
+}

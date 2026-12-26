@@ -4,16 +4,18 @@
   "original_untouched": true,
   "counterfactual_is_geographic_reference": false,
   "original_estimate": [
-    40.33295621288325,
-    -73.97740372236066
+    40.35002859213167,
+    -73.99493268745987
   ],
   "counterfactual_estimate": [
-    40.33295621288325,
-    -73.97740372236066
+    40.35002859213167,
+    -73.99493268745987
   ],
   "max_coordinate_difference_deg": 0.0,
   "passed": true,
   "gps_used_reported_by_solver": false,
-  "result_id": "8af4d1d0ce1c402aacfa2b699a5cda8b",
+  "result_id": "c68fa55fae7b43d4b3e4b40f69420e68",
+  "original_result_id": "8e4869fd04e04cb7b68f8444dca872a3",
+  "original_solved_afresh": true,
   "limitations": "Demonstrates invariance to this GPS metadata change, not geographic accuracy on independent captures."
 }
