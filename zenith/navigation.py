@@ -131,14 +131,21 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
         if not all(math.isfinite(x) and x>=0 for x in values):raise ValueError('Input error bounds must be non-negative')
         angular=values[0]+values[2]+3*rms
         radius=6371000*math.radians(angular)+6371000*7.292115e-5*abs(math.cos(math.radians(lat)))*values[1]
+    # Atmospheric refraction is not independently modelled in this solver.
+    # A radius that omits its bias must not be reported for low-altitude stars.
+    low_elevation=bool(np.min(elevations[inliers])<15.0)
+    if low_elevation:
+        radius=None
     return {'latitude':lat,'longitude':lon,'gps_used':False,'utc':t.isoformat(),'star_count':len(rays),
         'angular_rms_deg':rms,'inlier_star_count':int(np.count_nonzero(inliers)),'rejected_star_count':int(len(rays)-np.count_nonzero(inliers)),'orientation_source':orientation_source,'up_camera':up.tolist(),
         'star_fit_jackknife_max_deg':max(jackknife) if jackknife else None,
         'star_fit_jackknife_kind':'leave_one_star_out_stability_not_total_geographic_accuracy',
         'minimum_star_elevation_deg':float(elevations[inliers].min()),
+        'low_elevation_refraction_warning':low_elevation,
+        'atmospheric_refraction_corrected':False,
         'clock_sensitivity_km_per_second':float(6371*7.292115e-5*math.cos(math.radians(lat))),
         'rotation_camera_to_itrs':rotation.tolist(),'estimated_radius_m':radius,
-        'radius_kind':'conditional_input_error_envelope' if radius is not None else 'not_established',
+        'radius_kind':'conditional_input_error_envelope' if radius is not None else ('withheld_low_elevation_refraction' if low_elevation else 'not_established'),
         'uncertainty_source':uncertainty_source,'confidence_level':None,'geographic_accuracy_m':None,
         'status':'estimate_requires_independent_reference_evaluation',
         'limitations':['This radius is not a validated 95% confidence interval.',
