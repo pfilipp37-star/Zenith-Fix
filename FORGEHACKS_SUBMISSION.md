@@ -74,3 +74,25 @@ The repository README and ZENITH_MODE.md describe the output as **provisional**.
 - Repository: https://github.com/pfilipp37-star/Zenith-Fix
 - Hackathon: https://forgehacks-december-2026.devpost.com/
 - Technical setup and limitations: README.md and ZENITH_MODE.md
+
+## Accuracy verification protocol (December 2026)
+
+The plate solver now attempts **held-out optical refinement** when at least 12 catalogue stars are available. It accepts a correction only when held-out angular error improves by at least 2%. This is an internal consistency check, **not** proof of improved geographic accuracy.
+
+Use `benchmark_geolocation.py` to measure geographic error against independent captures. Prepare a CSV with the exact header:
+
+```csv
+image_id,predicted_latitude,predicted_longitude,truth_latitude,truth_longitude,status
+example-001,51.0000,5.0000,51.0010,5.0010,done
+example-002,,,,,sky_only
+```
+
+Run `python benchmark_geolocation.py independent_captures.csv --output benchmark_results.json`. The output separates failures from successful coordinate solutions and reports median, 90th-percentile, mean and maximum Haversine distance. The example rows above are **illustrative only**, not measured project results. Never use ground-truth coordinates for calibration, candidate selection, model training, or solving on the held-out evaluation set.
+
+For a meaningful phone benchmark, collect multiple independently recorded locations, different nights, phone models, tilt angles and lighting conditions; preserve original images and UTC timestamps. Split by capture session/location rather than random frames to prevent leakage. Report failures, median and p90 errors together, and keep a separate calibration set from the final evaluation set.
+
+### Sensor and timing limitations
+
+The existing gravity-record API requires a SHA-256 binding to the original photo, a sensor sample within 0.5 s of capture UTC, and a proper sensor-to-camera rotation. This does **not** automatically calibrate a phone: the camera/IMU alignment must be measured independently and account for EXIF rotation, optical stabilization and device axes. The existing series calibration requires at least six diverse pointings at a fixed site. Do not treat a live accelerometer reading taken after exposure as capture-time evidence. UTC offset and shutter timestamp must be verified; EXIF timestamps without time zones are ambiguous.
+
+The solver currently uses ITRS star directions without an independently calibrated atmospheric refraction model. Low-elevation stars can have substantial refraction bias; avoid claiming a precision radius based only on the catalogue fit. Independent field measurements are required before advertising any kilometre-level accuracy.
