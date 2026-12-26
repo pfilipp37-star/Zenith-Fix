@@ -207,8 +207,17 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         accepted+=1
         if accepted>=3:break
     if best is not None:
-        best[1]['attempts']=attempts
-        best[1]['seconds']=time.perf_counter()-start
-        best[1]['accepted_plate_solutions']=accepted
-        return best[1]
+        candidate=best[1]
+        # Refine the optical model only if held-out catalogue stars improve.
+        # The refinement is conservative and preserves the original solution
+        # whenever the fit is underconstrained or cannot be evaluated.
+        try:
+            from .optical_refinement import refine_plate
+            candidate=refine_plate(candidate)
+        except (ValueError,TypeError,np.linalg.LinAlgError) as exc:
+            candidate['optical_refinement']={'accepted':False,'reason':type(exc).__name__}
+        candidate['attempts']=attempts
+        candidate['seconds']=time.perf_counter()-start
+        candidate['accepted_plate_solutions']=accepted
+        return candidate
     raise PlateSolveError('Several recognition strategies were attempted, but no reliable star-catalogue match was found. The photo was saved; try another with more visible sky.',attempts)
