@@ -9,3 +9,6 @@ audit/checkpoint_snapshots/
 dependencies/tetra3/tetra3/data/default_database.npz
 runs/**/*.log
 runs/**/*.json
+release/verification/
+release/*.zip
+*.partial

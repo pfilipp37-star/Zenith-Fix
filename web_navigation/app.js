@@ -100,7 +100,7 @@ function updateMap(){
       positionMarker=L.marker(point,{icon,title:'Estimated position — not validated'}).addTo(leafletMap);
       positionMarker.bindPopup('<strong>PRELIMINARY STAR-BASED LOCATION</strong><br>'+position.latitude.toFixed(3)+'°, '+lng.toFixed(3)+'°<br>Not verified on real phone captures.');
       if(Number.isFinite(position.estimated_radius_m)&&position.estimated_radius_m>0){
-        uncertaintyCircle=L.circle(point,{radius:position.estimated_radius_m,color:'#67ead4',fillColor:'#67ead4',fillOpacity:.1,weight:1,dashArray:'6 5'}).addTo(leafletMap);
+        uncertaintyCircle=L.circle(point,{radius:position.estimated_radius_m,color:'#19ffd0',fillColor:'#19ffd0',fillOpacity:.22,opacity:1,weight:4,className:'estimate-boundary'}).addTo(leafletMap);
       }
       leafletMap.flyTo(point,6,{duration:.8});
     }else leafletMap.setView([15,0],2,{animate:false});
@@ -118,6 +118,7 @@ function setPoint(s){
   updateMap();
 }
 function clearResult(){
+  $('starOverlay').replaceChildren();$('starOverlay').setAttribute('hidden','');$('overlayControl').hidden=true;
   position=null;showCoordinates(false);$('lat').textContent='—';$('lon').textContent='—';$('radius').textContent='Unknown';
   $('download').hidden=true;$('mapHint').hidden=false;$('mapFocus').disabled=true;$('mapCity').disabled=true;
   $('stars').textContent='Waiting for the star catalogue';$('constellations').textContent='Matched stars and constellations will appear here.';
@@ -126,8 +127,8 @@ function clearResult(){
 
 function captureEvidence(meta,utc){
   captureOriginalUtc=utc||meta.utc_from_exif||null;
-  const bounded=Number.isFinite(meta.zenith_tilt_deg)&&meta.zenith_tilt_deg<=5;
-  const invalid=Number.isFinite(meta.zenith_tilt_deg)&&meta.zenith_tilt_deg>5;
+  const bounded=meta.nominal_tilt_supported===true||(Number.isFinite(meta.zenith_tilt_deg)&&meta.zenith_tilt_deg<=5);
+  const invalid=!bounded&&Number.isFinite(meta.zenith_tilt_deg)&&meta.zenith_tilt_deg>5;
   const label=$('level').parentElement.querySelector('span');
   if(label)label.textContent=bounded?'An accelerometer reading shows about '+meta.zenith_tilt_deg.toFixed(1)+'° tilt. The result will remain provisional.':invalid?'Measured tilt exceeds 5°. Retake the photo with the rear camera facing straight up.':'I checked the surface with a level. The phone was screen-down with its rear camera facing straight up.';
   if(utc)$('timeHelp').textContent='Capture time (UTC): '+utc+'. Displayed above in your device time zone.';
@@ -135,8 +136,8 @@ function captureEvidence(meta,utc){
 function setJobMetadata(job){
   captureEvidence(job.metadata,job.utc);
   active=job.id;activeArchive=job.metadata.archival_allsky===true;
-  activeBounded=Number.isFinite(job.metadata.zenith_tilt_deg)&&job.metadata.zenith_tilt_deg>=0&&job.metadata.zenith_tilt_deg<=5;
-  activeTiltInvalid=Number.isFinite(job.metadata.zenith_tilt_deg)&&job.metadata.zenith_tilt_deg>5;
+  activeBounded=job.metadata.nominal_tilt_supported===true||(Number.isFinite(job.metadata.zenith_tilt_deg)&&job.metadata.zenith_tilt_deg>=0&&job.metadata.zenith_tilt_deg<=5);
+  activeTiltInvalid=!activeBounded&&Number.isFinite(job.metadata.zenith_tilt_deg)&&job.metadata.zenith_tilt_deg>5;
   $('level').checked=false;$('level').disabled=activeArchive||activeBounded||activeTiltInvalid;
   $('photo').src='/api/preview/'+active;$('photoBox').hidden=false;
   $('dimensions').textContent='Original: '+job.metadata.width+' × '+job.metadata.height+' pixels. Full resolution is preserved for analysis.';
@@ -193,6 +194,7 @@ async function checkJob(){
     show(r.message,r.status==='retry');
     if(['working','queued'].includes(r.status)){setStatus('Analyzing photo',true);$('solve').disabled=true;return}
     if(['done','sky_only','retry'].includes(r.status))clearInterval(poll);
+    if(['done','sky_only'].includes(r.status))drawMatchedStars(r.result.plate,r.metadata);
     if(r.status==='sky_only'){
       position=null;showCoordinates(false);$('mapHint').hidden=false;$('mapFocus').disabled=true;$('mapCity').disabled=true;updateMap();
       $('lat').textContent='—';$('lon').textContent='—';$('radius').textContent='Unknown';
@@ -207,6 +209,8 @@ async function checkJob(){
         ?'The camera was manually levelled, without a measured angular accuracy. Coordinates are preliminary; the true location error is unknown.'
         :(Number.isFinite(bound)?'Assumed angular error: ±'+bound.toFixed(1)+'°. ':'')+
           (Number.isFinite(s.measured_body_tilt_deg)?'Body tilt: '+s.measured_body_tilt_deg.toFixed(1)+'°. ':'')+
+          (s.uncorrected_tilt_deg!=null?'Tilt direction is NOT corrected: camera alignment calibration is missing. This tilt alone corresponds to about '+Math.round(s.tilt_displacement_scale_km)+' km. ':'')+
+          (s.calibration_kind==='documented_nominal_axes_not_measured_device_calibration'?'Tilt direction corrected using documented Apple axes. Individual lens/sensor calibration remains unverified. ':'')+
           'The circle is illustrative, not a validated accuracy interval.';
       $('stars').textContent='Matched '+s.star_count+' catalogue stars';
       $('constellations').textContent=(s.plate?.constellations||[]).join(' · ')||'No constellation labels available';
@@ -247,7 +251,41 @@ async function restorePhoto(){
     if(['working','queued'].includes(job.status)){poll=setInterval(checkJob,1200);await checkJob()}
   }catch(error){show('Could not reopen the saved photo.',true)}
 }
-initMap();restorePhoto();
+function drawMatchedStars(plate,metadata){
+  const svg=$('starOverlay');svg.replaceChildren();
+  if(!plate?.stars?.length||!metadata?.width||!metadata?.height)return;
+  svg.setAttribute('viewBox','0 0 '+metadata.width+' '+metadata.height);
+  for(const star of plate.stars){
+    if(!Number.isFinite(star.x)||!Number.isFinite(star.y))continue;
+    const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',star.x);circle.setAttribute('cy',star.y);circle.setAttribute('r',Math.max(8,metadata.width/230));
+    circle.setAttribute('class','catalogue-star');
+    const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent='HIP '+star.hip+' · '+star.constellation;circle.appendChild(title);svg.appendChild(circle);
+  }
+  $('overlayControl').hidden=false;svg.toggleAttribute('hidden',!$('toggleStars').checked);
+}
+$('toggleStars').addEventListener('change',()=>{$('starOverlay').toggleAttribute('hidden',!$('toggleStars').checked)});
+async function loadDemoCases(){
+  try{
+    const response=await fetch('/api/demos');if(!response.ok)return;
+    const cases=await response.json();if(!cases.length)return;
+    $('demoCases').hidden=false;
+    for(const item of cases){
+      const button=document.createElement('button');button.className='button secondary';button.type='button';button.textContent=item.title;
+      button.addEventListener('click',async()=>{
+        try{
+          clearInterval(poll);clearResult();$('gravityRecord').value='';
+          const response=await fetch('/api/job/'+encodeURIComponent(item.id));if(!response.ok)throw Error('Sample unavailable');
+          const job=await response.json();setJobMetadata(job);$('filetitle').textContent=item.title;
+          history.replaceState(null,'','?photo='+encodeURIComponent(item.id));await checkJob();
+          if(['working','queued'].includes(job.status))poll=setInterval(checkJob,1200);
+        }catch(e){show('Could not open this saved example.',true)}
+      });
+      $('demoButtons').appendChild(button);
+    }
+  }catch(e){}
+}
+initMap();restorePhoto();loadDemoCases();
 
 /* Explorer tools: inspection never changes the astronomical solution. */
 (function installMapExplorer(){

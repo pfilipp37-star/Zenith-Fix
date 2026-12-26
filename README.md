@@ -1,5 +1,7 @@
 # Zenith Fix
 
+Current local demo release is documented in [DEMO_README_RU.md](DEMO_README_RU.md). Two available original iPhone examples have 21 and 23 catalogue matches and externally measured position errors of 25.92 km and 27.43 km. These are previously inspected regression examples, not an independent estimate of generalization accuracy. The release includes local Leaflet assets, saved-demo buttons and a catalogue-star overlay. Run `START_ZENITH_FIX.cmd` to reuse this laptop's environment, or `SETUP_ZENITH_FIX.cmd` for a new environment.
+
 **Experimental GPS-free star identification and celestial navigation with an English user interface.**
 
 Zenith Fix accepts an original night-sky photo, identifies candidate stars with a small StarNet model, matches them against a stellar catalogue, and can compute **provisional** Earth coordinates when capture time and camera-up orientation evidence are available. Geographic accuracy on independent phone photos has not been validated.
@@ -21,11 +23,17 @@ Required catalogues: `data/catalogs/hipparcos_full.tsv` and `dependencies/tetra3
 
 Run tests with `python -m pytest`. Read `ZENITH_MODE.md` for the capture protocol and detailed limitations.
 
+## Complete demo archive and test originals
+
+All files needed for the local demo are available in this repository, including two credited original phone photographs and saved results. To reconstruct the complete ZIP from the size-limited parts under `release/`, run `python restore_release_archive.py`. It verifies the archive SHA-256 before saving `release/ZenithFix_Demo.zip`. Alternatively run the application directly from the repository after setup.
+
+Test originals are in [near-zenith photo](navigation_runs/f85278b9eee34b6792903bb54e306ec7/original.jpg) and [55-degree tilted photo](navigation_runs/51e0d3e3c9914036a910dfab3fed4914/original.jpg). Their authorship and source are documented in `DEMO_README_RU.md`. They are published reference images and their metadata are preserved. Photo licensing is separate from the project's software licence.
+
 ## Training checkpoints
 
 Historical `.pt` checkpoints are included under `runs/`. The latest published active-run weights are point-in-time snapshots; ongoing training on another computer may be further advanced.
 
-Original photos, personal metadata, training logs and local caches are excluded from this public repository. Historical reports describe their original experiments and may use their authors' original language.
+Personal uploads, training logs and local caches are excluded from this public repository. The two credited public demo originals are included for reproducibility. Historical reports describe their original experiments and may use their authors' original language.
 
 ## ForgeHacks December 2026
 

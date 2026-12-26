@@ -1,5 +1,5 @@
 """Local, GPS-free zenith-photo prototype. No location permissions or GPS EXIF reader."""
-import argparse,hashlib,json,math,socket,threading,traceback,uuid,shutil
+import argparse,hashlib,json,math,socket,threading,traceback,uuid,shutil,time,os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from pathlib import Path
@@ -7,7 +7,7 @@ from flask import Flask,request,jsonify,send_file,send_from_directory
 from PIL import Image
 from zenith.plate import normalise_photo,solve_photo
 from zenith.navigation import solve_from_gravity,parse_utc
-from zenith.calibration import calibrated_vertical
+from zenith.calibration import calibrated_vertical,apple_metadata_up
 
 ROOT=Path(__file__).resolve().parent
 WEB=ROOT/'web_navigation';RUNS=ROOT/'navigation_runs';RUNS.mkdir(exist_ok=True)
@@ -32,7 +32,16 @@ for status_path in RUNS.glob('*/status.json'):
 
 
 def store(job):
-    (RUNS/job['id']/'status.json').write_text(json.dumps(job,ensure_ascii=False,indent=2),encoding='utf-8')
+    target=RUNS/job['id']/'status.json'
+    temporary=target.with_name('status.'+uuid.uuid4().hex+'.partial')
+    temporary.write_text(json.dumps(job,ensure_ascii=False,indent=2),encoding='utf-8')
+    try:
+        for attempt in range(6):
+            try:os.replace(temporary,target);return
+            except PermissionError:
+                if attempt==5:raise
+                time.sleep(.025*(attempt+1))
+    finally:temporary.unlink(missing_ok=True)
 
 
 def run_solve(ident,utc,confirmed,gravity_record=None):
@@ -48,7 +57,7 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             job.update(status='sky_only',message='Stars identified. This archival all-sky image has no independently measured phone orientation. No Earth location is calculated.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
             store(job);return
         tilt=job['metadata'].get('zenith_tilt_deg')
-        measured_level=isinstance(tilt,(int,float)) and math.isfinite(tilt) and 0<=tilt<=5
+        measured_level=(isinstance(tilt,(int,float)) and math.isfinite(tilt) and 0<=tilt<=5) or apple_metadata_up(job['metadata']) is not None
         # The user may independently check a level surface and place the phone
         # screen-down, rear camera facing the zenith. Never override a measured
         # tilt >5 degrees with a checkbox.
@@ -78,6 +87,13 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             alignment_error=1
             uncertainty='assumed_demo_bounds_not_measured'
             evidence='Approximate camera-up estimate using Apple acceleration tilt magnitude, not a fully calibrated gravity vector.'
+            nominal_up=apple_metadata_up(job['metadata'])
+            if nominal_up is not None:
+                up_camera=nominal_up
+                source='apple_documented_nominal_axes'
+                level_error=.5
+                uncertainty='nominal_axis_mapping_assumed_bounds_not_device_calibration'
+                evidence='Apple native landscape camera axes and EXIF image rotation applied to MakerNote acceleration. Optical/IMU alignment and night-mode stabilization are not calibrated.'
         else:
             source='manual_level_checked'
             # Human confirmation gives an orientation assumption, NOT a measured
@@ -99,7 +115,18 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             camera_alignment_error_bound_deg=alignment_error,
             assumed_angular_bound_deg=angular_bound,location_confirmed=False)
         (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
-        job.update(status='done',message='Preliminary location estimate ready',result=solution);store(job)
+        solution['tilt_direction_corrected']=source=='apple_documented_nominal_axes' or calibrated is not None
+        if source=='apple_documented_nominal_axes':
+            solution['calibration_kind']='documented_nominal_axes_not_measured_device_calibration'
+            solution['axis_mapping_sources']=['https://developer.apple.com/documentation/arkit/arcamera/transform','https://developer.apple.com/documentation/imageio/cgimagepropertyorientation','https://github.com/exiftool/exiftool/blob/master/lib/Image/ExifTool/Apple.pm']
+            (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
+        if measured_level and not calibrated and source!='apple_documented_nominal_axes':
+            solution['uncorrected_tilt_deg']=float(tilt)
+            solution['tilt_displacement_scale_km']=6371*math.radians(float(tilt))
+            solution['missing_calibration']='Capture-time sensor-to-image alignment, including image rotation and optical-axis alignment'
+            solution['limitations'].append('Measured tilt has not been directionally corrected. Sensor-to-image alignment is missing.')
+            (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
+        job.update(status='done',message='Nominal sensor-axis tilt correction applied. Device calibration remains unverified.' if source=='apple_documented_nominal_axes' else 'Preliminary location estimate ready',result=solution);store(job)
     except Exception as error:
         (folder/'error.log').write_text(traceback.format_exc(),encoding='utf-8')
         if hasattr(error,'attempts'):
@@ -119,6 +146,13 @@ def asset(name):return send_from_directory(WEB,name)
 def status():
     return jsonify({'service':'Zenith Fix — zenith mode','gps_enabled':False,'originals_kept':True,
         'confirmed_phone_geolocations':0,'mode':'experimental_zenith_with_manual_level_check'})
+
+
+@app.get('/api/demos')
+def demos():
+    cases=[('f85278b9eee34b6792903bb54e306ec7','iPhone · near zenith'),('51e0d3e3c9914036a910dfab3fed4914','iPhone · tilted 55 degrees')]
+    return jsonify([{'id':ident,'title':title,'saved_result':True} for ident,title in cases
+                    if ident in jobs and any((RUNS/ident).glob('original.*'))])
 
 
 @app.post('/api/photo')
@@ -194,7 +228,13 @@ def report(ident):
 @app.get('/api/reference-sky')
 def reference():
     p=ROOT/'reports/navigation/real_frame_sky_solution.json'
-    if not p.exists():return jsonify(error='A reference sky solution is not available yet'),404
+    if not p.exists():
+        for ident in ['f85278b9eee34b6792903bb54e306ec7','51e0d3e3c9914036a910dfab3fed4914']:
+            candidate=jobs.get(ident,{}).get('result',{}).get('plate')
+            if candidate:
+                return jsonify({'status':'sky_only_reference','star_count':candidate['star_count'],'constellations':candidate['constellations'],
+                    'rmse_arcsec':candidate['plate_rmse_arcsec'],'gps_used':False,'location':None,'message':'Saved real iPhone reference. Catalogue star identification was checked locally.'})
+        return jsonify(error='Upload a real photo to create a reference sky solution.'),404
     data=json.loads(p.read_text(encoding='utf-8'))
     return jsonify({'status':'sky_only_reference','star_count':data['star_count'],'constellations':data['constellations'],
         'rmse_arcsec':data['plate_rmse_arcsec'],'gps_used':False,'location':None,

@@ -1,0 +1,15 @@
+{
+  "prediction": [
+    40.57928866028026,
+    -74.43203259139071
+  ],
+  "reference": [
+    40.45249166666667,
+    -74.17471388888889
+  ],
+  "new_error_km": 25.92170801097267,
+  "old_error_km": 284.45438340637537,
+  "improvement_factor": 10.97359723695544,
+  "gps_in_solver": false,
+  "calibration": "nominal axes only; evaluated on one already-known photo"
+}

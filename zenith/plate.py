@@ -28,8 +28,10 @@ def normalise_photo(source,destination):
         exif=im.getexif()
         try:extra=exif.get_ifd(34665)
         except Exception:extra={}
+        from .android_metadata import read_opencamera_angles
+        whitelist.update(read_opencamera_angles(extra.get(37510)))
         for key,name in [(36867,'datetime_original'),(36881,'offset_original'),(37521,'subsec_original'),
-                         (33434,'exposure_s'),(41989,'focal_35mm'),(37386,'focal_mm')]:
+                         (33434,'exposure_s'),(41989,'focal_35mm'),(37386,'focal_mm'),(42036,'lens_model')]:
             value=extra.get(key,exif.get(key))
             if value is not None:
                 try:whitelist[name]=float(value) if key in [33434,41989,37386] else str(value)
@@ -49,7 +51,9 @@ def normalise_photo(source,destination):
                         if tag==8 and kind==10 and n==3:
                             pairs=[struct.unpack_from('>ii',note,offset+8*j) for j in range(3)]
                             a=np.array([v/d for v,d in pairs])
-                            if .97<np.linalg.norm(a)<1.03 and a[2]>.95:
+                            if .97<np.linalg.norm(a)<1.03:
+                                whitelist['apple_acceleration_vector']=a.tolist()
+                                whitelist['camera_alignment_calibrated']=False
                                 whitelist['zenith_tilt_deg']=float(np.rad2deg(np.arctan2(np.linalg.norm(a[:2]),a[2])))
                                 whitelist['vertical_evidence']='apple_acceleration_approximate_axis_bound'
                             break
@@ -59,6 +63,8 @@ def normalise_photo(source,destination):
     # GPS IFD is deliberately never read; working PNG has no original EXIF.
     whitelist['gps_read']=False
     whitelist['multi_frame']=extra.get(42080) in [2,3]
+    from .calibration import apple_metadata_up
+    whitelist['nominal_tilt_supported']=apple_metadata_up(whitelist) is not None
     if whitelist.get('datetime_original') and whitelist.get('offset_original'):
         from datetime import datetime,timezone
         try:
@@ -77,7 +83,9 @@ def solver():
 
 
 @lru_cache(maxsize=2)
-def detector(weights):return load_model(weights,allow_prototype=True)[0]
+def detector(weights):
+    import torch
+    return load_model(weights,device='cuda' if torch.cuda.is_available() else 'cpu',allow_prototype=True)[0]
 
 
 def camera_rays(centroids,size,fov_deg,distortion=0):
@@ -131,7 +139,7 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         return result
     weights=str(Path(weights or DEFAULT_WEIGHTS).resolve());m=detector(weights)
     if progress:progress('Detecting star candidates at full image resolution')
-    detections,heat=detect(photo,m);del heat
+    detections,heat=detect(photo,m,device=next(m.parameters()).device.type);del heat
     h,w=rgb.shape[:2];neural=np.asarray([[s['y']+.5,s['x']+.5] for s in detections['stars']])
     if len(neural)<6:raise PlateSolveError('Too few star candidates were detected for a reliable catalogue match. No coordinates were calculated.')
     attempts=[]

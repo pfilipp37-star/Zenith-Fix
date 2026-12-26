@@ -15,6 +15,7 @@ def ready():
 
 if not ready():
     python=str(Path(sys.executable).with_name('python.exe'))
+    (ROOT/'audit').mkdir(exist_ok=True)
     log=(ROOT/'audit/navigation_server.log').open('a',encoding='utf-8')
     subprocess.Popen([python,'-X','utf8','-u',str(ROOT/'navigation_app.py')],cwd=ROOT,
         stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
@@ -22,3 +23,6 @@ if not ready():
         if ready():break
         time.sleep(.5)
 if ready():webbrowser.open(url)
+else:
+    import ctypes
+    ctypes.windll.user32.MessageBoxW(0,'Zenith Fix could not start. See audit/navigation_server.log.','Zenith Fix',16)

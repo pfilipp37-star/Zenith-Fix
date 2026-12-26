@@ -1,0 +1,168 @@
+[
+  {
+    "id": "f85278b9eee34b6792903bb54e306ec7",
+    "metadata": {
+      "datetime_original": "2024:11:02 22:47:39",
+      "offset_original": "-04:00",
+      "subsec_original": "636",
+      "exposure_s": 7.5,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999865652793,
+      "lens_model": "iPhone 16 Pro Max back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 16 Pro Max",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        0.03355293347495564,
+        0.022789139297294096,
+        0.998627841621258
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 2.3258532335569955,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": true,
+      "utc_from_exif": "2024-11-03T02:47:39.636000+00:00"
+    },
+    "prediction": {
+      "latitude": 40.57928866028026,
+      "longitude": -74.43203259139071,
+      "gps_used": false,
+      "utc": "2024-11-03T02:47:39.636000+00:00",
+      "star_count": 21,
+      "angular_rms_deg": 0.014747095463384973,
+      "inlier_star_count": 21,
+      "rejected_star_count": 0,
+      "orientation_source": "apple_documented_nominal_axes",
+      "up_camera": [
+        0.022801652740577764,
+        0.03357135728309347,
+        0.9991761849656291
+      ],
+      "star_fit_jackknife_max_deg": 0.00213716117682943,
+      "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+      "minimum_star_elevation_deg": 74.4340422636468,
+      "clock_sensitivity_km_per_second": 0.3528520210368628,
+      "rotation_camera_to_itrs": [
+        [
+          0.11625115274042559,
+          0.9788285238314527,
+          0.1684648046936193
+        ],
+        [
+          -0.6592616857930138,
+          0.20290739545760783,
+          -0.7240183827182595
+        ],
+        [
+          -0.7428725995296073,
+          -0.02689441954284976,
+          0.6688923613449154
+        ]
+      ],
+      "estimated_radius_m": null,
+      "radius_kind": "not_established",
+      "uncertainty_source": "not_established",
+      "confidence_level": null,
+      "geographic_accuracy_m": null,
+      "status": "estimate_requires_independent_reference_evaluation",
+      "limitations": [
+        "This radius is not a validated 95% confidence interval.",
+        "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+      ]
+    },
+    "external_evaluation": {
+      "reference": [
+        40.45249166666667,
+        -74.17471388888889
+      ],
+      "distance_km": 25.92170801097267
+    }
+  },
+  {
+    "id": "51e0d3e3c9914036a910dfab3fed4914",
+    "metadata": {
+      "datetime_original": "2024:11:03 23:26:09",
+      "offset_original": "-05:00",
+      "subsec_original": "653",
+      "exposure_s": 1.0,
+      "focal_35mm": 24.0,
+      "focal_mm": 6.764999865652793,
+      "lens_model": "iPhone 16 Pro Max back triple camera 6.765mm f/1.78",
+      "make": "Apple",
+      "model": "iPhone 16 Pro Max",
+      "exif_orientation": "1",
+      "apple_acceleration_vector": [
+        -0.818460285764138,
+        -0.0628374517012257,
+        0.5753705499376645
+      ],
+      "camera_alignment_calibrated": false,
+      "zenith_tilt_deg": 54.97228523193925,
+      "vertical_evidence": "apple_acceleration_approximate_axis_bound",
+      "width": 4032,
+      "height": 3024,
+      "gps_read": false,
+      "multi_frame": true,
+      "nominal_tilt_supported": true,
+      "utc_from_exif": "2024-11-04T04:26:09.653000+00:00"
+    },
+    "prediction": {
+      "latitude": 40.22611466153775,
+      "longitude": -74.30379738542663,
+      "gps_used": false,
+      "utc": "2024-11-04T04:26:09.653000+00:00",
+      "star_count": 23,
+      "angular_rms_deg": 0.008940910928767145,
+      "inlier_star_count": 23,
+      "rejected_star_count": 0,
+      "orientation_source": "apple_documented_nominal_axes",
+      "up_camera": [
+        -0.06268477908275259,
+        -0.8164717188894342,
+        0.573972604507462
+      ],
+      "star_fit_jackknife_max_deg": 0.009883310775880078,
+      "star_fit_jackknife_kind": "leave_one_star_out_stability_not_total_geographic_accuracy",
+      "minimum_star_elevation_deg": 26.496397873855848,
+      "clock_sensitivity_km_per_second": 0.35470814054173283,
+      "rotation_camera_to_itrs": [
+        [
+          -0.3449817605389822,
+          0.3775887337056428,
+          0.8593103822682422
+        ],
+        [
+          -0.6260745580102195,
+          0.589521501506735,
+          -0.510387154103186
+        ],
+        [
+          -0.6992983860325503,
+          -0.714066626751182,
+          0.03302453409902148
+        ]
+      ],
+      "estimated_radius_m": null,
+      "radius_kind": "not_established",
+      "uncertainty_source": "not_established",
+      "confidence_level": null,
+      "geographic_accuracy_m": null,
+      "status": "estimate_requires_independent_reference_evaluation",
+      "limitations": [
+        "This radius is not a validated 95% confidence interval.",
+        "Unmeasured level, optics, stabilization, timing and refraction errors can increase the actual geographic error."
+      ]
+    },
+    "external_evaluation": {
+      "reference": [
+        40.45233888888889,
+        -74.17471944444445
+      ],
+      "distance_km": 27.430969948569917
+    }
+  }
+]

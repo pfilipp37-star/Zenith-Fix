@@ -84,7 +84,7 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     conditional on supplied input bounds, never a validated 95% geographic accuracy.
     Atmospheric/optical biases require independent evaluation on real captures.
     """
-    allowed={'accelerometer_capture','levelled_zenith_attestation','surveyed_gravity','approximate_zenith_bounded_by_accelerometer','manual_level_checked'}
+    allowed={'accelerometer_capture','levelled_zenith_attestation','surveyed_gravity','approximate_zenith_bounded_by_accelerometer','manual_level_checked','apple_documented_nominal_axes'}
     if orientation_source not in allowed:raise ValueError('An independent vertical reference is required; a GPS-derived reference is not acceptable')
     t=parse_utc(utc)
     from astropy import units as u
@@ -99,6 +99,17 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
     rotation,error,inliers=robust_rotation(rays,earth,threshold_deg=max_angular_rms_deg);rms=float(np.sqrt(np.mean(error[inliers]**2)))
     if rms>max_angular_rms_deg:raise ValueError(f'Star match is inconsistent: RMS {rms:.3f}°')
     normal=unit_rows(rotation@up)
+    # Check attitude stability without mistaking it for total position accuracy.
+    accepted=np.flatnonzero(inliers)
+    jackknife=[]
+    if len(accepted)>=7:
+        for omitted in accepted:
+            keep=accepted[accepted!=omitted]
+            trial,_=proper_rotation(rays[keep],earth[keep])
+            cross=np.linalg.norm(np.cross(trial@up,normal))
+            dot=float(np.dot(trial@up,normal))
+            jackknife.append(float(np.rad2deg(np.arctan2(cross,dot))))
+    elevations=np.rad2deg(np.arcsin(np.clip(rays@up,-1,1)))
     lat=float(np.rad2deg(np.arctan2(normal[2],np.hypot(normal[0],normal[1]))))
     lon=float(np.rad2deg(np.arctan2(normal[1],normal[0])))
     radius=None
@@ -109,6 +120,10 @@ def solve_from_gravity(camera_rays,ra_deg,dec_deg,utc,up_camera,*,orientation_so
         radius=6371000*math.radians(angular)+6371000*7.292115e-5*abs(math.cos(math.radians(lat)))*values[1]
     return {'latitude':lat,'longitude':lon,'gps_used':False,'utc':t.isoformat(),'star_count':len(rays),
         'angular_rms_deg':rms,'inlier_star_count':int(np.count_nonzero(inliers)),'rejected_star_count':int(len(rays)-np.count_nonzero(inliers)),'orientation_source':orientation_source,'up_camera':up.tolist(),
+        'star_fit_jackknife_max_deg':max(jackknife) if jackknife else None,
+        'star_fit_jackknife_kind':'leave_one_star_out_stability_not_total_geographic_accuracy',
+        'minimum_star_elevation_deg':float(elevations[inliers].min()),
+        'clock_sensitivity_km_per_second':float(6371*7.292115e-5*math.cos(math.radians(lat))),
         'rotation_camera_to_itrs':rotation.tolist(),'estimated_radius_m':radius,
         'radius_kind':'conditional_input_error_envelope' if radius is not None else 'not_established',
         'uncertainty_source':uncertainty_source,'confidence_level':None,'geographic_accuracy_m':None,

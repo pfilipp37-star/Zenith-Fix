@@ -1,0 +1,24 @@
+[
+  {
+    "photo": "iphone_m31",
+    "refinement": {
+      "heldout_before_arcsec": 46.204001865588964,
+      "heldout_after_arcsec": 45.418022764602775,
+      "accepted": false,
+      "gps_used": false
+    },
+    "prediction": [
+      40.57928866028026,
+      -74.43203259139071
+    ]
+  },
+  {
+    "photo": "iphone_orion",
+    "refinement": {
+      "heldout_before_arcsec": 51.01091958641033,
+      "heldout_after_arcsec": 51.01091958641033,
+      "accepted": false,
+      "gps_used": false
+    }
+  }
+]

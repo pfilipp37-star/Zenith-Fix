@@ -13,7 +13,8 @@ def read(path):
 def test_navigation_interface_is_english_and_has_map_navigation():
     html = read("web_navigation/index.html")
     assert '<html lang="en">' in html
-    assert "leaflet@1.9.4/dist/leaflet.js" in html
+    assert "/assets/vendor/leaflet/leaflet.js" in html
+    assert (WEB/'vendor/leaflet/leaflet.js').is_file()
     assert "https://www.openstreetmap.org/search" in html
     assert "City view" in html
     assert "Map credits" in html

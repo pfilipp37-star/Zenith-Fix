@@ -7,9 +7,9 @@
   <meta name="description" content="Zenith Fix identifies stars and experiments with GPS-free celestial navigation.">
   <title>Zenith Fix — Navigate by the stars</title>
   <script>if(location.protocol==='file:')location.replace('http://127.0.0.1:8765/');</script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/assets/style.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
             </table>
             <p>These are theoretical distances caused by uncorrected tilt alone, not measured Zenith Fix accuracy. Timing, lens calibration and star matching can introduce additional errors.</p>
           </details>
-          <p class="guide-caution"><strong>Important:</strong> If you cannot confirm that the rear camera faced straight up, Zenith Fix may identify stars but should not claim a location. A level check is not a precision orientation measurement.</p>
+          <p class="guide-caution"><strong>Camera tilt:</strong> Horizontal placement is the fallback. A supported capture-time tilt record allows inclined photos, including the 55-degree real example below. A level check alone is not a precision orientation measurement.</p>
         </div>
         <div id="drop" class="drop" role="group" aria-label="Upload a star photo">
           <div class="upload-icon">✧</div>
@@ -65,7 +65,8 @@
             <label class="button secondary">Use camera<input id="camera" type="file" accept="image/*" capture="environment" hidden></label>
           </div>
         </div>
-        <div id="photoBox" class="photo-box" hidden><img id="photo" alt="Preview of your uploaded night-sky photograph"><p id="dimensions"></p></div>
+        <div class="control-group" id="demoCases" hidden><strong>Try a real photo</strong><p class="helper">Open a saved result, then use Analyze the stars to run it again.</p><div id="demoButtons" class="filebuttons"></div></div>
+        <div id="photoBox" class="photo-box" hidden><div class="sky-preview"><img id="photo" alt="Preview of your uploaded night-sky photograph"><svg id="starOverlay" aria-label="Catalogue-matched star positions" hidden></svg></div><p id="dimensions"></p><label id="overlayControl" hidden><input id="toggleStars" type="checkbox" checked> Show catalogue-matched stars</label></div>
         <div class="control-group">
           <label class="field-label" for="captureTime">CAPTURE DATE & TIME <span>Device local time</span></label>
           <input id="captureTime" class="time-input" type="datetime-local" step="1">
@@ -73,8 +74,8 @@
         </div>
         <label class="level-check"><input type="checkbox" id="level"><span>I checked the level: the phone was screen-down with its rear camera facing straight up.</span></label>
         <details class="control-group">
-          <summary>Advanced: calibrated motion sensor data</summary>
-          <p class="helper">Optional JSON record from the moment of exposure. A current phone reading cannot correct an older photograph. Use an independently calibrated sensor-to-camera rotation.</p>
+          <summary>iPhone / Android: capture-time tilt data</summary>
+          <p class="helper">A tilted photo can be processed when a calibrated vertical was recorded at exposure. Upload its JSON record here. Android records may use TYPE_GRAVITY in m/s² and an independently calibrated sensor-to-photo matrix. Without a capture record, keep the phone level. A live reading cannot correct an older photo.</p>
           <label class="field-label" for="gravityRecord">CAPTURE GRAVITY RECORD (JSON)</label>
           <input id="gravityRecord" type="file" accept=".json,application/json">
         </details>

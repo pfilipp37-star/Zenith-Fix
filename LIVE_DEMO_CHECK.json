@@ -1,0 +1,20 @@
+[
+  {
+    "id": "f85278b9eee34b6792903bb54e306ec7",
+    "stars": 21,
+    "latitude": 40.57928866028026,
+    "longitude": -74.43203259139071,
+    "original_unchanged": true,
+    "plate_seconds": 8.014019800000824,
+    "gps_used": false
+  },
+  {
+    "id": "51e0d3e3c9914036a910dfab3fed4914",
+    "stars": 23,
+    "latitude": 40.22611466153775,
+    "longitude": -74.30379738542663,
+    "original_unchanged": true,
+    "plate_seconds": 7.509259500002372,
+    "gps_used": false
+  }
+]
