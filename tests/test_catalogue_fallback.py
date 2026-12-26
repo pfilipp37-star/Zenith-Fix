@@ -16,6 +16,6 @@ def test_strict_fallback_rejects_insufficient_or_inaccurate_matches(monkeypatch,
         def solve_from_centroids(self,*a,**k):
             assert k['match_threshold']==1e-10
             return {'Matches':matches,'RMSE':rmse}
-    monkeypatch.setattr(plate,'solver',lambda:Solver())
+    monkeypatch.setattr(plate,'solver_at_epoch',lambda year:Solver())
     with pytest.raises(PlateSolveError):
         solve_photo(source,'2024-02-05T04:19:42.593Z',allow_contrast=False,focal_35mm=23,_catalogue_only=True)
