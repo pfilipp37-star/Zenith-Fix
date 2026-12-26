@@ -9,6 +9,7 @@ from .infer import detect,load_model
 from .image_io import read_rgb
 from .star_catalog import load_catalogue
 from .navigation import robust_rotation,unit_rows,parse_utc
+from .star_database import solver_at_epoch
 
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_WEIGHTS=ROOT/'weights/star_detector_best_step46000_test_2a9c693d.pt'
@@ -80,8 +81,9 @@ def normalise_photo(source,destination):
 
 @lru_cache(maxsize=1)
 def solver():
-    import tetra3
-    return tetra3.Tetra3()
+    # Kept for the probe scripts; loads the preferred restored database.
+    from .star_database import default_solver
+    return default_solver()
 
 
 @lru_cache(maxsize=2)
@@ -132,6 +134,9 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
     from astropy import units as u
     from astropy.coordinates import SkyCoord
     parse_utc(utc);torch.set_num_threads(3);start=time.perf_counter()
+    # The star table is re-propagated to the capture year, so catalogue
+    # verification follows the photograph in time instead of a fixed epoch.
+    epoch_solver=solver_at_epoch(parse_utc(utc).year)
     with read_rgb(photo) as im:rgb=np.asarray(im).copy()
     # Dark 8-bit photographs can have all stellar signal below the network's
     # training range. Stretch intensities only; preserve every pixel coordinate.
@@ -159,10 +164,17 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
     attempts=[]
     best=None
     accepted=0
-    for size,mode in ((s,b) for s in candidate_crop_sizes(w,h,focal_35mm,crop_sizes) for b in ['clean','sensitive','soft']):
+    sizes=candidate_crop_sizes(w,h,focal_35mm,crop_sizes)
+    # EXIF focal lengths can be wrong for clip-on or mis-reported lenses; when
+    # a focal hint exists, plan a late hint-free retry for the largest crops
+    # so one wrong hint cannot end the whole recognition.
+    hint_planned=focal_35mm is not None and 5<float(focal_35mm)<500
+    plan=[(size,mode,True) for size in sizes for mode in ['clean','sensitive','soft']]
+    if hint_planned:plan+=[(size,mode,False) for size in sizes[:3] for mode in ['clean','sensitive']]
+    for size,mode,hint_enabled in plan:
         opened=mode!='sensitive'
         hint={}
-        if focal_35mm is not None and 5<float(focal_35mm)<500:
+        if hint_enabled and focal_35mm is not None and 5<float(focal_35mm)<500:
             sensor_width_35=43.2666153*w/np.hypot(w,h)
             fov=float(np.rad2deg(2*np.arctan(size*sensor_width_35/(2*w*float(focal_35mm)))))
             hint={'fov_estimate':fov,'fov_max_error':max(2,.12*fov)}
@@ -173,26 +185,33 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             crop=gaussian_filter(crop,.8)
         centroids=tetra3.get_centroids_from_image(crop,sigma=3,min_area=4 if opened else 3,max_area=250 if opened else 600,
             max_axis_ratio=2.5 if opened else 4,max_returned=80 if opened else 100,binary_open=opened)
-        if len(centroids) and not _catalogue_only and len(neural):
-            distance,_=cKDTree(neural).query(centroids+[y0,x0]);centroids=centroids[distance<=10]
-        if not _catalogue_only and len(neural)<6:centroids=centroids[:0]
+        neural_support='catalogue_only'
+        if not _catalogue_only:
+            if len(neural):
+                # With sparse neural proposals the photometric candidates are
+                # still allowed near any proposal with a wider radius; the
+                # geometric RANSAC verification stays the gatekeeper.
+                radius=10 if len(neural)>=6 else 14
+                distance,_=cKDTree(neural).query(centroids+[y0,x0]);centroids=centroids[distance<=radius]
+                neural_support='full' if len(neural)>=6 else 'relaxed'
+            else:centroids=centroids[:0]
         attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,
                          'proposal_mode':'strict_catalogue_photometry' if _catalogue_only else 'own_StarNet',
-                         'photometric_sources':len(centroids),
+                         'photometric_sources':len(centroids),'neural_support':neural_support,
                          'neural_supported_photometric_sources':None if _catalogue_only else len(centroids),**hint})
         minimum=10 if _catalogue_only else 6
         if len(centroids)<minimum:continue
         if progress:progress(f'Matching the star catalogue: region {size} × {size}, reference points {len(centroids)}')
         # A cold/loaded CPU can miss a valid first-region solve at the old 3 s
         # deadline. Give that one primary attempt 12 s; keep all other budgets.
-        solve_budget=12000 if len(attempts)==1 and not _catalogue_only else (3000 if hint else 6000)
-        result=solver().solve_from_centroids(centroids,(size,size),pattern_checking_stars=20 if _catalogue_only else 16,
-            match_radius=.004,match_threshold=1e-10 if _catalogue_only else 1e-8,solve_timeout=solve_budget,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
+        solve_budget=12000 if len(attempts)==1 and not _catalogue_only else (4000 if hint else 9000)
+        result=epoch_solver.solve_from_centroids(centroids,(size,size),pattern_checking_stars=20 if _catalogue_only else 16,
+            match_radius=.004 if _catalogue_only else .005,match_threshold=1e-10 if _catalogue_only else 1e-8,solve_timeout=solve_budget,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
         attempts[-1]['solver_budget_ms']=solve_budget
         attempts[-1]['solver_elapsed_ms']=float(result.get('T_solve') or 0.)
         attempts[-1]['matches']=int(result['Matches']) if result.get('Matches') is not None else None
         attempts[-1]['rmse_arcsec']=float(result['RMSE']) if result.get('RMSE') is not None else None
-        if result.get('Matches') is None or result['Matches']<minimum or result['RMSE']>(80 if _catalogue_only else 180):continue
+        if result.get('Matches') is None or result['Matches']<minimum or result['RMSE']>(80 if _catalogue_only else 240):continue
         ids=result.get('matched_catID')
         if ids is None:continue
         ra,dec,used=catalogue_at_time(ids,utc,result['matched_stars'])
@@ -247,9 +266,9 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         return candidate
     if not _catalogue_only:
         try:
-            # Bound fallback latency on unfamiliar cameras; retain the two
-            # largest useful native regions rather than retrying every small crop.
-            fallback_sizes=candidate_crop_sizes(w,h,focal_35mm,crop_sizes)[:2]
+            # Bound fallback latency on unfamiliar cameras; the three largest
+            # useful native regions are retained rather than retrying every crop.
+            fallback_sizes=candidate_crop_sizes(w,h,focal_35mm,crop_sizes)[:3]
             fallback=solve_photo(photo,utc,weights,fallback_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress,_catalogue_only=True)
             fallback['attempts']=attempts+fallback['attempts'];fallback['seconds']=time.perf_counter()-start
             fallback['primary_neural_candidates']=len(neural)
