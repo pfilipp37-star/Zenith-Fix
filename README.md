@@ -21,6 +21,10 @@ The app does not read photo GPS metadata for solving. An independently measured 
 Default star-detector weights: `weights/star_detector_best_step46000_test_2a9c693d.pt`.
 Required catalogues: `data/catalogs/hipparcos_full.tsv` and `dependencies/tetra3/tetra3/data/default_database.npz` (rebuild with `restore_catalogue_db.py`).
 
+## Time-current star database
+
+Recognition now uses a rebuilt pattern database (`dependencies/tetra3/tetra3/data/zenith_database.npz`) with stars to magnitude 8.0, roughly twice as many verification stars as the upstream default, and positions propagated to the current epoch. Build it once with `python build_star_database.py --split` (a few minutes and about 2 GB of RAM; the upstream default database is used until it exists). Independently of that build, the verifier star table is automatically re-propagated to each photograph's capture year, so catalogue positions follow time instead of drifting from a fixed database epoch, and a late hint-free retry plus a relaxed neural-support gate make the "no reliable star-catalogue match" rejection far rarer. See [STAR_DATABASE.md](STAR_DATABASE.md).
+
 Run tests with `python -m pytest`. Read `ZENITH_MODE.md` for the capture protocol and detailed limitations.
 
 ## Complete demo archive and test originals
