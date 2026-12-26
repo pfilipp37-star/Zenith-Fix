@@ -47,9 +47,17 @@ def calibrated_vertical(record,photo_sha256,utc):
             raise ValueError('Android capture requires independent sensor-to-photo calibration')
         up=unit_rows(gravity)
     else:
+        if 'up_sensor' not in record:
+            raise ValueError('A capture-time sensor up vector is required')
         up=np.asarray(record['up_sensor'],float)
     if up.shape!=(3,) or not np.isfinite(up).all() or not .97<=np.linalg.norm(up)<=1.03:
         raise ValueError('Expected a stationary normalized sensor up vector')
+    # A static photo cannot prove that the phone was stationary at exposure.
+    # Require explicit capture-time quality evidence for claimed precision.
+    if record.get('stationary') is not True:
+        raise ValueError('Gravity sample must be marked stationary at capture time')
+    if record.get('axis_alignment_source')!='independent_camera_calibration':
+        raise ValueError('An independently calibrated sensor-to-photo transform is required')
     bounds=[]
     for key in ('orientation_error_deg','utc_error_s','camera_alignment_error_deg'):
         value=record.get(key)
