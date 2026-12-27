@@ -1,6 +1,7 @@
 """Independent capture-time gravity and camera alignment calibration."""
 import numpy as np
 from .navigation import parse_utc,unit_rows
+from .capture_evidence import looks_like_evidence,calibrated_up_from_evidence
 
 def apple_metadata_up(metadata):
     """Nominal rear-camera axes, NOT device-specific optical/IMU calibration.
@@ -29,9 +30,19 @@ def apple_metadata_up(metadata):
 
 def calibrated_vertical(record,photo_sha256,utc):
     """Use a measured up vector, not a live reading taken after exposure.
+
+    Accepts either the full capture-evidence record (schema
+    zenith-fix-capture-evidence/1, analysed sample by sample) or the compact
+    legacy single-vector form. Both require an independently calibrated
+    sensor-to-camera transform and capture-time stationarity evidence.
     Matrix maps sensor coordinates to normalized image right/down/forward.
     Error bounds are optional and must come from independent calibration.
     """
+    if looks_like_evidence(record):
+        gravity=calibrated_up_from_evidence(record,utc=utc,photo_sha256=photo_sha256)
+        return (gravity['up_camera'],
+                (gravity['orientation_error_deg'],gravity['utc_uncertainty_s'],gravity['camera_alignment_error_deg']),
+                gravity)
     if not isinstance(record,dict) or record.get('photo_sha256')!=photo_sha256:
         raise ValueError('Gravity record must identify the original photo by SHA-256')
     if abs((parse_utc(record['utc'])-parse_utc(utc)).total_seconds())>0.5:

@@ -88,6 +88,65 @@ def parse_utc(value):
     return t
 
 
+def axis_consistency_check(up_camera,camera_rays,*,expected_tilt_deg=None,
+                           max_tilt_mismatch_deg=25.0,max_below_horizon_deg=-10.0):
+    """Cross-check a claimed vertical against the photographed star pattern.
+
+    All quantities live in one frame — the camera frame — so no world-model
+    mixing occurs:
+      * the photographed direction is estimated from the matched star rays
+        (their mean direction is the boresight proxy);
+      * the mapped tilt is the angle between the claimed vertical and the
+        camera axis;
+      * an independently recorded tilt (sensor magnitude) may also be compared.
+    A mismatch means the sensor-to-image axis transform is unconfirmed for
+    this capture: the recorded body tilt says one thing while the
+    photographed sky says another. It must never be silently compensated
+    with a global correction; the sky solution stays, the geolocation does not.
+    """
+    up=unit_rows(np.asarray(up_camera,float).reshape(3))
+    rays=unit_rows(camera_rays)
+    if rays.ndim!=2 or rays.shape[1]!=3 or len(rays)==0:raise ValueError('Matched camera rays are required')
+    if not math.isfinite(max_tilt_mismatch_deg) or max_tilt_mismatch_deg<=0:
+        raise ValueError('A positive tilt mismatch limit is required')
+    boresight=unit_rows(np.asarray(rays,float).mean(axis=0))
+    mapped_tilt=float(np.rad2deg(np.arccos(np.clip(float(np.dot(up,[0.,0.,1.])),-1,1))))
+    inferred_tilt=float(np.rad2deg(np.arccos(np.clip(float(np.dot(boresight,up)),-1,1))))
+    report={'inferred_camera_tilt_deg':inferred_tilt,'mapped_tilt_deg':mapped_tilt,
+            'expected_tilt_deg':expected_tilt_deg,'tilt_mismatch_deg':None,
+            'recorded_tilt_mismatch_deg':None,'below_horizon_star_count':0,
+            'minimum_star_elevation_deg':None,'consistent':True,'checks':[]}
+    mismatch=abs(inferred_tilt-mapped_tilt)
+    report['tilt_mismatch_deg']=mismatch
+    report['checks'].append('photographed_direction_vs_mapped_vertical')
+    if mismatch>max_tilt_mismatch_deg:
+        report['consistent']=False
+        report['reason']=(f'The photographed sky points {inferred_tilt:.1f}° from the claimed vertical '
+                          f'while the mapped sensor tilt is {mapped_tilt:.1f}°; the sensor-to-image '
+                          'axis transform is unconfirmed for this capture.')
+    if expected_tilt_deg is not None:
+        expected=float(expected_tilt_deg)
+        if not math.isfinite(expected) or expected<0:raise ValueError('Expected tilt must be a non-negative angle in degrees')
+        recorded_mismatch=abs(inferred_tilt-expected)
+        report['recorded_tilt_mismatch_deg']=recorded_mismatch
+        report['checks'].append('recorded_body_tilt_vs_photographed_axis')
+        if recorded_mismatch>max_tilt_mismatch_deg and report['consistent']:
+            report['consistent']=False
+            report['reason']=(f'Recorded body tilt {expected:.1f}° and the photographed optical axis '
+                              f'pointing {inferred_tilt:.1f}° from vertical disagree by {recorded_mismatch:.1f}°. '
+                              'The sensor-to-image axis transform is unconfirmed for this capture.')
+    elevations=np.rad2deg(np.arcsin(np.clip(rays@up,-1,1)))
+    below=int(np.count_nonzero(elevations<max_below_horizon_deg))
+    report['below_horizon_star_count']=below
+    report['minimum_star_elevation_deg']=float(np.min(elevations)) if len(elevations) else None
+    report['checks'].append('matched_stars_above_horizon')
+    if below:
+        report['consistent']=False
+        report['reason']=(f'{below} matched star(s) lie more than {abs(max_below_horizon_deg):.0f}° '
+                          'below the horizon for the claimed vertical; the axis transform is unconfirmed.')
+    return report
+
+
 def refraction_deg(apparent_elevation_deg,pressure_hpa=1010.0,temperature_c=10.0):
     """Bennett optical refraction for apparent elevation, assuming supplied weather."""
     h=np.clip(np.asarray(apparent_elevation_deg,float),-1.0,90.0)
@@ -219,5 +278,6 @@ def combine_opposed_pointings(first,second,*,max_tilt_difference_deg=3.0,min_azi
                 'Same stationary site and rigid half turn must be independently ensured.',
                 'Half separation is a disagreement statistic, not a measured error that was removed.'],
             'status':'estimate_requires_independent_reference_evaluation'}
+
 
 
