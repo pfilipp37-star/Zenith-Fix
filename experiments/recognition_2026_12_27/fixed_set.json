@@ -1,0 +1,93 @@
+[
+ {
+  "id": "A_sky_autumn",
+  "path": "navigation_runs/3c6dfe0dd5a547538df662d24b4dd21e/original.jpg",
+  "sha256": "dafbdf42cf939ae32562bd8beb7a1264dd35fb12764e262398435bddef126d7f",
+  "kind": "positive",
+  "utc": "2024-11-04T04:26:09.653000+00:00",
+  "focal_35mm": 24.0
+ },
+ {
+  "id": "B_sky_branches",
+  "path": "navigation_runs/bee49fa3c59f41918bd95be020692ffb/original.jpg",
+  "sha256": "d9b20d3d13c03c86688a690ab1bbf03092a28e3a4a806273430fd4486e1818ba",
+  "kind": "positive",
+  "utc": "2024-11-03T02:47:39.636000+00:00",
+  "focal_35mm": 24.0
+ },
+ {
+  "id": "C_trees_house",
+  "path": "web_navigation/calibration_series_images/00_rectified.jpg",
+  "sha256": "b33d7d1539f018fb45008f4bf62fe1c5d725357ab25b6818251c943fc1aada07",
+  "kind": "real",
+  "utc": "2024-11-03T02:38:36.712000+00:00",
+  "focal_35mm": 24.0
+ },
+ {
+  "id": "D_tree_house",
+  "path": "web_navigation/calibration_series_images/08_rectified.jpg",
+  "sha256": "e44ffaeacf65bc75b1e0d4bebe60e7a35048d0deaea1bccec6aa2810fade4cb8",
+  "kind": "real",
+  "utc": "2024-11-03T02:55:54.705000+00:00",
+  "focal_35mm": 24.0
+ },
+ {
+  "id": "E_tele_pleiades",
+  "path": "web_navigation/calibration_series_images/01_zoom.jpg",
+  "sha256": "a86a3d8f464a455c6e740f4dab40bf6ac4c9036587ab530a312a5af5e980e078",
+  "kind": "real",
+  "utc": "2024-11-03T02:39:40.776000+00:00",
+  "focal_35mm": 121.0
+ },
+ {
+  "id": "F_tele_andromeda",
+  "path": "web_navigation/calibration_series_images/05_zoom.jpg",
+  "sha256": "dc3349526f0c0e781de1a9e975a8f66d460bf770eb13a558ac072405a17304bd",
+  "kind": "real",
+  "utc": "2024-11-03T02:50:50.822000+00:00",
+  "focal_35mm": 121.0
+ },
+ {
+  "id": "G_tele_sparse",
+  "path": "web_navigation/calibration_series_images/09_zoom.jpg",
+  "sha256": "11808348622b228649a8a94bb1e64624c6461ea3c28934b16c258d7c444a2fbe",
+  "kind": "real",
+  "utc": "2024-11-03T02:57:02.498000+00:00",
+  "focal_35mm": 121.0
+ },
+ {
+  "id": "H_tele_orion",
+  "path": "web_navigation/calibration_series_images/13_zoom.jpg",
+  "sha256": "cd91dfeb510059776dbb28214bd6d2ecc82835d5b670812ebebc9de511b93ae5",
+  "kind": "real",
+  "utc": "2024-11-04T04:27:10.162000+00:00",
+  "focal_35mm": 121.0
+ },
+ {
+  "id": "N1_mirrored_A",
+  "path": "navigation_runs/3c6dfe0dd5a547538df662d24b4dd21e/original.jpg",
+  "sha256": "dafbdf42cf939ae32562bd8beb7a1264dd35fb12764e262398435bddef126d7f",
+  "kind": "negative",
+  "utc": "2024-11-04T04:26:09.653000+00:00",
+  "focal_35mm": 24.0,
+  "transform": "mirror"
+ },
+ {
+  "id": "N2_mirrored_H",
+  "path": "web_navigation/calibration_series_images/13_zoom.jpg",
+  "sha256": "cd91dfeb510059776dbb28214bd6d2ecc82835d5b670812ebebc9de511b93ae5",
+  "kind": "negative",
+  "utc": "2024-11-04T04:27:10.162000+00:00",
+  "focal_35mm": 121.0,
+  "transform": "mirror"
+ },
+ {
+  "id": "N3_foreground_D",
+  "path": "web_navigation/calibration_series_images/08_rectified.jpg",
+  "sha256": "e44ffaeacf65bc75b1e0d4bebe60e7a35048d0deaea1bccec6aa2810fade4cb8",
+  "kind": "negative",
+  "utc": "2024-11-03T02:55:54.705000+00:00",
+  "focal_35mm": 24.0,
+  "transform": "bottom_half"
+ }
+]

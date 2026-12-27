@@ -166,6 +166,55 @@ def candidate_crop_sizes(width,height,focal_35mm,requested):
     return tuple(dict.fromkeys(min(int(value),width,height) for value in sizes))
 
 
+def solve_off_axis(photo,rgb,neural,solver,utc,weights,focal_35mm,attempts,progress=None):
+    """Sky candidate from off-centre tiles, or None. See zenith.offaxis."""
+    from astropy import units as u
+    from astropy.coordinates import SkyCoord
+    from . import offaxis
+    found=offaxis.search_tiles(rgb,neural,solver,focal_35mm,attempts,progress=progress)
+    if found is None:return None
+    h,w=rgb.shape[:2]
+    ra,dec,used=catalogue_at_time(found['ids'],utc,None)
+    if len(used)<offaxis.MIN_TILE_MATCHES:return None
+    yx=found['yx'][used];hips=[found['ids'][i] for i in used]
+    sky=lambda a,d:unit_rows(SkyCoord(ra=np.asarray(a)*u.deg,dec=np.asarray(d)*u.deg).cartesian.xyz.value.T)
+    xyz=sky(ra,dec)
+    focal=offaxis.focal_from_35mm(w,h,focal_35mm)
+    initial=float(np.rad2deg(2*np.arctan(w/(2*focal))))
+    try:fov,distortion,rays,rotation,error,inliers=offaxis.fit_full_frame(yx,xyz,(h,w),initial)
+    except ValueError:return None
+    # One physical camera must explain nearly all stars of all solved tiles.
+    if len(inliers)<max(offaxis.MIN_TILE_MATCHES,int(np.ceil(.8*len(used)))):return None
+    # Independent evidence: bright catalogue stars that played no part above.
+    catalogue=load_catalogue()
+    bright=catalogue[(catalogue[:,3]<=6.5)&~np.isin(catalogue[:,0].astype(int),hips)]
+    vectors=sky(bright[:,1],bright[:,2])
+    predicted,_=offaxis.predict_pixels(vectors,rotation,(h,w),fov,distortion)
+    check=offaxis.held_out_check(rgb.mean(axis=2),predicted)
+    attempts.append({'proposal_mode':'off_axis_full_frame_check','full_frame_inliers':int(len(inliers)),
+        'full_frame_stars':len(used),'held_out':check})
+    if not check['passed']:return None
+    ra=np.asarray(ra)[inliers].tolist();dec=np.asarray(dec)[inliers].tolist()
+    constellations=SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).get_constellation()
+    matched=[{'hip':int(hips[i]),'ra':ra[j],'dec':dec[j],'x':float(yx[i][1]-.5),'y':float(yx[i][0]-.5),
+        'camera_ray':rays[i].tolist(),'constellation':str(constellations[j])} for j,i in enumerate(inliers)]
+    boresight=rotation@np.array([0.,0.,1.])
+    return {'status':'sky_identified','photo_sha256':hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
+        'weights_sha256':hashlib.sha256(Path(weights).read_bytes()).hexdigest(),'neural_candidates':len(neural),
+        'star_count':len(matched),'stars':matched,'constellations':sorted(set(map(str,constellations))),
+        'camera_rays':rays[inliers].tolist(),'ra_deg':ra,'dec_deg':dec,'utc':utc,
+        'pointing_ra_deg':float(np.rad2deg(np.arctan2(boresight[1],boresight[0]))%360),
+        'pointing_dec_deg':float(np.rad2deg(np.arcsin(boresight[2]))),
+        'rotation_camera_to_icrs':rotation.tolist(),
+        'angular_rms_deg':float(np.sqrt(np.mean(error[inliers]**2))),
+        'plate_rmse_arcsec':max(t['rmse_arcsec'] for t in found['tiles']),
+        'plate_false_match_probability':max(t['false_match_probability'] for t in found['tiles']),
+        'fov_crop_deg':fov,'crop':[0,0,w,h],'distortion':distortion,'gps_used':False,
+        'off_axis':{'tiles':found['tiles'],'held_out':check},
+        'detector':'off_axis_tiles_full_frame_verified',
+        'coordinate_convention':'normalised working photo pixels, x right/y down; rays right/down/forward'}
+
+
 def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350),*,allow_contrast=True,focal_35mm=None,progress=None,_catalogue_only=False,multi_region=False):
     import tetra3,torch
     from astropy import units as u
@@ -216,7 +265,16 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             for x0,y0 in region_offsets(size,w,h,multi_region):
                 if (x0,y0)==((w-size)//2,(h-size)//2):continue
                 for mode in ['clean','sensitive']:plan.append((size,mode,False,False,x0,y0))
+    off_axis_tried=_catalogue_only
     for size,mode,hint_enabled,centred,x0,y0 in plan:
+        # Once the three largest centred crops have failed, look at the rest of
+        # a wide-angle frame before spending time on tiny or hint-free crops.
+        if not off_axis_tried and best is None and (size not in sizes[:3] or not hint_enabled):
+            off_axis_tried=True
+            candidate=solve_off_axis(photo,rgb,neural,epoch_solver,utc,weights,focal_35mm,attempts,progress)
+            if candidate is not None:
+                best=((candidate['star_count'],),candidate);accepted=1
+                break
         opened=mode!='sensitive'
         hint={}
         if hint_enabled and centred and focal_35mm is not None and 5<float(focal_35mm)<500:
