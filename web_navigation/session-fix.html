@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenith Fix — capture-session check</title>
+<style>body{background:#091725;color:#e3edf6;font:18px/1.6 system-ui;max-width:980px;margin:40px auto;padding:24px}a{color:#71dfc6}section{border:1px solid #335366;border-radius:20px;padding:24px;margin:20px 0}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px;border-bottom:1px solid #335366}strong{color:#71dfc6}.warning{color:#ffcf88}code{overflow-wrap:anywhere}</style>
+<a href="/">← Zenith Fix</a><h1>Same-site capture combination</h1>
+<p>Separate geometry experiment. Catalogue recognition and detector weights are unchanged.</p>
+<section><h2>Saved real-photo regression</h2><table><tr><th>iPhone 17 Pro capture</th><th>External position error</th></tr><tr><td>25</td><td>4.70 km</td></tr><tr><td>26</td><td>17.07 km</td></tr><tr><td>30</td><td>48.78 km</td></tr><tr><td><strong>Robust combination — diagnostic only</strong></td><td><strong>4.70 km</strong></td></tr></table><p>The combination is essentially the same as capture 25. It does not improve the best individual result.</p></section>
+<section><h2>What changed</h2><p>A spherical robust estimator limits isolated position outliers. Input checks reject mixed devices, cameras, profiles, duplicate captures and incompatible sessions. Rejected sessions cannot overwrite an existing output.</p><p>No GPS reference is passed to the estimator. External scoring happens after the prediction is saved.</p></section>
+<section class="warning"><h2>Not a validated accuracy claim</h2><p>These are previously inspected saved solutions, not new blind tests. The detector was not rerun. Strict mode refuses this archival series because sensor timing and alignment are unverified. Only the explicit diagnostic path produced this comparison; it is not deployed.</p><p>Shared sensor or optical bias can remain. No confidence radius is claimed, and performance on other phones is not established.</p></section>
+<p>Local commands: <code>python replay_capture_session.py</code> and <code>python -m pytest -q tests/test_session_fix.py</code>.</p>
+</html>

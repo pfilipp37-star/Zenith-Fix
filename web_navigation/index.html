@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
-  <script src="/assets/app.js" defer></script>
+    <script src="/assets/capture-time.js?v=submission-1" defer></script>
+    <script src="/assets/app.js?v=submission-time-1" defer></script>
 </head>
 <body>
   <div class="page-glow" aria-hidden="true"></div>
@@ -68,8 +69,11 @@
         <div class="control-group" id="demoCases" hidden><strong>Try a real photo</strong><p class="helper">Open a saved result, then use Analyze the stars to run it again.</p><div id="demoButtons" class="filebuttons"></div></div>
         <div id="photoBox" class="photo-box" hidden><div class="sky-preview"><img id="photo" alt="Preview of your uploaded night-sky photograph"><svg id="starOverlay" aria-label="Catalogue-matched star positions" hidden></svg></div><p id="dimensions"></p><label id="overlayControl" hidden><input id="toggleStars" type="checkbox" checked> Show catalogue-matched stars</label></div>
         <div class="control-group">
-          <label class="field-label" for="captureTime">CAPTURE DATE & TIME <span>Device local time</span></label>
+          <label class="field-label" for="captureTime">CAPTURE DATE & TIME</label>
           <input id="captureTime" class="time-input" type="datetime-local" step="1">
+          <label class="field-label" for="captureTimeZone">TIME ZONE AT CAPTURE</label>
+          <select id="captureTimeZone" class="time-input" aria-describedby="timeUtcPreview"><option value="">Choose the capture-time zone</option><option value="UTC">UTC</option><option value="DEVICE">This device's time zone — only if the capture used it</option></select>
+          <p id="timeUtcPreview" class="helper" aria-live="polite">Capture UTC is not confirmed.</p>
           <p id="timeHelp" class="helper">We'll read the capture time if available. Confirm that it is correct.</p>
         </div>
         <label class="level-check"><input type="checkbox" id="level"><span>I checked the level: the phone was screen-down with its rear camera facing straight up.</span></label>

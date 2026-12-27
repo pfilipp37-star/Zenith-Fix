@@ -10,12 +10,12 @@ function setStatus(message,busy=false){$('stateBadge').textContent=message;$('st
 function showCoordinates(visible){$('coordinateValues').hidden=!visible;$('locationActions').hidden=!visible}
 function localString(date){const p=x=>String(x).padStart(2,'0');return date.getFullYear()+'-'+p(date.getMonth()+1)+'-'+p(date.getDate())+'T'+p(date.getHours())+':'+p(date.getMinutes())+':'+p(date.getSeconds())}
 function captureUtc(){
-  const local=new Date($('captureTime').value),original=captureOriginalUtc?new Date(captureOriginalUtc):null;
-  if(!Number.isFinite(local.getTime()))throw Error('Provide a valid capture date and time.');
-  return original&&Math.floor(original.getTime()/1000)===Math.floor(local.getTime()/1000)?original.toISOString():local.toISOString();
+  return ZenithCaptureTime.resolve($('captureTime').value,$('captureTimeZone').value,captureOriginalUtc);
 }
 function ready(){
-  const validTime=Number.isFinite(new Date($('captureTime').value).getTime());
+  let validTime=false;
+  try{$('timeUtcPreview').textContent='UTC used for calculation: '+captureUtc();validTime=true}
+  catch(error){$('timeUtcPreview').textContent=error.message}
   $('solve').disabled=!active||!validTime||(!$('gravityRecord').files.length&&(activeTiltInvalid||(!activeArchive&&!activeBounded&&!$('level').checked)));
 }
 function wrap(lon){return ((lon+180)%360+360)%360-180}
@@ -131,7 +131,7 @@ function captureEvidence(meta,utc){
   const invalid=!bounded&&Number.isFinite(meta.zenith_tilt_deg)&&meta.zenith_tilt_deg>5;
   const label=$('level').parentElement.querySelector('span');
   if(label)label.textContent=bounded?'An accelerometer reading shows about '+meta.zenith_tilt_deg.toFixed(1)+'° tilt. The result will remain provisional.':invalid?'Measured tilt exceeds 5°. Retake the photo with the rear camera facing straight up.':'I checked the surface with a level. The phone was screen-down with its rear camera facing straight up.';
-  if(utc)$('timeHelp').textContent='Capture time (UTC): '+utc+'. Displayed above in your device time zone.';
+  if(utc)$('timeHelp').textContent='Saved capture UTC: '+utc+'. Check the date and time before re-analysis.';
 }
 function setJobMetadata(job){
   captureEvidence(job.metadata,job.utc);
@@ -142,14 +142,15 @@ function setJobMetadata(job){
   $('level').checked=false;$('level').disabled=activeArchive||activeBounded||activeTiltInvalid;
   $('photo').src='/api/preview/'+active;$('photoBox').hidden=false;
   $('dimensions').textContent='Original: '+job.metadata.width+' × '+job.metadata.height+' pixels. Full resolution is preserved for analysis.';
-  if(job.utc){$('captureTime').value=localString(new Date(job.utc))}
+  if(job.utc){$('captureTimeZone').value='UTC';$('captureTime').value=ZenithCaptureTime.utcString(job.utc)}
   else if(job.metadata.utc_from_exif){
-    $('captureTime').value=localString(new Date(job.metadata.utc_from_exif));
-    $('timeHelp').textContent='Capture time from EXIF, shown in your device time zone. Please verify it.';
+    $('captureTimeZone').value='UTC';$('captureTime').value=ZenithCaptureTime.utcString(job.metadata.utc_from_exif);
+    $('timeHelp').textContent='Capture time converted from the original EXIF offset to UTC. Please verify it.';
   }else if(job.metadata.datetime_original){
+    $('captureTimeZone').value='';
     $('captureTime').value=job.metadata.datetime_original.replace(/^(\d{4}):(\d{2}):(\d{2}) /,'$1-$2-$3T');
-    $('timeHelp').textContent='EXIF has no time zone. Confirm the local capture time.';
-  }else{$('captureTime').value='';$('timeHelp').textContent='No capture time found. Enter the original local time.'}
+    $('timeHelp').textContent='EXIF has no time zone. Choose the UTC offset used at capture; your current device zone is not assumed.';
+  }else{$('captureTimeZone').value='';$('captureTime').value='';$('timeHelp').textContent='No capture time found. Enter the original time and its UTC offset.'}
   ready();
 }
 async function upload(file){
@@ -174,14 +175,20 @@ $('gravityRecord').addEventListener('change',async()=>{
     if(record.gravity_samples&&record.utc_reference==='exposure_midpoint'){
       const date=new Date(record.utc);
       if(!Number.isFinite(date.getTime())||!/(Z|\+00:00)$/.test(record.utc))throw Error('The paired exposure midpoint must use UTC.');
-      captureOriginalUtc=record.utc;$('captureTime').value=localString(date);
-      $('timeHelp').textContent='Exposure midpoint UTC from the selected sensor record, shown in your device time zone. Timing and motion are checked on analysis; clock accuracy is not established by this import.';
+      captureOriginalUtc=record.utc;$('captureTimeZone').value='UTC';$('captureTime').value=ZenithCaptureTime.utcString(date);
+      $('timeHelp').textContent='Exposure midpoint UTC from the selected sensor record. Timing and motion are checked on analysis; clock accuracy is not established by this import.';
       show('Sensor record loaded. Exposure timing and motion will be checked before processing.');
     }
   }catch(error){$('gravityRecord').value='';show(error.message,true)}
   ready();
 });
 $('captureTime').addEventListener('input',ready);
+$('captureTimeZone').addEventListener('change',ready);
+for(let minutes=-720;minutes<=840;minutes+=15){
+  if(minutes===0)continue;
+  const sign=minutes<0?'-':'+',n=Math.abs(minutes),value=sign+String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  const option=document.createElement('option');option.value=value;option.textContent='UTC'+value;$('captureTimeZone').appendChild(option);
+}
 $('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('dragover')});
 $('drop').addEventListener('dragleave',()=>{$('drop').classList.remove('dragover')});
 $('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('dragover');upload(e.dataTransfer.files[0])});
