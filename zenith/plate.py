@@ -102,6 +102,43 @@ def camera_rays(centroids,size,fov_deg,distortion=0):
     return unit_rows(np.column_stack(((yx[:,1]-w/2)/f,(yx[:,0]-h/2)/f,np.ones(len(yx)))))
 
 
+def camera_rays_global(yx_global,image_size,focal_px,distortion_global=0):
+    """Rays from full-image pixel coordinates about the true optical centre.
+
+    The centre of an off-centre crop is NOT the optical axis. Patterns may be
+    solved on the crop, but the rays used for attitude fitting must be built
+    from full-image coordinates around the image centre.
+
+    Distortion follows the tetra3 convention (normalised to vanish at
+    width/2), which is tied to the image width it was fitted on: a coefficient
+    from a smaller crop cannot be transferred to the full frame. Off-centre
+    regions therefore deliberately run without distortion and must survive
+    the geometric RANSAC on their own.
+    """
+    from tetra3.tetra3 import _undistort_centroids
+    yx=np.asarray(yx_global,float)
+    if distortion_global:
+        yx=_undistort_centroids(yx,image_size,float(distortion_global))
+    h,w=image_size
+    return unit_rows(np.column_stack(((yx[:,1]-w/2)/focal_px,(yx[:,0]-h/2)/focal_px,np.ones(len(yx)))))
+
+
+def region_offsets(size,w,h,multi_region):
+    """Search regions for one crop size: centre first, then corners when asked.
+
+    Centre-only is the proven mainline behaviour. Corner regions are an
+    explicitly experimental search for frames whose sky sits at the side of
+    the photograph; they stay opt-in until they recover real failed frames.
+    """
+    size=min(int(size),w,h)
+    centre=((w-size)//2,(h-size)//2)
+    regions=[centre]
+    if multi_region:
+        for corner in ((0,0),(w-size,0),(0,h-size),(w-size,h-size)):
+            if corner!=centre and corner[0]>=0 and corner[1]>=0:regions.append(corner)
+    return regions
+
+
 def catalogue_at_time(hips,utc,fallback):
     from astropy import units as u
     from astropy.coordinates import SkyCoord
@@ -129,7 +166,7 @@ def candidate_crop_sizes(width,height,focal_35mm,requested):
     return tuple(dict.fromkeys(min(int(value),width,height) for value in sizes))
 
 
-def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350),*,allow_contrast=True,focal_35mm=None,progress=None,_catalogue_only=False,_crop_centre=None,_robust_photometry=False):
+def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350),*,allow_contrast=True,focal_35mm=None,progress=None,_catalogue_only=False,multi_region=False):
     import tetra3,torch
     from astropy import units as u
     from astropy.coordinates import SkyCoord
@@ -147,7 +184,7 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         with tempfile.TemporaryDirectory(prefix='zenith_photometry_') as folder:
             adjusted=Path(folder)/'contrast.png'
             Image.fromarray(scientific_scale(rgb)).save(adjusted)
-            result=solve_photo(adjusted,utc,weights,crop_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress,_catalogue_only=_catalogue_only,_crop_centre=_crop_centre,_robust_photometry=_robust_photometry)
+            result=solve_photo(adjusted,utc,weights,crop_sizes,allow_contrast=False,focal_35mm=focal_35mm,progress=progress,_catalogue_only=_catalogue_only)
         result.update(photo_sha256=hashlib.sha256(Path(photo).read_bytes()).hexdigest(),
             preprocessing={'method':'linear_percentile_1_99.9','low':float(lo),'high':float(hi),
                            'resized':False,'original_changed':False})
@@ -169,28 +206,30 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
     # a focal hint exists, plan a late hint-free retry for the largest crops
     # so one wrong hint cannot end the whole recognition.
     hint_planned=focal_35mm is not None and 5<float(focal_35mm)<500
-    plan=[(size,mode,True) for size in sizes for mode in ['clean','sensitive','soft']]
-    if hint_planned:plan+=[(size,mode,False) for size in sizes[:3] for mode in ['clean','sensitive']]
-    for size,mode,hint_enabled in plan:
+    # Exact mainline order: centred regions, hint-enabled first, then the
+    # planned late hint-free retries for the three largest crops.
+    plan=[(size,mode,True,True,(w-size)//2,(h-size)//2) for size in sizes for mode in ['clean','sensitive','soft']]
+    if hint_planned:plan+=[(size,mode,False,True,(w-size)//2,(h-size)//2) for size in sizes[:3] for mode in ['clean','sensitive']]
+    if multi_region:
+        # Experimental off-centre regions, appended after the proven order.
+        for size in sizes:
+            for x0,y0 in region_offsets(size,w,h,multi_region):
+                if (x0,y0)==((w-size)//2,(h-size)//2):continue
+                for mode in ['clean','sensitive']:plan.append((size,mode,False,False,x0,y0))
+    for size,mode,hint_enabled,centred,x0,y0 in plan:
         opened=mode!='sensitive'
         hint={}
-        if hint_enabled and focal_35mm is not None and 5<float(focal_35mm)<500:
+        if hint_enabled and centred and focal_35mm is not None and 5<float(focal_35mm)<500:
             sensor_width_35=43.2666153*w/np.hypot(w,h)
             fov=float(np.rad2deg(2*np.arctan(size*sensor_width_35/(2*w*float(focal_35mm)))))
             hint={'fov_estimate':fov,'fov_max_error':max(2,.12*fov)}
             if fov>34:continue
-        x0,y0=(w-size)//2,(h-size)//2
-        if _crop_centre is not None:
-            centre=np.asarray(_crop_centre,float)
-            if centre.shape!=(2,) or not np.isfinite(centre).all() or np.any((centre<0)|(centre>1)):raise ValueError('Invalid native crop centre')
-            x0=int(np.clip(round(centre[0]*w-size/2),0,w-size));y0=int(np.clip(round(centre[1]*h-size/2),0,h-size))
         crop=rgb[y0:y0+size,x0:x0+size].mean(axis=2)
         if mode=='soft':
             from scipy.ndimage import gaussian_filter
             crop=gaussian_filter(crop,.8)
         centroids=tetra3.get_centroids_from_image(crop,sigma=3,min_area=4 if opened else 3,max_area=250 if opened else 600,
-            max_axis_ratio=2.5 if opened else 4,max_returned=80 if opened else 100,binary_open=opened,
-            sigma_mode='global_median_abs' if _robust_photometry else 'global_root_square')
+            max_axis_ratio=2.5 if opened else 4,max_returned=80 if opened else 100,binary_open=opened)
         neural_support='catalogue_only'
         if not _catalogue_only:
             if len(neural):
@@ -201,23 +240,17 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
                 distance,_=cKDTree(neural).query(centroids+[y0,x0]);centroids=centroids[distance<=radius]
                 neural_support='full' if len(neural)>=6 else 'relaxed'
             else:centroids=centroids[:0]
-        attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,
+        attempts.append({'size':size,'noise_opening':opened,'centroid_mode':mode,'region':[int(x0),int(y0)],
+                         'region_centred':bool(centred),
                          'proposal_mode':'strict_catalogue_photometry' if _catalogue_only else 'own_StarNet',
                          'photometric_sources':len(centroids),'neural_support':neural_support,
                          'neural_supported_photometric_sources':None if _catalogue_only else len(centroids),**hint})
-        projection_context=None
-        if _crop_centre is not None:
-            from .crop_projection import tangent_centroids
-            centroids,projection_context=tangent_centroids(centroids,origin=(x0,y0),size=size,
-                image_size=(w,h),focal_35mm=focal_35mm)
-            virtual_fov=float(np.rad2deg(2*np.arctan(size/(2*projection_context['virtual_focal']))))
-            hint={'fov_estimate':virtual_fov,'fov_max_error':max(2,.2*virtual_fov)}
         minimum=10 if _catalogue_only else 6
         if len(centroids)<minimum:continue
         if progress:progress(f'Matching the star catalogue: region {size} × {size}, reference points {len(centroids)}')
         # A cold/loaded CPU can miss a valid first-region solve at the old 3 s
         # deadline. Give that one primary attempt 12 s; keep all other budgets.
-        solve_budget=12000 if len(attempts)==1 and (not _catalogue_only or _crop_centre is not None) else (4000 if hint else 9000)
+        solve_budget=12000 if len(attempts)==1 and not _catalogue_only else (4000 if hint else 9000)
         result=epoch_solver.solve_from_centroids(centroids,(size,size),pattern_checking_stars=20 if _catalogue_only else 16,
             match_radius=.004,match_threshold=1e-10 if _catalogue_only else 1e-8,solve_timeout=solve_budget,distortion=(-.08,.08) if hint else (-.12,.12),return_matches=True,**hint)
         attempts[-1]['solver_budget_ms']=solve_budget
@@ -230,7 +263,17 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         ra,dec,used=catalogue_at_time(ids,utc,result['matched_stars'])
         if len(ra)<minimum:continue
         if _catalogue_only and np.any(np.ptp(np.asarray(result['matched_centroids'])[used],axis=0)<size*.35):continue
-        rays=camera_rays(np.asarray(result['matched_centroids'])[used],(size,size),result['FOV'],result['distortion'])
+        matched_centroids=np.asarray(result['matched_centroids'])[used]
+        if centred:
+            rays=camera_rays(matched_centroids,(size,size),result['FOV'],result['distortion'])
+        else:
+            # Off-centre region: rays come from full-image coordinates about
+            # the optical centre. The crop's distortion coefficient cannot be
+            # transferred to the full frame (tetra3 normalises it to the crop
+            # width), so off-centre hypotheses run distortion-free and must
+            # survive the geometric RANSAC on their own.
+            focal=(size/2)/np.tan(np.deg2rad(result['FOV'])/2)
+            rays=camera_rays_global(matched_centroids+np.array([y0,x0],float),(h,w),focal,0)
         xyz=unit_rows(SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).cartesian.xyz.value.T)
         try:
             rotation,error,inliers=robust_rotation(rays,xyz,threshold_deg=.08 if _catalogue_only else .12,min_inliers=minimum)
@@ -240,13 +283,9 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         ra=np.asarray(ra)[inliers].tolist();dec=np.asarray(dec)[inliers].tolist()
         used=np.asarray(used)[inliers].tolist()
         constellations=SkyCoord(ra=np.array(ra)*u.deg,dec=np.array(dec)*u.deg).get_constellation()
-        native_matched=None
-        if projection_context is not None:
-            from .crop_projection import native_centroids
-            native_matched=native_centroids(result['matched_centroids'],projection_context)-[y0,x0]
         matched=[]
         for j,i in enumerate(used):
-            y,x=(native_matched[i] if native_matched is not None else result['matched_centroids'][i])
+            y,x=result['matched_centroids'][i]
             matched.append({'hip':int(ids[i]),'ra':ra[j],'dec':dec[j],'x':float(x+x0-.5),'y':float(y+y0-.5),
                 'camera_ray':rays[j].tolist(),'constellation':str(constellations[j])})
         boresight=rotation@np.array([0.,0.,1.])
@@ -263,8 +302,6 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
             'seconds':time.perf_counter()-start,'gps_used':False,'attempts':attempts,
             'detector':'strict_catalogue_verified_photometric_fallback' if _catalogue_only else 'own_StarNet_proposals_with_photometric_centroid_refinement',
             'coordinate_convention':'normalised working photo pixels, x right/y down; rays right/down/forward'}
-        if projection_context is not None:
-            candidate.update(virtual_crop_camera=True,native_focal_estimate_px=projection_context['native_focal'])
         score=(len(matched),-candidate['angular_rms_deg'],-candidate['plate_false_match_probability'])
         if best is None or score>best[0]:best=(score,candidate)
         accepted+=1
@@ -276,7 +313,7 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         # whenever the fit is underconstrained or cannot be evaluated.
         try:
             from .optical_refinement import refine_plate
-            candidate=refine_plate(candidate) if _crop_centre is None else candidate
+            candidate=refine_plate(candidate)
         except (ValueError,TypeError,np.linalg.LinAlgError) as exc:
             candidate['optical_refinement']={'accepted':False,'reason':type(exc).__name__}
         candidate['attempts']=attempts
@@ -295,4 +332,3 @@ def solve_photo(photo,utc,weights=None,crop_sizes=(1400,1024,900,700,500,400,350
         except PlateSolveError as error:
             attempts.extend(error.attempts)
     raise PlateSolveError('Several recognition strategies were attempted, but no reliable star-catalogue match was found. The photo was saved; try another with more visible sky.',attempts)
-
