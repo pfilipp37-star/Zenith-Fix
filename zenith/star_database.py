@@ -128,4 +128,3 @@ def default_solver():
     import tetra3
 
     return tetra3.Tetra3(load_database=str(restore_parts()))
-
