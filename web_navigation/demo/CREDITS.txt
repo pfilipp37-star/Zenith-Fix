@@ -1,0 +1,7 @@
+Zenith Fix English demo. Animation of recorded results, not a live screen recording.
+Photo: John Velasco / Future; original source and evaluation provenance retained in project manifests.
+Map: Natural Earth public-domain boundaries.
+Voice: generated with Sound, English catalogue voice; no music.
+Training graph: actual saved replay_v9_shape metrics.jsonl; not a new training run.
+Star markers: 408 saved catalogue-verified positions on the original phone frame.
+Location: saved GPS-free solution. Conditional radius is not validated geographic accuracy.

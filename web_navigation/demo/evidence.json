@@ -1,0 +1,18 @@
+{
+  "video_sha256": "851d699a4e6994620ca8b82ec25c65fd102ccbe397b7100ac64050369b96af0b",
+  "working_photo_sha256": "88b5d11b079bda647d0a5401e9f1639081f28011647f6b5149f909a0e4997dad",
+  "training_log_sha256": "91bae495f3c8a6dcecb0e9b476e1169bb7a871a2ff11bf97265a77cfb7f454b9",
+  "verified_stars": 408,
+  "duration_seconds": 88,
+  "live_recording": false,
+  "synthetic_stars": false,
+  "music": false,
+  "technical_validation": {
+    "duration_seconds": 88.0,
+    "width": 1280,
+    "height": 720,
+    "audio_sample_rate": "48000",
+    "full_decode_passed": true,
+    "audio_listening_verified": false
+  }
+}

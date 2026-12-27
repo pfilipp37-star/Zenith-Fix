@@ -1,0 +1,6 @@
+[
+  "We built Zenith Fix to explore a simple question: can a phone find its place by looking at the stars? At its heart is our own star detector, built and trained in PyTorch from scratch, rather than a pretrained vision model.",
+  "Training uses real photographs of the night sky. Full resolution images are processed as overlapping tiles, with mixed precision on an NVIDIA GPU. Labelled stars and reviewed background guide learning. Unknown pixels are ignored. These curves come from our saved training logs.",
+  "Now follow a real phone photograph into the pipeline. Our detector proposes star locations. Astronomical catalogue matching checks the pattern and rejects unsupported points. The markers you see come from saved, verified matches on this photograph, not decorative stars.",
+  "With capture time and camera orientation, astronomy produces a preliminary position without using GPS. The map shows the estimate and its conditional uncertainty. Camera calibration remains the main limitation: this example is still about nineteen kilometres from its reference. Zenith Fix makes that uncertainty visible."
+]
