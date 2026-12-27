@@ -5,9 +5,11 @@ from datetime import datetime,timezone
 from pathlib import Path
 from flask import Flask,request,jsonify,send_file,send_from_directory
 from PIL import Image
-from zenith.plate import normalise_photo,solve_photo
-from zenith.navigation import solve_from_gravity,parse_utc
+from zenith.plate import normalise_photo,solve_photo,PlateSolveError
+from zenith.navigation import solve_from_gravity,parse_utc,axis_consistency_check
 from zenith.calibration import calibrated_vertical,apple_metadata_up
+from zenith.uncertainty import error_budget
+from zenith import provenance
 
 ROOT=Path(__file__).resolve().parent
 WEB=ROOT/'web_navigation';RUNS=ROOT/'navigation_runs';RUNS.mkdir(exist_ok=True)
@@ -44,6 +46,33 @@ def store(job):
     finally:temporary.unlink(missing_ok=True)
 
 
+def failure_advice(error):
+    """Concrete next actions for a rejected recognition, from the attempt log."""
+    attempts=getattr(error,'attempts',[]) or []
+    sources=max([a.get('photometric_sources') or 0 for a in attempts],default=0)
+    advice=[]
+    if sources<6:
+        advice.append('Include a larger patch of open sky; the photo gave too few star candidates.')
+    else:
+        advice.append('Check the capture time (UTC) — a wrong time moves every star.')
+        advice.append('Try the main rear camera at 1x zoom; clip-on or zoom lenses need their own recognition settings.')
+    advice.append('Keep the phone still on a stable surface during the shot.')
+    advice.append('Avoid heavy clouds, glare and foreground objects covering the sky.')
+    return advice
+
+
+def write_manifest(job,*,phase,status,plate=None,solution=None,reference_position=None,failure_reason=None,calibration=None):
+    try:
+        manifest=provenance.build_manifest(photo_sha256=job['photo_sha256'],utc=job.get('utc'),
+            weights_path=plate.get('weights_path') if plate else None,phase=phase,status=status,
+            orientation_source=(solution or {}).get('orientation_source') or (job.get('metadata') or {}).get('vertical_evidence_kind'),
+            calibration=calibration,plate=plate,solution=solution,reference_position=reference_position,
+            failure_reason=failure_reason,photo_file=next((RUNS/job['id']).glob('original.*'),None).name if (RUNS/job['id']).exists() else None)
+        provenance.write_run_manifest(RUNS/job['id'],manifest)
+    except Exception:
+        (RUNS/job['id']/'manifest_error.log').write_text(traceback.format_exc(),encoding='utf-8')
+
+
 def run_solve(ident,utc,confirmed,gravity_record=None):
     job=jobs[ident];folder=RUNS/ident
     try:
@@ -63,15 +92,20 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
                 plate['full_field_refinement']={'status':'not_accepted','reason':'Refinement failed; verified seed preserved','gps_used':False}
         (folder/'sky_solution.json').write_text(json.dumps(plate,ensure_ascii=False,indent=2),encoding='utf-8')
         if known_allsky(job['photo_sha256']):
-            job.update(status='sky_only',message='Stars identified. This archival all-sky image has no independently measured phone orientation. No Earth location is calculated.',result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
-            store(job);return
+            job.update(status='sky_only',stage='sky_identified_direction_insufficient',
+                message='Stars identified. This archival all-sky image has no independently measured phone orientation. No Earth location is calculated.',
+                result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None,'stage':'sky_identified_direction_insufficient'})
+            store(job);write_manifest(job,phase='geolocation',status='sky_only',plate=plate,
+                failure_reason='Archival all-sky image without measured phone orientation');return
         tilt=job['metadata'].get('zenith_tilt_deg')
         measured_level=(isinstance(tilt,(int,float)) and math.isfinite(tilt) and 0<=tilt<=5) or apple_metadata_up(job['metadata']) is not None
         # The user may independently check a level surface and place the phone
         # screen-down, rear camera facing the zenith. Never override a measured
         # tilt >5 degrees with a checkbox.
         manually_levelled=(confirmed is True and tilt is None)
-        calibrated=calibrated_vertical(gravity_record,job['photo_sha256'],utc) if gravity_record is not None else None
+        calibrated=None
+        if gravity_record is not None:
+            calibrated=calibrated_vertical(gravity_record,job['photo_sha256'],utc)
         if not (calibrated or measured_level or manually_levelled):
             job.pop('result',None)
             reason=('Measured tilt is too large for camera-up navigation. '
@@ -79,13 +113,23 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
                     if tilt is not None else
                     'Stars identified, but camera-up orientation is not confirmed. '
                     'Check the level surface and confirm the camera direction.')
-            job.update(status='sky_only',message=reason,
-                result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None})
-            store(job);return
+            job.update(status='sky_only',stage='sky_identified_direction_insufficient',message=reason,
+                result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None,'stage':'sky_identified_direction_insufficient',
+                        'advice':['Place the phone on a checked level surface, screen-down, rear camera facing straight up.',
+                                  'Record accelerometer gravity during the exposure and attach the capture-evidence JSON.']})
+            store(job);write_manifest(job,phase='geolocation',status='sky_only',plate=plate,
+                failure_reason='No independent camera-up orientation evidence');return
         job.update(message='Calculating a preliminary position from the stars and capture time');store(job)
-        up_camera=[0,0,1]
+        up_camera=[0,0,1];calibration_summary=None
         if calibrated:
-            up_camera,(level_error,utc_error,alignment_error)=calibrated
+            if len(calibrated)==3:
+                up_camera,(level_error,utc_error,alignment_error),quality=calibrated
+                calibration_summary={'kind':'capture_evidence_samples','measured_orientation_error_deg':quality.get('measured_orientation_error_deg'),
+                    'direction_spread_deg':quality.get('direction_spread_deg'),'samples_used':quality.get('samples_used'),
+                    'stationarity_basis':quality.get('stationarity_basis')}
+            else:
+                up_camera,(level_error,utc_error,alignment_error)=calibrated
+                calibration_summary={'kind':'single_vector_record'}
             source='accelerometer_capture'
             uncertainty='supplied_calibration_bounds_not_independently_verified'
             evidence='Capture-time sensor up vector transformed using supplied camera alignment calibration.'
@@ -112,6 +156,26 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             alignment_error=None
             uncertainty='manual_level_uncertainty_not_measured'
             evidence='User checked a level surface and confirmed screen-down, rear camera facing the sky. No measured tilt or calibrated angular uncertainty.'
+        # A claimed vertical must agree with the photographed star pattern.
+        # The check stays entirely in the camera frame: the photographed
+        # direction (mean matched-star ray) versus the mapped sensor vertical,
+        # plus the recorded body tilt when one exists. Disagreement means the
+        # axis transform is unconfirmed (no global compensation is allowed).
+        expected_tilt=None
+        if source in {'approximate_zenith_bounded_by_accelerometer','apple_documented_nominal_axes'} and isinstance(tilt,(int,float)):expected_tilt=float(tilt)
+        axis_check=axis_consistency_check(up_camera,plate['camera_rays'],
+            expected_tilt_deg=expected_tilt)
+        if not axis_check['consistent']:
+            job.update(status='sky_only',stage='sky_identified_direction_insufficient',
+                message='Stars identified, but '+axis_check['reason'].lower()+' The identified sky is saved; no location is given.',
+                result={'plate':plate,'star_count':plate['star_count'],'gps_used':False,'location':None,
+                        'stage':'sky_identified_direction_insufficient','axis_check':axis_check,
+                        'advice':['Retake the photo with the phone flat and stationary.',
+                                  'Verify the photo orientation (portrait/landscape) and the sensor record belong to the same shot.',
+                                  'Calibrate the sensor-to-camera axis mapping for this physical phone.']})
+            store(job);write_manifest(job,phase='geolocation',status='sky_only',plate=plate,
+                failure_reason='Axis transform unconfirmed: '+axis_check.get('reason',''),
+                calibration=calibration_summary);return
         solution=solve_from_gravity(plate['camera_rays'],plate['ra_deg'],plate['dec_deg'],utc,up_camera,
             orientation_source=source,orientation_error_deg=level_error,utc_error_s=utc_error,
             camera_alignment_error_deg=alignment_error,uncertainty_source=uncertainty,pressure_hpa=1010.0,temperature_c=10.0)
@@ -119,12 +183,24 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
         if 'centre_model_axis_difference_deg' in optics:
             solution['optics_model_axis_spread_deg']=optics['centre_model_axis_difference_deg']
             solution['optics_model_spread_km']=111.2*optics['centre_model_axis_difference_deg']
-            solution['limitations'].append(
+            solution.setdefault('limitations',[]).append(
                 'Lens-model disagreement is a sensitivity diagnostic, not a validated error bound.')
-        solution['limitations'].append(
+        solution.setdefault('limitations',[]).append(
             'Atmospheric correction assumes 1010 hPa and 10 C; weather was not measured.')
         angular_bound=(level_error+alignment_error+3*solution['angular_rms_deg']
                        if level_error is not None and alignment_error is not None else None)
+        # Error budget from measured components only. Missing components are
+        # listed; the radius is withheld unless everything required was measured.
+        gravity_spread=None
+        if calibrated and len(calibrated)==3:gravity_spread=calibrated[2].get('direction_spread_deg')
+        solution['error_budget']=error_budget(latitude_deg=solution['latitude'],
+            vertical_direction_deg=level_error,camera_alignment_deg=alignment_error,
+            angular_rms_deg=solution['angular_rms_deg'],capture_time_s=utc_error,
+            optics_axis_spread_deg=optics.get('centre_model_axis_difference_deg'),
+            gravity_direction_spread_deg=gravity_spread)
+        measured_budget=(solution['error_budget'].get('total_radius_m') is not None)
+        solution['result_stage']='located_measured_uncertainty' if measured_budget else 'preliminary_location'
+        solution['stage']=solution['result_stage']
         solution.update(photo_sha256=job['photo_sha256'],plate=plate,
             level_evidence=evidence,measured_body_tilt_deg=tilt,
             manual_level_confirmed=manually_levelled,
@@ -150,12 +226,26 @@ def run_solve(ident,utc,confirmed,gravity_record=None):
             solution['missing_calibration']='Capture-time sensor-to-image alignment, including image rotation and optical-axis alignment'
             solution['limitations'].append('Measured tilt has not been directionally corrected. Sensor-to-image alignment is missing.')
             (folder/'solution.json').write_text(json.dumps(solution,ensure_ascii=False,indent=2),encoding='utf-8')
-        job.update(status='done',message='Nominal sensor-axis tilt correction applied. Device calibration remains unverified.' if source=='apple_documented_nominal_axes' else 'Preliminary location estimate ready',result=solution);store(job)
+        job.update(status='done',stage=solution['result_stage'],
+            message=('Location with a measured uncertainty budget. Device calibration remains unverified.'
+                     if measured_budget else
+                     ('Nominal sensor-axis tilt correction applied. Device calibration remains unverified.'
+                      if source=='apple_documented_nominal_axes' else 'Preliminary location estimate ready')),
+            result=solution);store(job)
+        write_manifest(job,phase='geolocation',status='done',plate=plate,solution=solution,calibration=calibration_summary)
     except Exception as error:
         (folder/'error.log').write_text(traceback.format_exc(),encoding='utf-8')
         if hasattr(error,'attempts'):
             (folder/'diagnostics.json').write_text(json.dumps(error.attempts,indent=2),encoding='utf-8')
-        job.update(status='retry',message=str(error)[:1200]);store(job)
+        stage='stars_not_recognized' if isinstance(error,PlateSolveError) else 'processing_error'
+        job.update(status='retry',stage=stage,message=str(error)[:1200],
+            advice=failure_advice(error) if isinstance(error,PlateSolveError) else
+                   ['Check that the file is an original HEIC, JPEG or PNG photo.',
+                    'Confirm the capture time is set in UTC.'])
+        store(job)
+        write_manifest(job,phase='sky_identification',status='failed',
+            failure_reason=str(error)[:500],
+            plate={'attempts':getattr(error,'attempts',[]),'weights_path':None})
 
 
 @app.get('/')

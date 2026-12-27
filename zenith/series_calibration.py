@@ -3,6 +3,7 @@
 No reference latitude/longitude is accepted. The common local vertical is an
 unknown shared by all observations. Requires diverse camera pointings.
 """
+import math
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
@@ -13,6 +14,81 @@ class CalibrationQualityError(ValueError):
     def __init__(self,message,diagnostics):
         super().__init__(message)
         self.diagnostics=diagnostics
+
+
+def _correction_angle_deg(a,b):
+    # Angle between two rotation matrices via the Frobenius inner product.
+    cosine=(np.vdot(np.asarray(a,float),np.asarray(b,float))-1.0)/2.0
+    return float(np.rad2deg(np.arccos(np.clip(cosine,-1.0,1.0))))
+
+
+def fit_alignment_robust(attitudes_camera_to_itrs,up_camera_nominal,*,max_excluded_fraction=0.2,
+                          loo_max_correction_shift_deg=.1,max_series_rms_deg=.1):
+    """Robust series fit with automatic rejection and honest reporting.
+
+    Order of attempts, most trusted first:
+      1. the complete series;
+      2. single-frame exclusions;
+      3. pairs of exclusions — never more than max_excluded_fraction of the
+         series, and never below six retained pointings.
+
+    Every accepted fit must additionally survive leave-one-out refitting:
+    removing any single retained frame may not shift the estimated sensor
+    alignment by more than loo_max_correction_shift_deg. Thresholds are never
+    relaxed to obtain a "calibration successful" label; a series that cannot
+    pass is reported as rejected with its diagnostics.
+    """
+    attitudes=np.asarray(attitudes_camera_to_itrs,float)
+    up=unit_rows(up_camera_nominal)
+    n=len(up)
+    if not np.isfinite(max_excluded_fraction) or not 0<=max_excluded_fraction<.5:
+        raise ValueError('An exclusion budget below 50% of the series is required')
+    if not np.isfinite(loo_max_correction_shift_deg) or loo_max_correction_shift_deg<=0:
+        raise ValueError('A positive leave-one-out stability limit is required')
+    cap=int(np.floor(max_excluded_fraction*n))
+    from itertools import combinations
+    candidate_sets=[()]
+    for size in (1,2):
+        if size<=cap:candidate_sets.extend(combinations(range(n),size))
+    history=[];last_diagnostics=None
+    for excluded in candidate_sets:
+        keep=np.array([i for i in range(n) if i not in excluded],int)
+        if len(keep)<6:break
+        try:
+            report=fit_alignment(attitudes[keep],up[keep],max_series_rms_deg=max_series_rms_deg)
+        except (ValueError,CalibrationQualityError) as error:
+            history.append({'excluded':list(excluded),'outcome':'rejected','reason':str(error)[:160]})
+            if isinstance(error,CalibrationQualityError):last_diagnostics=error.diagnostics
+            continue
+        # Leave-one-out stability inside the retained series.
+        shifts=[]
+        for j in keep:
+            sub=keep[keep!=j]
+            if len(sub)<6:break
+            try:loo=fit_alignment(attitudes[sub],up[sub],max_series_rms_deg=max_series_rms_deg)
+            except (ValueError,CalibrationQualityError):
+                shifts.append(math.inf);continue
+            shifts.append(_correction_angle_deg(
+                np.asarray(loo['nominal_camera_to_calibrated_camera']),
+                np.asarray(report['nominal_camera_to_calibrated_camera'])))
+        worst=max(shifts) if shifts else math.inf
+        history.append({'excluded':list(excluded),'outcome':'fitted','loo_max_correction_shift_deg':None if not math.isfinite(worst) else worst})
+        if not math.isfinite(worst) or worst>loo_max_correction_shift_deg:continue
+        report.update(excluded_frames=[int(i) for i in excluded],excluded_count=len(excluded),
+            exclusion_fraction=len(excluded)/n,exclusion_cap=cap,
+            loo_max_correction_shift_deg=float(worst),loo_refits=len(shifts),
+            status='accepted_full_series' if not excluded else 'accepted_with_exclusions',
+            attempts_history=history,gps_used=False,
+            stability_basis='leave_one_frame_out_refit',
+            assumptions=report['assumptions']+['Excluded frames are reported, never hidden'])
+        return report
+    diagnostics=last_diagnostics or {'max_series_rms_deg':float(max_series_rms_deg),'pointings':n,'gps_used':False}
+    diagnostics.update(status='rejected_robust_checks',exclusion_cap=cap,attempts_history=history,
+        loo_max_correction_shift_deg=float(loo_max_correction_shift_deg))
+    raise CalibrationQualityError(
+        f'No subset within the exclusion budget ({cap} of {n} frames) produced a stable calibration; '
+        'inspect mixed zoom, stabilization and sensor timing, or collect a more diverse series',
+        diagnostics)
 
 
 def fit_alignment(attitudes_camera_to_itrs,up_camera_nominal,*,max_series_rms_deg=.1):
