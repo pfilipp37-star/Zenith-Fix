@@ -9,10 +9,11 @@
   <script>if(location.protocol==='file:')location.replace('http://127.0.0.1:8765/');</script>
   <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/assets/style.css">
-    <link rel="stylesheet" href="/assets/minimal.css?v=1">
+    <link rel="stylesheet" href="/assets/minimal.css?v=2">
   <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
     <script src="/assets/capture-time.js?v=submission-1" defer></script>
-    <script src="/assets/app.js?v=submission-time-1" defer></script>
+    <script src="/assets/capture-editor.js?v=1" defer></script>
+    <script src="/assets/app.js?v=submission-time-2" defer></script>
     <script src="/assets/minimal.js?v=1" defer></script>
 </head>
 <body>
@@ -71,8 +72,25 @@
         <div class="control-group" id="demoCases" hidden><strong>Try a real photo</strong><p class="helper">Open a saved result, then use Analyze the stars to run it again.</p><div id="demoButtons" class="filebuttons"></div></div>
         <div id="photoBox" class="photo-box" hidden><div class="sky-preview"><img id="photo" alt="Preview of your uploaded night-sky photograph"><svg id="starOverlay" aria-label="Catalogue-matched star positions" hidden></svg></div><p id="dimensions"></p><label id="overlayControl" hidden><input id="toggleStars" type="checkbox" checked> Show catalogue-matched stars</label></div>
         <div class="control-group">
-          <label class="field-label" for="captureTime">CAPTURE DATE & TIME</label>
-          <input id="captureTime" class="time-input" type="text" placeholder="YYYY-MM-DDTHH:MM:SS" autocomplete="off" spellcheck="false" aria-describedby="timeUtcPreview timeHelp">
+          <input id="captureTime" type="hidden">
+          <fieldset class="capture-clock">
+            <legend>Capture date</legend>
+            <div class="capture-date-row">
+              <label>Day<input id="captureDay" class="time-input" type="text" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off"></label>
+              <label>Month<select id="captureMonth" class="time-input"><option value="">Month</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+              <label>Year<input id="captureYear" class="time-input" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="off"></label>
+            </div>
+          </fieldset>
+          <fieldset class="capture-clock">
+            <legend>Capture time <span>24-hour clock</span></legend>
+            <div class="capture-time-row">
+              <label>Hour<input id="captureHour" class="time-input" type="text" inputmode="numeric" maxlength="2" placeholder="HH" autocomplete="off"></label>
+              <span class="clock-colon" aria-hidden="true">:</span>
+              <label>Minute<input id="captureMinute" class="time-input" type="text" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off"></label>
+              <span class="clock-colon" aria-hidden="true">:</span>
+              <label>Second<input id="captureSecond" class="time-input" type="text" inputmode="numeric" maxlength="2" placeholder="SS" autocomplete="off"></label>
+            </div>
+          </fieldset>
           <label class="field-label" for="captureTimeZone">TIME ZONE AT CAPTURE</label>
           <select id="captureTimeZone" class="time-input" aria-describedby="timeUtcPreview"><option value="">Choose the capture-time zone</option><option value="UTC">UTC</option><option value="DEVICE">This device's time zone — only if the capture used it</option></select>
           <p id="timeUtcPreview" class="helper" aria-live="polite">Capture UTC is not confirmed.</p>

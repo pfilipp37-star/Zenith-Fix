@@ -142,15 +142,15 @@ function setJobMetadata(job){
   $('level').checked=false;$('level').disabled=activeArchive||activeBounded||activeTiltInvalid;
   $('photo').src='/api/preview/'+active;$('photoBox').hidden=false;
   $('dimensions').textContent='Original: '+job.metadata.width+' × '+job.metadata.height+' pixels. Full resolution is preserved for analysis.';
-  if(job.utc){$('captureTimeZone').value='UTC';$('captureTime').value=ZenithCaptureTime.utcString(job.utc)}
+  if(job.utc){$('captureTimeZone').value='UTC';setCaptureTime(ZenithCaptureTime.utcString(job.utc))}
   else if(job.metadata.utc_from_exif){
-    $('captureTimeZone').value='UTC';$('captureTime').value=ZenithCaptureTime.utcString(job.metadata.utc_from_exif);
+    $('captureTimeZone').value='UTC';setCaptureTime(ZenithCaptureTime.utcString(job.metadata.utc_from_exif));
     $('timeHelp').textContent='Capture time converted from the original EXIF offset to UTC. Please verify it.';
   }else if(job.metadata.datetime_original){
     $('captureTimeZone').value='';
-    $('captureTime').value=job.metadata.datetime_original.replace(/^(\d{4}):(\d{2}):(\d{2}) /,'$1-$2-$3T');
+    setCaptureTime(job.metadata.datetime_original.replace(/^(\d{4}):(\d{2}):(\d{2}) /,'$1-$2-$3T'));
     $('timeHelp').textContent='EXIF has no time zone. Choose the UTC offset used at capture; your current device zone is not assumed.';
-  }else{$('captureTimeZone').value='';$('captureTime').value='';$('timeHelp').textContent='No capture time found. Enter the original time and its UTC offset.'}
+  }else{$('captureTimeZone').value='';setCaptureTime('');$('timeHelp').textContent='No capture time found. Enter the original time and its UTC offset.'}
   ready();
 }
 async function upload(file){
@@ -175,7 +175,7 @@ $('gravityRecord').addEventListener('change',async()=>{
     if(record.gravity_samples&&record.utc_reference==='exposure_midpoint'){
       const date=new Date(record.utc);
       if(!Number.isFinite(date.getTime())||!/(Z|\+00:00)$/.test(record.utc))throw Error('The paired exposure midpoint must use UTC.');
-      captureOriginalUtc=record.utc;$('captureTimeZone').value='UTC';$('captureTime').value=ZenithCaptureTime.utcString(date);
+      captureOriginalUtc=record.utc;$('captureTimeZone').value='UTC';setCaptureTime(ZenithCaptureTime.utcString(date));
       $('timeHelp').textContent='Exposure midpoint UTC from the selected sensor record. Timing and motion are checked on analysis; clock accuracy is not established by this import.';
       show('Sensor record loaded. Exposure timing and motion will be checked before processing.');
     }
