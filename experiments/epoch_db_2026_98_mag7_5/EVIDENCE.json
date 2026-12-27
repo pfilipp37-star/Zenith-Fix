@@ -1,0 +1,30 @@
+{
+  "schema": "zenith-fix-database-experiment/1",
+  "name": "epoch-2026.98 magnitude-7.5 star database",
+  "sha256": "2d54c171a6d67faa6b3bea83d22e5c1672093800cc0e1e4e38c9b41dbbe72b89",
+  "bytes": 93976751,
+  "verification_stars": 13309,
+  "epoch": 2026.98,
+  "magnitude_limit": 7.5,
+  "built_with": "build_star_database.py --epoch 2026.98 --magnitude 7.5 (temporary file, validated, atomic activation)",
+  "validation": "synthetic pinhole solves at RA/Dec (0,40), (185,-12), (300,86.5) through tetra3 projection conventions",
+  "same_input_geolocation_comparison": {
+    "protocol": "frozen profile, predictions saved before EXIF references opened",
+    "default_mag7_db_km": {
+      "asset_25": 4.7,
+      "asset_26": 17.07,
+      "asset_30": 48.78,
+      "asset_17": "recognition_failed",
+      "asset_4": "recognition_failed"
+    },
+    "this_db_km": {
+      "asset_25": 25.42,
+      "asset_26": 16.55,
+      "asset_30": 48.89,
+      "asset_17": "recognition_failed",
+      "asset_4": "recognition_failed"
+    },
+    "note": "asset_25 full-field refinement was accepted on the default database and rejected on this one (withheld-star fold 0 free-centre residual 548 arcsec); matched-star counts increased on every recognized frame (e.g. 24->32, 23->34). Not deployed: the default database keeps the verified mainline behaviour."
+  },
+  "deployed": false
+}
