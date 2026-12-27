@@ -280,4 +280,3 @@ def combine_opposed_pointings(first,second,*,max_tilt_difference_deg=3.0,min_azi
             'status':'estimate_requires_independent_reference_evaluation'}
 
 
-

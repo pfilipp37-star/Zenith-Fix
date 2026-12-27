@@ -196,6 +196,29 @@ $('solve').addEventListener('click',async()=>{
     clearInterval(poll);poll=setInterval(checkJob,1200);await checkJob();
   }catch(error){show(error.message,true);setStatus('Try again');ready()}
 });
+function showAdvice(list){
+  const block=$('adviceBlock'),items=$('adviceList');
+  items.replaceChildren();
+  if(Array.isArray(list)&&list.length){
+    for(const item of list){const li=document.createElement('li');li.textContent=item;items.appendChild(li)}
+    block.hidden=false;
+  }else block.hidden=true;
+}
+function resultStage(r){
+  // Four user-facing outcome states, derived from the saved job.
+  if(r.status==='retry')return r.stage==='processing_error'?'processing_error':'stars_not_recognized';
+  if(r.status==='sky_only')return 'sky_identified_direction_insufficient';
+  if(r.status==='done')return r.result?.stage||r.stage||'preliminary_location';
+  return 'working';
+}
+const STAGE_TEXT={
+  stars_not_recognized:'Stars not recognized',
+  processing_error:'Could not process the photo',
+  sky_identified_direction_insufficient:'Sky identified · direction data insufficient',
+  preliminary_location:'Preliminary location',
+  located_measured_uncertainty:'Location · measured uncertainty budget',
+  working:'Analyzing photo'
+};
 async function checkJob(){
   if(!active)return;
   try{
@@ -206,18 +229,20 @@ async function checkJob(){
       const plate=r.result.plate;
       r={...r,status:'sky_only',message:'An older estimate without measured orientation has been hidden.',result:{plate,star_count:plate.star_count,location:null}};
     }
+    const stage=resultStage(r);
     show(r.message,r.status==='retry');
     if(['working','queued'].includes(r.status)){setStatus('Analyzing photo',true);$('solve').disabled=true;return}
     if(['done','sky_only','retry'].includes(r.status))clearInterval(poll);
     if(['done','sky_only'].includes(r.status))drawMatchedStars(r.result.plate,r.metadata);
-    if(r.status==='sky_only'){
+    if(stage==='sky_identified_direction_insufficient'||r.status==='sky_only'){
       position=null;showCoordinates(false);$('mapHint').hidden=false;$('mapFocus').disabled=true;$('mapCity').disabled=true;updateMap();
       $('lat').textContent='—';$('lon').textContent='—';$('radius').textContent='Unknown';
-      setStatus('Sky identified');
+      setStatus(STAGE_TEXT[stage]);
       $('stars').textContent='Matched '+r.result.star_count+' catalogue stars';
       $('constellations').textContent=(r.result.plate?.constellations||[]).join(' · ')||'No constellation labels available';
       $('accuracy').textContent='The sky was identified, but there is not enough independent camera-up orientation evidence to estimate a location.';
-    }else if(r.status==='done'){
+      showAdvice(r.result.advice||['Place the phone on a checked level surface, screen-down, rear camera facing straight up.','Record capture-time gravity with a sensor-logging app and attach the JSON evidence file.']);
+    }else if(stage==='located_measured_uncertainty'||stage==='preliminary_location'){
       const s=r.result;setPoint(s);
       const bound=s.assumed_angular_bound_deg;
       $('accuracy').textContent=s.orientation_source==='manual_level_checked'
@@ -234,10 +259,19 @@ async function checkJob(){
       if(s.capture_sensor_quality?.status==='declared_capture_window_consistent')$('accuracy').textContent+=' Capture-time sensor samples passed timing and motion checks; sensor bias and calibration accuracy remain unverified.';
       if(s.capture_sensor_quality?.status==='single_sample_attestation_not_exposure_window')$('accuracy').textContent+=' The supplied orientation is a single-sample attestation, without a verified sensor window across the exposure.';
       if(Number.isFinite(s.optics_model_spread_km))$('accuracy').textContent+=` Alternative lens-centre assumptions move the optical axis by about ${s.optics_model_spread_km.toFixed(0)} km. This is model sensitivity, not a measured error or accuracy radius.`;
+      if(stage==='located_measured_uncertainty'&&s.error_budget){
+        const budget=s.error_budget,parts=(budget.components||[]).map(c=>c.component+' ≈ '+Math.round(c.contribution_m/1000)+' km').join(' · ');
+        $('accuracy').textContent+=' Measured error budget: '+parts+'.';
+        if(budget.missing_components&&budget.missing_components.length)$('accuracy').textContent+=' Not measured: '+budget.missing_components.join(', ')+'.';
+      }
       $('stars').textContent='Matched '+s.star_count+' catalogue stars';
       $('constellations').textContent=(s.plate?.constellations||[]).join(' · ')||'No constellation labels available';
-      setStatus('Preliminary location');
+      setStatus(STAGE_TEXT[stage]);
+      showAdvice(null);
       if(Number.isFinite(s.inlier_star_count))$('stars').textContent='Matched '+s.inlier_star_count+' verified stars'+(s.rejected_star_count?' · '+s.rejected_star_count+' outliers excluded':'');
+    }else if(stage==='stars_not_recognized'||stage==='processing_error'){
+      setStatus(STAGE_TEXT[stage]);
+      showAdvice(r.advice||['Include a larger patch of open sky.','Keep the phone still during the capture.','Check the capture time in UTC.']);
     }else if(r.status==='retry'){setStatus('More data needed')}
     if(['done','sky_only'].includes(r.status)){$('download').href='/api/report/'+encodeURIComponent(active);$('download').hidden=false}
     ready();
