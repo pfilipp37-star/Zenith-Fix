@@ -1,9 +1,13 @@
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT=Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.skipif(not (ROOT/'annotations_v8_reviewed/index.json').exists(),
+                   reason='local training annotations are not part of the repository')
 def test_v8_changes_only_training_and_never_uses_forrest_labels():
     base=ROOT/'annotations_v6_reviewed';new=ROOT/'annotations_v8_reviewed'
     index=json.loads((new/'index.json').read_text(encoding='utf-8'))
@@ -17,6 +21,8 @@ def test_v8_changes_only_training_and_never_uses_forrest_labels():
     assert len(changed)==2
 
 
+@pytest.mark.skipif(not (ROOT/'annotations_v8_reviewed/index.json').exists(),
+                   reason='local training annotations are not part of the repository')
 def test_v8_added_stars_are_evidence_filtered_and_background_does_not_overlap():
     root=ROOT/'annotations_v8_reviewed'
     added=regions=0

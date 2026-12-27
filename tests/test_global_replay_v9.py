@@ -1,5 +1,7 @@
 import pytest
+from pathlib import Path
 from zenith.train import global_and_hard_order
+ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_hard_replay_never_drops_global_tiles_and_resumes_exactly():
@@ -15,6 +17,8 @@ def test_hard_replay_requires_real_reviewed_regions():
     with pytest.raises(ValueError):global_and_hard_order(13,[],2,123,0)
 
 
+@pytest.mark.skipif(not (ROOT/'annotations_v9_shape/index.json').exists(),
+                    reason='local v9 shape annotations are not part of the repository')
 def test_shape_replay_has_only_train_reference_peaks_and_keeps_holdouts():
     import json
     from pathlib import Path
